@@ -117,6 +117,12 @@ Completed:
 - Atomically pushed main and v0.4.0. Remote main and the peeled tag match 9813f7f. Published [GitHub Release v0.4.0](https://github.com/hvab/hvab-blocks/releases/tag/v0.4.0) on 2026-10-19 with the exact changelog entry; draft/prerelease are both false. npm registry publication was not part of this release.
 - Independent [Pages deployment 39264572812](https://github.com/hvab/hvab-blocks/actions/runs/39264572812) succeeded for the release commit. Verified 82 public files byte-for-byte against the release sources: all 34 HTML pages, shared demo script/style, CSS sources, project license and distributed top-level documentation at https://hvab.github.io/hvab-blocks/.
 
+## Tooling update — 2026-12-01
+
+Align the four formatter and stylelint dependencies in the manifest and lockfile with dotfiles25 0.2.3. Verify the installed versions, lint, formatting and the catalogue response at `/demo/`.
+
+Installed Prettier 3.10.1, Stylelint 17.16.0, Recess Order 7.10.2 and stylelint-order 8.1.3. The new Prettier changed closing textarea tag formatting in the block README and generated catalogue page. The installed versions match the preset, `lint:styles`, `format:check` and `demo:check` pass, and `npm start` served `/demo/` with HTTP 200.
+
 ## Next step
 
 The release is complete. Future accepted changes accumulate under Unreleased until another batch release is explicitly requested. No audit implementation or consumer-integration gate is open in this repository.

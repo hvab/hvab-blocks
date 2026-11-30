@@ -36,10 +36,10 @@
   "devDependencies": {
     "@web/dev-server": "^0.4.6",
     "marked": "^18.1.1",
-    "prettier": "^3.8.1",
-    "stylelint": "^17.4.0",
-    "stylelint-config-recess-order": "^7.6.1",
+    "prettier": "^3.10.1",
+    "stylelint": "^17.16.0",
+    "stylelint-config-recess-order": "^7.10.2",
     "stylelint-config-standard": "^40.0.0",
-    "stylelint-order": "^7.0.1"
+    "stylelint-order": "^8.1.3"
   }
 }

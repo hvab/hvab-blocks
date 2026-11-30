@@ -52,8 +52,7 @@ Native multiline textarea chrome. The class is applied directly to `textarea`; a
 <div class="hb-field">
   <label class="hb-field__label" for="css-note">CSS comment</label>
   <textarea class="hb-field__control hb-textarea hb-textarea_resize_none" id="css-note" rows="3" aria-invalid="true">
-Required before export.</textarea
-  >
+Required before export.</textarea>
   <p class="hb-field__message hb-field__message_view_error">This field is required.</p>
 </div>
 ```
@@ -101,8 +100,7 @@ Required before export.</textarea
   aria-label="Theme notes (custom height)"
   style="--hb-textarea-min-height: 12rem; --hb-textarea-resize: none"
 >
-Custom height</textarea
->
+Custom height</textarea>
 ```
 
 ## Limits
