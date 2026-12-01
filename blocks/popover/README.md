@@ -29,6 +29,92 @@ The consumer or positioning library owns anchor coordinates. The inline position
 </div>
 ```
 
+## Search file commands
+
+Open **File actions**, type part of a command and press ↓ to highlight it. Keep typing to refine the matches, then press Enter to run the command on the sample file. **Move to folder** opens a second searchable menu. Use → to enter it, ← to return from an empty folder search, or Escape to close the current level. Tab and Shift+Tab leave the menus in one step.
+
+The demo composes a named nonmodal dialog, a searchbox and a menu using the existing popover, button and text-input skins. The consumer owns filtering, command results, active descendants and focus. The searchbox keeps DOM focus while arrows move the highlight through the commands and back to the field. Home and End navigate the list only when the field is empty and a command is highlighted. Mouse hover previews a submenu and focuses its searchbox when the pointer enters that panel.
+
+```html demo
+<div class="file-menu">
+  <p><strong>Quarterly report.pdf</strong> · <span data-file-location>Inbox</span></p>
+  <button
+    id="file-actions"
+    class="hb-button hb-button_view_outlined"
+    type="button"
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    aria-controls="file-panel"
+  >
+    File actions
+  </button>
+  <div class="file-menu__panels">
+    <div id="file-panel" class="hb-popover" role="dialog" aria-labelledby="file-actions" hidden>
+      <label for="file-query">Filter file actions</label>
+      <div class="file-menu__search">
+        <input
+          id="file-query"
+          class="hb-text-input"
+          type="text"
+          role="searchbox"
+          aria-controls="file-commands"
+          autocomplete="off"
+        />
+        <button class="hb-button hb-button_view_flat" type="button" tabindex="-1" data-clear hidden>Clear</button>
+      </div>
+      <div id="file-commands" role="menu" aria-label="File commands">
+        <button id="file-details" class="hb-button hb-button_view_flat" type="button" role="menuitem" tabindex="-1">
+          Show details
+        </button>
+        <button id="file-duplicate" class="hb-button hb-button_view_flat" type="button" role="menuitem" tabindex="-1">
+          Duplicate file
+        </button>
+        <button
+          id="file-move"
+          class="hb-button hb-button_view_flat"
+          type="button"
+          role="menuitem"
+          tabindex="-1"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="folder-panel"
+        >
+          Move to folder <span aria-hidden="true">›</span>
+        </button>
+      </div>
+      <span role="status" data-empty></span>
+    </div>
+    <div id="folder-panel" class="hb-popover" role="dialog" aria-label="Move to folder" hidden>
+      <label for="folder-query">Filter folders</label>
+      <div class="file-menu__search">
+        <input
+          id="folder-query"
+          class="hb-text-input"
+          type="text"
+          role="searchbox"
+          aria-controls="file-folders"
+          autocomplete="off"
+        />
+        <button class="hb-button hb-button_view_flat" type="button" tabindex="-1" data-clear hidden>Clear</button>
+      </div>
+      <div id="file-folders" role="menu" aria-label="Destination folders">
+        <button id="folder-inbox" class="hb-button hb-button_view_flat" type="button" role="menuitem" tabindex="-1">
+          Inbox
+        </button>
+        <button id="folder-projects" class="hb-button hb-button_view_flat" type="button" role="menuitem" tabindex="-1">
+          Projects
+        </button>
+        <button id="folder-archive" class="hb-button hb-button_view_flat" type="button" role="menuitem" tabindex="-1">
+          Archive
+        </button>
+      </div>
+      <span role="status" data-empty></span>
+    </div>
+  </div>
+  <p role="status" data-file-result></p>
+</div>
+```
+
 ## Narrow containers and long content
 
 Fit the panel to the space available at its actual position. Flip/shift can move a panel but cannot make oversized content fit. The consumer should update the existing `--hb-popover-max-width` from the available inline space and apply a local `max-block-size` with scrolling. Reduce `--hb-popover-min-width` as well when the available width can be less than the default 160px; CSS minimum width otherwise wins over maximum width.

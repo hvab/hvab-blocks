@@ -8,6 +8,8 @@
     <script src="./demo.js"></script>
     <link rel="stylesheet" href="../index.css" />
     <link rel="stylesheet" href="./demo.css" />
+    <link rel="stylesheet" href="./dialog.css" />
+    <script defer src="./dialog.js"></script>
   </head>
   <body>
     <a class="demo-skip-link" href="#main-content">Skip to content</a>
@@ -52,6 +54,7 @@
               <option value="./textarea.html">textarea</option>
             </optgroup>
             <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html">label</option>
@@ -203,6 +206,13 @@
           <section aria-labelledby="nav-content">
             <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-content">Content</h2>
             <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
@@ -384,10 +394,10 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-modal__panel&quot; style=&quot;width: fit-content; max-inline-size: 100%&quot;&gt;
   &lt;div class=&quot;hb-dialog&quot;&gt;
@@ -429,10 +439,10 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-modal__panel&quot; style=&quot;width: fit-content; max-inline-size: 100%&quot;&gt;
   &lt;div class=&quot;hb-dialog&quot;&gt;
@@ -475,10 +485,10 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-modal__panel&quot; style=&quot;width: fit-content; max-inline-size: min(272px, 100%)&quot;&gt;
   &lt;div class=&quot;hb-dialog&quot;&gt;
@@ -530,10 +540,10 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-modal__panel&quot; style=&quot;width: fit-content; max-inline-size: min(272px, 100%)&quot;&gt;
   &lt;div class=&quot;hb-dialog&quot;&gt;
@@ -571,10 +581,10 @@
                 <div class="hb-dialog hb-dialog_size_l"><div class="hb-dialog__body">Size l (900px)</div></div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-modal__panel&quot; style=&quot;width: fit-content; max-inline-size: 100%&quot;&gt;
   &lt;div class=&quot;hb-dialog hb-dialog_size_s&quot;&gt;&lt;div class=&quot;hb-dialog__body&quot;&gt;Size s (480px)&lt;/div&gt;&lt;/div&gt;
@@ -585,6 +595,144 @@
 &lt;div class=&quot;hb-modal__panel&quot; style=&quot;width: fit-content; max-inline-size: 100%&quot;&gt;
   &lt;div class=&quot;hb-dialog hb-dialog_size_l&quot;&gt;&lt;div class=&quot;hb-dialog__body&quot;&gt;Size l (900px)&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;</code></pre>
+            </details>
+          </div>
+          <h2 id="docs-scrollable-form">Scrollable form</h2>
+          <p>
+            Put <code>hb-dialog_scroll_body</code> on the direct child of an <code>hb-modal__panel</code>. The panel
+            constrains the form to its available height. Its body scrolls while the header and footer stay in place. In
+            a custom panel the form inherits the panel’s maximum block size; use a definite length for that limit. Put
+            the close control inside this header to reserve its width alongside a wrapping title. The ordinary dialog
+            keeps its intrinsic height. This example uses the native modal for focus, Escape and return to the opener.
+          </p>
+          <div class="demo-card">
+            <div
+              class="demo-card__preview demo-card__preview_block_dialog demo-card__preview_variant_scrollable-form demo-card__preview_example_dialog_scrollable-form"
+            >
+              <button
+                type="button"
+                class="hb-button hb-button_view_outlined hb-button_size_xl"
+                id="export-settings-open"
+              >
+                Edit export settings
+              </button>
+              <dialog class="hb-modal__panel" id="export-settings" aria-labelledby="export-settings-title">
+                <form method="dialog" class="hb-dialog hb-dialog_scroll_body">
+                  <div class="hb-dialog__header">
+                    <div class="hb-dialog__title" id="export-settings-title">
+                      Workspace export and delivery settings
+                    </div>
+                    <button
+                      class="hb-dialog__close hb-button hb-button_view_flat hb-button_size_xl"
+                      type="button"
+                      aria-label="Close"
+                      data-dismiss
+                    >
+                      ×
+                    </button>
+                  </div>
+                  <div class="hb-dialog__body">
+                    <label class="hb-field">
+                      <span class="hb-field__label">Workspace name</span>
+                      <input class="hb-text-input" type="text" />
+                    </label>
+                    <label class="hb-field">
+                      <span class="hb-field__label">Owner</span>
+                      <input class="hb-text-input" type="text" />
+                    </label>
+                    <label class="hb-field">
+                      <span class="hb-field__label">Team</span>
+                      <input class="hb-text-input" type="text" />
+                    </label>
+                    <label class="hb-field">
+                      <span class="hb-field__label">Project</span>
+                      <input class="hb-text-input" type="text" />
+                    </label>
+                    <label class="hb-field">
+                      <span class="hb-field__label">Contact email</span>
+                      <input class="hb-text-input" type="email" />
+                    </label>
+                    <label class="hb-field">
+                      <span class="hb-field__label">Export folder</span>
+                      <input class="hb-text-input" type="text" />
+                    </label>
+                    <label class="hb-field">
+                      <span class="hb-field__label">Archive name</span>
+                      <input class="hb-text-input" type="text" />
+                    </label>
+                    <label class="hb-field">
+                      <span class="hb-field__label">Delivery notes</span>
+                      <input class="hb-text-input" type="text" />
+                    </label>
+                  </div>
+                  <div class="hb-dialog__footer">
+                    <button class="hb-button hb-button_view_outlined" data-dismiss type="button">Cancel</button>
+                    <button class="hb-button hb-button_view_action" value="save">Save export settings</button>
+                  </div>
+                </form>
+              </dialog>
+            </div>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_outlined hb-button_size_xl&quot; id=&quot;export-settings-open&quot;&gt;
+  Edit export settings
+&lt;/button&gt;
+&lt;dialog class=&quot;hb-modal__panel&quot; id=&quot;export-settings&quot; aria-labelledby=&quot;export-settings-title&quot;&gt;
+  &lt;form method=&quot;dialog&quot; class=&quot;hb-dialog hb-dialog_scroll_body&quot;&gt;
+    &lt;div class=&quot;hb-dialog__header&quot;&gt;
+      &lt;div class=&quot;hb-dialog__title&quot; id=&quot;export-settings-title&quot;&gt;Workspace export and delivery settings&lt;/div&gt;
+      &lt;button
+        class=&quot;hb-dialog__close hb-button hb-button_view_flat hb-button_size_xl&quot;
+        type=&quot;button&quot;
+        aria-label=&quot;Close&quot;
+        data-dismiss
+      &gt;
+        ×
+      &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;hb-dialog__body&quot;&gt;
+      &lt;label class=&quot;hb-field&quot;&gt;
+        &lt;span class=&quot;hb-field__label&quot;&gt;Workspace name&lt;/span&gt;
+        &lt;input class=&quot;hb-text-input&quot; type=&quot;text&quot; /&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;hb-field&quot;&gt;
+        &lt;span class=&quot;hb-field__label&quot;&gt;Owner&lt;/span&gt;
+        &lt;input class=&quot;hb-text-input&quot; type=&quot;text&quot; /&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;hb-field&quot;&gt;
+        &lt;span class=&quot;hb-field__label&quot;&gt;Team&lt;/span&gt;
+        &lt;input class=&quot;hb-text-input&quot; type=&quot;text&quot; /&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;hb-field&quot;&gt;
+        &lt;span class=&quot;hb-field__label&quot;&gt;Project&lt;/span&gt;
+        &lt;input class=&quot;hb-text-input&quot; type=&quot;text&quot; /&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;hb-field&quot;&gt;
+        &lt;span class=&quot;hb-field__label&quot;&gt;Contact email&lt;/span&gt;
+        &lt;input class=&quot;hb-text-input&quot; type=&quot;email&quot; /&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;hb-field&quot;&gt;
+        &lt;span class=&quot;hb-field__label&quot;&gt;Export folder&lt;/span&gt;
+        &lt;input class=&quot;hb-text-input&quot; type=&quot;text&quot; /&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;hb-field&quot;&gt;
+        &lt;span class=&quot;hb-field__label&quot;&gt;Archive name&lt;/span&gt;
+        &lt;input class=&quot;hb-text-input&quot; type=&quot;text&quot; /&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;hb-field&quot;&gt;
+        &lt;span class=&quot;hb-field__label&quot;&gt;Delivery notes&lt;/span&gt;
+        &lt;input class=&quot;hb-text-input&quot; type=&quot;text&quot; /&gt;
+      &lt;/label&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;hb-dialog__footer&quot;&gt;
+      &lt;button class=&quot;hb-button hb-button_view_outlined&quot; data-dismiss type=&quot;button&quot;&gt;Cancel&lt;/button&gt;
+      &lt;button class=&quot;hb-button hb-button_view_action&quot; value=&quot;save&quot;&gt;Save export settings&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
             </details>
           </div>
           <h2 id="docs-modifiers">Modifiers</h2>
@@ -604,6 +752,12 @@
                   <td><code>s</code>, <code>m</code>, <code>l</code></td>
                   <td><code>s</code></td>
                   <td>Dialog width.</td>
+                </tr>
+                <tr>
+                  <td><code>hb-dialog_scroll_body</code></td>
+                  <td>body</td>
+                  <td>off</td>
+                  <td>Restrict scrolling to the form body.</td>
                 </tr>
               </tbody>
             </table>
@@ -625,6 +779,10 @@
                 <tr>
                   <td><code>--hb-dialog-side-padding</code></td>
                   <td>Inline padding of header/body/footer.</td>
+                </tr>
+                <tr>
+                  <td><code>--hb-dialog-header-gap</code></td>
+                  <td>Gap between a scrollable form title and its close control.</td>
                 </tr>
                 <tr>
                   <td><code>--hb-dialog-header-padding-top</code></td>
@@ -699,10 +857,10 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-modal__panel&quot; style=&quot;width: fit-content; max-inline-size: 100%&quot;&gt;
   &lt;div class=&quot;hb-dialog&quot; style=&quot;--hb-dialog-side-padding: var(--hb-gap-4)&quot;&gt;
@@ -713,8 +871,9 @@
           </div>
           <h2 id="docs-limits">Limits</h2>
           <p>
-            No sticky header/footer while the body scrolls — deferred. The <code>dialog</code>/<code>aria-modal</code>
-            role placement (on <code>hb-modal__panel</code> or on <code>hb-dialog</code>) is a consumer decision.
+            For very small available heights, keep the title and actions short enough to leave room for at least one
+            field. The <code>dialog</code>/<code>aria-modal</code> role placement (on <code>hb-modal__panel</code> or on
+            <code>hb-dialog</code>) is a consumer decision.
           </p>
         </article>
       </main>

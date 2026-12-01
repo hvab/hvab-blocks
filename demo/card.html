@@ -52,6 +52,7 @@
               <option value="./textarea.html">textarea</option>
             </optgroup>
             <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
               <option value="./card.html" selected>card</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html">label</option>
@@ -203,6 +204,13 @@
           <section aria-labelledby="nav-content">
             <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-content">Content</h2>
             <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
@@ -366,10 +374,10 @@
             >
               <div class="hb-card">Outlined card content.</div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-card&quot;&gt;Outlined card content.&lt;/div&gt;</code></pre>
             </details>
@@ -383,9 +391,12 @@
               <div class="hb-card hb-card_view_filled">Filled</div>
               <div class="hb-card hb-card_view_raised">Raised</div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
-              <pre class="demo-card__code" tabindex="0"><code>&lt;div class=&quot;hb-card&quot;&gt;Outlined&lt;/div&gt;
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;div class=&quot;hb-card&quot;&gt;Outlined&lt;/div&gt;
 &lt;div class=&quot;hb-card hb-card_view_filled&quot;&gt;Filled&lt;/div&gt;
 &lt;div class=&quot;hb-card hb-card_view_raised&quot;&gt;Raised&lt;/div&gt;</code></pre>
             </details>
@@ -403,10 +414,10 @@
                 >Clickable filled card</a
               >
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;a class=&quot;hb-card hb-card_view_filled hb-link hb-link_view_normal&quot; href=&quot;#&quot; data-clickable&gt;Clickable filled card&lt;/a&gt;</code></pre>
             </details>
@@ -418,10 +429,10 @@
             >
               <div class="hb-card hb-card_view_filled" data-clickable aria-selected="true">Selected card</div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-card hb-card_view_filled&quot; data-clickable aria-selected=&quot;true&quot;&gt;Selected card&lt;/div&gt;</code></pre>
             </details>
@@ -536,10 +547,10 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-card hb-card_view_raised&quot; style=&quot;--hb-card-padding: 0; overflow: hidden&quot;&gt;
   &lt;div style=&quot;height: 64px; background: var(--hb-color-base-generic)&quot;&gt;&lt;/div&gt;

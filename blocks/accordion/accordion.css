@@ -1,0 +1,42 @@
+/* hvab-blocks/blocks/accordion/accordion.css (canonical source; see VENDOR.md for vendoring and resync) */
+
+/**
+ * @block accordion
+ * @summary Native disclosure for expandable sections.
+ * @host details
+ * @elements hb-accordion__summary, hb-accordion__content
+ * @states [open], :focus-visible
+ * @tokens --hb-accordion-*
+ * @docs ./README.md
+ */
+
+.hb-accordion {
+  --_accordion-padding: var(--hb-gap-3);
+  --_accordion-min-height: var(--hb-size-control-height-xl);
+  --_accordion-focus-width: var(--hb-focus-ring-width);
+  --_accordion-color: var(--hb-color-text-primary);
+  --_accordion-focus-color: var(--hb-color-line-focus);
+
+  min-inline-size: 0;
+  color: var(--hb-accordion-color, var(--_accordion-color));
+}
+
+.hb-accordion__summary {
+  box-sizing: border-box;
+  min-block-size: var(--hb-accordion-min-height, var(--_accordion-min-height));
+  padding: var(--hb-accordion-padding, var(--_accordion-padding));
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.hb-accordion__summary:focus-visible {
+  outline: var(--hb-accordion-focus-width, var(--_accordion-focus-width)) solid
+    var(--hb-accordion-focus-color, var(--_accordion-focus-color));
+  outline-offset: calc(-1 * var(--hb-accordion-focus-width, var(--_accordion-focus-width)));
+}
+
+.hb-accordion__content {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--hb-accordion-padding, var(--_accordion-padding));
+}

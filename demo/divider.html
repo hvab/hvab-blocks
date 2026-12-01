@@ -52,6 +52,7 @@
               <option value="./textarea.html">textarea</option>
             </optgroup>
             <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
               <option value="./divider.html" selected>divider</option>
               <option value="./label.html">label</option>
@@ -203,6 +204,13 @@
           <section aria-labelledby="nav-content">
             <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-content">Content</h2>
             <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
@@ -368,9 +376,12 @@
               <hr class="hb-divider" />
               <span>Content below</span>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
-              <pre class="demo-card__code" tabindex="0"><code>&lt;span&gt;Content above&lt;/span&gt;
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;span&gt;Content above&lt;/span&gt;
 &lt;hr class=&quot;hb-divider&quot; /&gt;
 &lt;span&gt;Content below&lt;/span&gt;</code></pre>
             </details>
@@ -384,10 +395,10 @@
               <div class="hb-divider hb-divider_align_start" role="separator">Start label</div>
               <div class="hb-divider hb-divider_align_end" role="separator">End label</div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-divider&quot; role=&quot;separator&quot;&gt;Centered label&lt;/div&gt;
 &lt;div class=&quot;hb-divider hb-divider_align_start&quot; role=&quot;separator&quot;&gt;Start label&lt;/div&gt;
@@ -414,10 +425,10 @@
                 <span>Next</span>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div style=&quot;display: flex; gap: var(--hb-gap-4); min-height: 48px; align-items: center&quot;&gt;
   &lt;span&gt;Left&lt;/span&gt;
@@ -486,10 +497,10 @@
             >
               <hr class="hb-divider" style="--hb-divider-size: 3px; --hb-divider-color: var(--hb-color-text-danger)" />
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;hr class=&quot;hb-divider&quot; style=&quot;--hb-divider-size: 3px; --hb-divider-color: var(--hb-color-text-danger)&quot; /&gt;</code></pre>
             </details>

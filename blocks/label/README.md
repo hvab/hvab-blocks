@@ -17,6 +17,25 @@ Key-value pairs use `__value` after a `__separator`; the value is visually muted
 </span>
 ```
 
+## Metadata spacing
+
+Each label sets its own gap on both inline sides of the separator. Compare the default, compact and wide spacing.
+
+```html demo
+<span class="hb-label"
+  ><span class="hb-label__content">File</span><span class="hb-label__separator">:</span
+  ><span class="hb-label__value">Quarterly report</span></span
+>
+<span class="hb-label" style="--hb-label-separator-gap: 0"
+  ><span class="hb-label__content">File</span><span class="hb-label__separator">:</span
+  ><span class="hb-label__value">Quarterly report</span></span
+>
+<span class="hb-label" style="--hb-label-separator-gap: 12px"
+  ><span class="hb-label__content">File</span><span class="hb-label__separator">:</span
+  ><span class="hb-label__value">Quarterly report</span></span
+>
+```
+
 ## Sizes
 
 ```html demo
@@ -66,6 +85,7 @@ Info/success/warning content uses the local `text-*-contrast` roles while keepin
 | `--hb-label-font-size`      | Font size.                                        |
 | `--hb-label-text-color`     | Text color.                                       |
 | `--hb-label-background`     | Background color.                                 |
+| `--hb-label-separator-gap`  | Inline margin on either side of the separator.    |
 | `--hb-label-border`         | Border (box-shadow-based, used by `clear` theme). |
 
 ```html demo

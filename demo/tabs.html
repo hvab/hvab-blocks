@@ -8,6 +8,8 @@
     <script src="./demo.js"></script>
     <link rel="stylesheet" href="../index.css" />
     <link rel="stylesheet" href="./demo.css" />
+    <link rel="stylesheet" href="./overflow-tabs.css" />
+    <script defer src="./overflow-tabs.js"></script>
   </head>
   <body>
     <a class="demo-skip-link" href="#main-content">Skip to content</a>
@@ -52,6 +54,7 @@
               <option value="./textarea.html">textarea</option>
             </optgroup>
             <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html">label</option>
@@ -203,6 +206,13 @@
           <section aria-labelledby="nav-content">
             <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-content">Content</h2>
             <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
@@ -370,10 +380,10 @@
                 <button type="button" class="hb-tabs__tab" role="tab" aria-selected="false">History</button>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-tabs&quot; role=&quot;tablist&quot; aria-label=&quot;Sections&quot;&gt;
   &lt;button type=&quot;button&quot; class=&quot;hb-tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot;&gt;Overview&lt;/button&gt;
@@ -400,10 +410,10 @@
                 <button type="button" class="hb-tabs__tab" role="tab" aria-selected="false">Tab</button>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-tabs&quot; role=&quot;tablist&quot; aria-label=&quot;Sizes m&quot;&gt;
   &lt;button type=&quot;button&quot; class=&quot;hb-tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot;&gt;m&lt;/button&gt;
@@ -437,10 +447,10 @@
                 <button type="button" class="hb-tabs__tab" role="tab" aria-selected="false">Activity</button>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-tabs hb-tabs_overflow_scroll&quot; role=&quot;tablist&quot; aria-label=&quot;Many sections&quot; style=&quot;max-width: 240px&quot;&gt;
   &lt;button type=&quot;button&quot; class=&quot;hb-tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot;&gt;Overview&lt;/button&gt;
@@ -448,6 +458,304 @@
   &lt;button type=&quot;button&quot; class=&quot;hb-tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot;&gt;History&lt;/button&gt;
   &lt;button type=&quot;button&quot; class=&quot;hb-tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot;&gt;Settings&lt;/button&gt;
   &lt;button type=&quot;button&quot; class=&quot;hb-tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot;&gt;Activity&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+          <h2 id="docs-overflow-menu">Overflow menu</h2>
+          <p>
+            Use the width control to resize the workspace. More lists the sections that do not fit. Choosing one brings
+            its tab into the row and focuses it. Left/Right and Home/End select visible tabs. In More, use Up/Down,
+            Home/End and Enter. Escape returns to More. Disabled sections remain unavailable.
+          </p>
+          <p>
+            Decorative icons use <code>__icon</code> with <code>hb-icon</code>. Counters use <code>__counter</code> with
+            <code>hb-label</code>; a zero is meaningful and remains part of the accessible name. A long selected name
+            may truncate in the row; the panel displays its full heading.
+          </p>
+          <div class="demo-card">
+            <div
+              class="demo-card__preview demo-card__preview_block_tabs demo-card__preview_variant_overflow-menu demo-card__preview_example_tabs_overflow-menu"
+            >
+              <label class="workspace-width"
+                >Workspace width
+                <input type="range" min="14" max="62" value="30" step="1" aria-controls="workspace-sections" />
+              </label>
+              <div class="workspace-sections" id="workspace-sections">
+                <div class="workspace-tab-row">
+                  <div class="hb-tabs" role="tablist" aria-label="Workspace sections">
+                    <button
+                      type="button"
+                      class="hb-tabs__tab"
+                      role="tab"
+                      id="workspace-tab-overview"
+                      aria-controls="workspace-panel-overview"
+                      aria-selected="true"
+                      tabindex="0"
+                    >
+                      <svg class="hb-tabs__icon hb-icon" viewBox="0 0 16 16" aria-hidden="true">
+                        <path fill="currentColor" d="M1 2h6v5H1zm8 0h6v5H9zM1 9h6v5H1zm8 0h6v5H9z" />
+                      </svg>
+                      <span class="workspace-tab-label">Overview</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="hb-tabs__tab"
+                      role="tab"
+                      id="workspace-tab-issues"
+                      aria-controls="workspace-panel-issues"
+                      aria-selected="false"
+                      tabindex="-1"
+                    >
+                      <span class="workspace-tab-label">Issues</span>
+                      <span class="hb-tabs__counter hb-label hb-label_size_xs">0</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="hb-tabs__tab"
+                      role="tab"
+                      id="workspace-tab-activity"
+                      aria-controls="workspace-panel-activity"
+                      aria-selected="false"
+                      tabindex="-1"
+                    >
+                      <span class="workspace-tab-label">Activity</span>
+                      <span class="hb-tabs__counter hb-label hb-label_size_xs">12</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="hb-tabs__tab"
+                      role="tab"
+                      id="workspace-tab-reports"
+                      aria-controls="workspace-panel-reports"
+                      aria-selected="false"
+                      tabindex="-1"
+                    >
+                      <span class="workspace-tab-label">Reports and performance analysis</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="hb-tabs__tab"
+                      role="tab"
+                      id="workspace-tab-settings"
+                      aria-controls="workspace-panel-settings"
+                      aria-selected="false"
+                      tabindex="-1"
+                    >
+                      <span class="workspace-tab-label">Settings</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="hb-tabs__tab"
+                      role="tab"
+                      id="workspace-tab-archive"
+                      aria-controls="workspace-panel-archive"
+                      aria-selected="false"
+                      tabindex="-1"
+                      disabled
+                    >
+                      <span class="workspace-tab-label">Archive</span>
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    class="workspace-more hb-button hb-button_view_outlined"
+                    aria-haspopup="menu"
+                    aria-expanded="false"
+                    aria-controls="workspace-menu"
+                    hidden
+                  >
+                    More
+                  </button>
+                </div>
+                <div
+                  class="workspace-menu hb-popover"
+                  role="menu"
+                  aria-label="More sections"
+                  id="workspace-menu"
+                  hidden
+                ></div>
+                <section
+                  role="tabpanel"
+                  id="workspace-panel-overview"
+                  aria-labelledby="workspace-tab-overview"
+                  tabindex="0"
+                >
+                  <strong>Overview</strong>
+                  <p>Your workspace is up to date.</p>
+                </section>
+                <section
+                  role="tabpanel"
+                  id="workspace-panel-issues"
+                  aria-labelledby="workspace-tab-issues"
+                  tabindex="0"
+                  hidden
+                >
+                  <strong>Issues</strong>
+                  <p>There are no open issues.</p>
+                </section>
+                <section
+                  role="tabpanel"
+                  id="workspace-panel-activity"
+                  aria-labelledby="workspace-tab-activity"
+                  tabindex="0"
+                  hidden
+                >
+                  <strong>Activity</strong>
+                  <p>Twelve changes were recorded this week.</p>
+                </section>
+                <section
+                  role="tabpanel"
+                  id="workspace-panel-reports"
+                  aria-labelledby="workspace-tab-reports"
+                  tabindex="0"
+                  hidden
+                >
+                  <strong>Reports and performance analysis</strong>
+                  <p>Compare traffic and response times across releases.</p>
+                </section>
+                <section
+                  role="tabpanel"
+                  id="workspace-panel-settings"
+                  aria-labelledby="workspace-tab-settings"
+                  tabindex="0"
+                  hidden
+                >
+                  <strong>Settings</strong>
+                  <p>Manage workspace preferences.</p>
+                </section>
+                <section
+                  role="tabpanel"
+                  id="workspace-panel-archive"
+                  aria-labelledby="workspace-tab-archive"
+                  tabindex="0"
+                  hidden
+                >
+                  <strong>Archive</strong>
+                  <p>Archived workspaces are read-only.</p>
+                </section>
+              </div>
+            </div>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;label class=&quot;workspace-width&quot;
+  &gt;Workspace width
+  &lt;input type=&quot;range&quot; min=&quot;14&quot; max=&quot;62&quot; value=&quot;30&quot; step=&quot;1&quot; aria-controls=&quot;workspace-sections&quot; /&gt;
+&lt;/label&gt;
+&lt;div class=&quot;workspace-sections&quot; id=&quot;workspace-sections&quot;&gt;
+  &lt;div class=&quot;workspace-tab-row&quot;&gt;
+    &lt;div class=&quot;hb-tabs&quot; role=&quot;tablist&quot; aria-label=&quot;Workspace sections&quot;&gt;
+      &lt;button
+        type=&quot;button&quot;
+        class=&quot;hb-tabs__tab&quot;
+        role=&quot;tab&quot;
+        id=&quot;workspace-tab-overview&quot;
+        aria-controls=&quot;workspace-panel-overview&quot;
+        aria-selected=&quot;true&quot;
+        tabindex=&quot;0&quot;
+      &gt;
+        &lt;svg class=&quot;hb-tabs__icon hb-icon&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;
+          &lt;path fill=&quot;currentColor&quot; d=&quot;M1 2h6v5H1zm8 0h6v5H9zM1 9h6v5H1zm8 0h6v5H9z&quot; /&gt;
+        &lt;/svg&gt;
+        &lt;span class=&quot;workspace-tab-label&quot;&gt;Overview&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button
+        type=&quot;button&quot;
+        class=&quot;hb-tabs__tab&quot;
+        role=&quot;tab&quot;
+        id=&quot;workspace-tab-issues&quot;
+        aria-controls=&quot;workspace-panel-issues&quot;
+        aria-selected=&quot;false&quot;
+        tabindex=&quot;-1&quot;
+      &gt;
+        &lt;span class=&quot;workspace-tab-label&quot;&gt;Issues&lt;/span&gt;
+        &lt;span class=&quot;hb-tabs__counter hb-label hb-label_size_xs&quot;&gt;0&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button
+        type=&quot;button&quot;
+        class=&quot;hb-tabs__tab&quot;
+        role=&quot;tab&quot;
+        id=&quot;workspace-tab-activity&quot;
+        aria-controls=&quot;workspace-panel-activity&quot;
+        aria-selected=&quot;false&quot;
+        tabindex=&quot;-1&quot;
+      &gt;
+        &lt;span class=&quot;workspace-tab-label&quot;&gt;Activity&lt;/span&gt;
+        &lt;span class=&quot;hb-tabs__counter hb-label hb-label_size_xs&quot;&gt;12&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button
+        type=&quot;button&quot;
+        class=&quot;hb-tabs__tab&quot;
+        role=&quot;tab&quot;
+        id=&quot;workspace-tab-reports&quot;
+        aria-controls=&quot;workspace-panel-reports&quot;
+        aria-selected=&quot;false&quot;
+        tabindex=&quot;-1&quot;
+      &gt;
+        &lt;span class=&quot;workspace-tab-label&quot;&gt;Reports and performance analysis&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button
+        type=&quot;button&quot;
+        class=&quot;hb-tabs__tab&quot;
+        role=&quot;tab&quot;
+        id=&quot;workspace-tab-settings&quot;
+        aria-controls=&quot;workspace-panel-settings&quot;
+        aria-selected=&quot;false&quot;
+        tabindex=&quot;-1&quot;
+      &gt;
+        &lt;span class=&quot;workspace-tab-label&quot;&gt;Settings&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button
+        type=&quot;button&quot;
+        class=&quot;hb-tabs__tab&quot;
+        role=&quot;tab&quot;
+        id=&quot;workspace-tab-archive&quot;
+        aria-controls=&quot;workspace-panel-archive&quot;
+        aria-selected=&quot;false&quot;
+        tabindex=&quot;-1&quot;
+        disabled
+      &gt;
+        &lt;span class=&quot;workspace-tab-label&quot;&gt;Archive&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;button
+      type=&quot;button&quot;
+      class=&quot;workspace-more hb-button hb-button_view_outlined&quot;
+      aria-haspopup=&quot;menu&quot;
+      aria-expanded=&quot;false&quot;
+      aria-controls=&quot;workspace-menu&quot;
+      hidden
+    &gt;
+      More
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;workspace-menu hb-popover&quot; role=&quot;menu&quot; aria-label=&quot;More sections&quot; id=&quot;workspace-menu&quot; hidden&gt;&lt;/div&gt;
+  &lt;section role=&quot;tabpanel&quot; id=&quot;workspace-panel-overview&quot; aria-labelledby=&quot;workspace-tab-overview&quot; tabindex=&quot;0&quot;&gt;
+    &lt;strong&gt;Overview&lt;/strong&gt;
+    &lt;p&gt;Your workspace is up to date.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section role=&quot;tabpanel&quot; id=&quot;workspace-panel-issues&quot; aria-labelledby=&quot;workspace-tab-issues&quot; tabindex=&quot;0&quot; hidden&gt;
+    &lt;strong&gt;Issues&lt;/strong&gt;
+    &lt;p&gt;There are no open issues.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section role=&quot;tabpanel&quot; id=&quot;workspace-panel-activity&quot; aria-labelledby=&quot;workspace-tab-activity&quot; tabindex=&quot;0&quot; hidden&gt;
+    &lt;strong&gt;Activity&lt;/strong&gt;
+    &lt;p&gt;Twelve changes were recorded this week.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section role=&quot;tabpanel&quot; id=&quot;workspace-panel-reports&quot; aria-labelledby=&quot;workspace-tab-reports&quot; tabindex=&quot;0&quot; hidden&gt;
+    &lt;strong&gt;Reports and performance analysis&lt;/strong&gt;
+    &lt;p&gt;Compare traffic and response times across releases.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section role=&quot;tabpanel&quot; id=&quot;workspace-panel-settings&quot; aria-labelledby=&quot;workspace-tab-settings&quot; tabindex=&quot;0&quot; hidden&gt;
+    &lt;strong&gt;Settings&lt;/strong&gt;
+    &lt;p&gt;Manage workspace preferences.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section role=&quot;tabpanel&quot; id=&quot;workspace-panel-archive&quot; aria-labelledby=&quot;workspace-tab-archive&quot; tabindex=&quot;0&quot; hidden&gt;
+    &lt;strong&gt;Archive&lt;/strong&gt;
+    &lt;p&gt;Archived workspaces are read-only.&lt;/p&gt;
+  &lt;/section&gt;
 &lt;/div&gt;</code></pre>
             </details>
           </div>
@@ -463,10 +771,10 @@
                 <a class="hb-tabs__tab" role="tab" data-state="active" href="#">Headless active</a>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-tabs&quot; role=&quot;tablist&quot; aria-label=&quot;States&quot;&gt;
   &lt;button type=&quot;button&quot; class=&quot;hb-tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot;&gt;Active&lt;/button&gt;
@@ -551,6 +859,10 @@
                   <td>Tab height.</td>
                 </tr>
                 <tr>
+                  <td><code>--hb-tabs-content-gap</code></td>
+                  <td>Gap between the label, icon and counter.</td>
+                </tr>
+                <tr>
                   <td><code>--hb-tabs-item-gap</code></td>
                   <td>Gap between tabs.</td>
                 </tr>
@@ -616,9 +928,9 @@
                 <button type="button" class="hb-tabs__tab" role="tab" aria-selected="false" disabled>Disabled</button>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
-              <pre class="demo-card__code" tabindex="0"><code>&lt;div
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre class="hb-accordion__content demo-card__code" tabindex="0"><code>&lt;div
   class=&quot;hb-tabs&quot;
   role=&quot;tablist&quot;
   aria-label=&quot;Custom color&quot;
@@ -636,9 +948,8 @@
           </div>
           <h2 id="docs-limits">Limits</h2>
           <p>
-            No <code>__icon</code>/<code>__counter</code> slots and no collapse-into-menu behavior for overflowing tabs
-            — both deferred. Tab panels, keyboard handling, and <code>aria-controls</code> wiring are the consumer&#39;s
-            responsibility.
+            The scroll modifier is CSS-only. Measuring tabs, managing More, connecting panels and implementing keyboard
+            navigation belong to the consumer. The catalogue demonstrates these behaviors in the workspace example.
           </p>
         </article>
       </main>

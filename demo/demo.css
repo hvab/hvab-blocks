@@ -216,22 +216,20 @@ pre {
   border-radius: var(--hb-radius-m);
 }
 
-.demo-card__source > summary {
-  padding: var(--hb-gap-3);
-  cursor: pointer;
-  border-block-start: 1px solid var(--hb-color-line-generic);
-}
-
 .demo-card__source {
   min-width: 0;
+  border-block-start: 1px solid var(--hb-color-line-generic);
 }
 
 .demo-card__code,
 .demo-docs > pre {
   max-height: 30rem;
-  padding: var(--hb-gap-3);
   overflow: auto;
   background-color: var(--hb-color-base-generic);
+}
+
+.demo-docs > pre {
+  padding: var(--hb-gap-3);
 }
 
 .demo-card__preview {

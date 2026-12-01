@@ -52,6 +52,7 @@
               <option value="./textarea.html">textarea</option>
             </optgroup>
             <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html">label</option>
@@ -203,6 +204,13 @@
           <section aria-labelledby="nav-content">
             <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-content">Content</h2>
             <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
@@ -365,10 +373,10 @@
             >
               <div class="hb-skeleton" style="--hb-skeleton-height: 16px"></div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-skeleton&quot; style=&quot;--hb-skeleton-height: 16px&quot;&gt;&lt;/div&gt;</code></pre>
             </details>
@@ -388,10 +396,10 @@
               <div class="hb-skeleton hb-skeleton_size_l"></div>
               <div class="hb-skeleton hb-skeleton_size_xl"></div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-skeleton hb-skeleton_size_xs&quot;&gt;&lt;/div&gt;
 &lt;div class=&quot;hb-skeleton hb-skeleton_size_s&quot;&gt;&lt;/div&gt;
@@ -417,10 +425,10 @@
               <div class="hb-skeleton hb-skeleton_variant_square hb-skeleton_size_l"></div>
               <div class="hb-skeleton hb-skeleton_variant_text"></div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-skeleton hb-skeleton_variant_circle hb-skeleton_size_l&quot;&gt;&lt;/div&gt;
 &lt;div class=&quot;hb-skeleton hb-skeleton_variant_square hb-skeleton_size_l&quot;&gt;&lt;/div&gt;
@@ -441,10 +449,10 @@
               <div class="hb-skeleton hb-skeleton_animation_gradient" style="--hb-skeleton-height: 16px"></div>
               <div class="hb-skeleton hb-skeleton_animation_pulse" style="--hb-skeleton-height: 16px"></div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-skeleton hb-skeleton_animation_gradient&quot; style=&quot;--hb-skeleton-height: 16px&quot;&gt;&lt;/div&gt;
 &lt;div class=&quot;hb-skeleton hb-skeleton_animation_pulse&quot; style=&quot;--hb-skeleton-height: 16px&quot;&gt;&lt;/div&gt;</code></pre>
@@ -525,9 +533,9 @@
                 style="--hb-skeleton-height: 16px; --hb-skeleton-background: var(--hb-color-base-info-light)"
               ></div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
-              <pre class="demo-card__code" tabindex="0"><code>&lt;div
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre class="hb-accordion__content demo-card__code" tabindex="0"><code>&lt;div
   class=&quot;hb-skeleton hb-skeleton_animation_gradient&quot;
   style=&quot;--hb-skeleton-height: 16px; --hb-skeleton-background: var(--hb-color-base-info-light)&quot;
 &gt;&lt;/div&gt;</code></pre>
@@ -543,10 +551,10 @@
                 <div class="hb-skeleton hb-skeleton_variant_text"></div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div style=&quot;--hb-skeleton-height: 12px; font-size: 16px; line-height: 24px&quot;&gt;
   &lt;div class=&quot;hb-skeleton hb-skeleton_size_m&quot;&gt;&lt;/div&gt;
@@ -563,9 +571,9 @@
                 style="--hb-skeleton-height: 16px; --hb-skeleton-animation: hb-skeleton-pulse 2s linear infinite"
               ></div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
-              <pre class="demo-card__code" tabindex="0"><code>&lt;div
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre class="hb-accordion__content demo-card__code" tabindex="0"><code>&lt;div
   class=&quot;hb-skeleton hb-skeleton_animation_pulse&quot;
   style=&quot;--hb-skeleton-height: 16px; --hb-skeleton-animation: hb-skeleton-pulse 2s linear infinite&quot;
 &gt;&lt;/div&gt;</code></pre>

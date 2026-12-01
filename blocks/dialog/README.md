@@ -101,11 +101,75 @@ Sizes control the dialog width; the surrounding panel width follows.
 </div>
 ```
 
+## Scrollable form
+
+Put `hb-dialog_scroll_body` on the direct child of an `hb-modal__panel`. The panel constrains the form to its available height. Its body scrolls while the header and footer stay in place. In a custom panel the form inherits the panel’s maximum block size; use a definite length for that limit. Put the close control inside this header to reserve its width alongside a wrapping title. The ordinary dialog keeps its intrinsic height. This example uses the native modal for focus, Escape and return to the opener.
+
+```html demo
+<button type="button" class="hb-button hb-button_view_outlined hb-button_size_xl" id="export-settings-open">
+  Edit export settings
+</button>
+<dialog class="hb-modal__panel" id="export-settings" aria-labelledby="export-settings-title">
+  <form method="dialog" class="hb-dialog hb-dialog_scroll_body">
+    <div class="hb-dialog__header">
+      <div class="hb-dialog__title" id="export-settings-title">Workspace export and delivery settings</div>
+      <button
+        class="hb-dialog__close hb-button hb-button_view_flat hb-button_size_xl"
+        type="button"
+        aria-label="Close"
+        data-dismiss
+      >
+        ×
+      </button>
+    </div>
+    <div class="hb-dialog__body">
+      <label class="hb-field">
+        <span class="hb-field__label">Workspace name</span>
+        <input class="hb-text-input" type="text" />
+      </label>
+      <label class="hb-field">
+        <span class="hb-field__label">Owner</span>
+        <input class="hb-text-input" type="text" />
+      </label>
+      <label class="hb-field">
+        <span class="hb-field__label">Team</span>
+        <input class="hb-text-input" type="text" />
+      </label>
+      <label class="hb-field">
+        <span class="hb-field__label">Project</span>
+        <input class="hb-text-input" type="text" />
+      </label>
+      <label class="hb-field">
+        <span class="hb-field__label">Contact email</span>
+        <input class="hb-text-input" type="email" />
+      </label>
+      <label class="hb-field">
+        <span class="hb-field__label">Export folder</span>
+        <input class="hb-text-input" type="text" />
+      </label>
+      <label class="hb-field">
+        <span class="hb-field__label">Archive name</span>
+        <input class="hb-text-input" type="text" />
+      </label>
+      <label class="hb-field">
+        <span class="hb-field__label">Delivery notes</span>
+        <input class="hb-text-input" type="text" />
+      </label>
+    </div>
+    <div class="hb-dialog__footer">
+      <button class="hb-button hb-button_view_outlined" data-dismiss type="button">Cancel</button>
+      <button class="hb-button hb-button_view_action" value="save">Save export settings</button>
+    </div>
+  </form>
+</dialog>
+```
+
 ## Modifiers
 
-| Modifier           | Values        | Default | Purpose       |
-| ------------------ | ------------- | ------- | ------------- |
-| `hb-dialog_size_*` | `s`, `m`, `l` | `s`     | Dialog width. |
+| Modifier                | Values        | Default | Purpose                              |
+| ----------------------- | ------------- | ------- | ------------------------------------ |
+| `hb-dialog_size_*`      | `s`, `m`, `l` | `s`     | Dialog width.                        |
+| `hb-dialog_scroll_body` | body          | off     | Restrict scrolling to the form body. |
 
 ## Public Tokens
 
@@ -113,6 +177,7 @@ Sizes control the dialog width; the surrounding panel width follows.
 | ----------------------------------------- | -------------------------------------------------------------- |
 | `--hb-dialog-width`                       | Dialog width.                                                  |
 | `--hb-dialog-side-padding`                | Inline padding of header/body/footer.                          |
+| `--hb-dialog-header-gap`                  | Gap between a scrollable form title and its close control.     |
 | `--hb-dialog-header-padding-top`          | Header top padding.                                            |
 | `--hb-dialog-header-padding-bottom`       | Header bottom padding.                                         |
 | `--hb-dialog-title-size`                  | Title font size.                                               |
@@ -139,4 +204,4 @@ Sizes control the dialog width; the surrounding panel width follows.
 
 ## Limits
 
-No sticky header/footer while the body scrolls — deferred. The `dialog`/`aria-modal` role placement (on `hb-modal__panel` or on `hb-dialog`) is a consumer decision.
+For very small available heights, keep the title and actions short enough to leave room for at least one field. The `dialog`/`aria-modal` role placement (on `hb-modal__panel` or on `hb-dialog`) is a consumer decision.

@@ -52,6 +52,7 @@
               <option value="./textarea.html">textarea</option>
             </optgroup>
             <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html">label</option>
@@ -204,6 +205,13 @@
           <section aria-labelledby="nav-content">
             <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-content">Content</h2>
             <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
@@ -372,10 +380,10 @@
               <button type="button" class="hb-button hb-button_view_outlined">Outlined</button>
               <button type="button" class="hb-button hb-button_view_flat">Flat</button>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_action&quot;&gt;Action&lt;/button&gt;
 &lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_normal&quot;&gt;Normal&lt;/button&gt;
@@ -402,10 +410,10 @@
                 Loading
               </button>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_action&quot; data-loading aria-busy=&quot;true&quot;&gt;
   &lt;span class=&quot;hb-spin hb-spin_size_xs&quot; style=&quot;--hb-spin-color: var(--hb-color-text-brand-contrast)&quot;&gt;
@@ -452,10 +460,10 @@
               <button type="button" class="hb-button hb-button_view_normal hb-button_size_l">l</button>
               <button type="button" class="hb-button hb-button_view_normal hb-button_size_xl">xl</button>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_normal hb-button_size_xs&quot;&gt;xs&lt;/button&gt;
 &lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_normal hb-button_size_s&quot;&gt;s&lt;/button&gt;
@@ -514,10 +522,10 @@
               <button type="button" class="hb-button hb-button_view_normal" aria-disabled="true">ARIA disabled</button>
               <button type="button" class="hb-button hb-button_view_outlined" data-disabled>Data disabled</button>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_action&quot; disabled&gt;Native disabled&lt;/button&gt;
 &lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_normal&quot; aria-disabled=&quot;true&quot;&gt;ARIA disabled&lt;/button&gt;
@@ -534,10 +542,10 @@
                 Loading disabled
               </button>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_action&quot; data-loading&gt;Data loading&lt;/button&gt;
 &lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_normal&quot; aria-busy=&quot;true&quot;&gt;ARIA busy&lt;/button&gt;
@@ -640,10 +648,10 @@
                 Height 52
               </button>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_action&quot; style=&quot;--hb-button-radius: 999px&quot;&gt;Pill radius&lt;/button&gt;
 &lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_normal&quot; style=&quot;--hb-button-height: 52px&quot;&gt;Height 52&lt;/button&gt;</code></pre>

@@ -4,8 +4,8 @@
  * @block alert
  * @summary Inline notification banner (not a toast), themed by semantic role.
  * @host div[role="alert"]
- * @elements hb-alert__icon, hb-alert__content, hb-alert__title, hb-alert__message, hb-alert__actions, hb-alert__close
- * @modifiers hb-alert_theme_info|success|warning|danger
+ * @elements hb-alert__icon, hb-alert__content, hb-alert__body, hb-alert__title, hb-alert__message, hb-alert__actions, hb-alert__close
+ * @modifiers hb-alert_theme_info|success|warning|danger, hb-alert_size_s|l, hb-alert_layout_inline
  * @tokens --hb-alert-*
  * @docs ./README.md
  *
@@ -77,6 +77,58 @@
 .hb-alert__close {
   flex-shrink: 0;
   margin-inline-start: var(--hb-alert-icon-gap, var(--_alert-icon-gap));
+}
+
+/* Sizes */
+.hb-alert.hb-alert_size_s {
+  --_alert-padding-block: var(--hb-gap-2);
+  --_alert-padding-inline: var(--hb-gap-3);
+  --_alert-icon-gap: var(--hb-gap-2);
+  --_alert-actions-indent: var(--hb-gap-2);
+  --_alert-title-size: var(--hb-typography-subheader-1-size);
+  --_alert-title-line: var(--hb-typography-subheader-1-line);
+}
+
+.hb-alert.hb-alert_size_l {
+  --_alert-padding-block: var(--hb-gap-5);
+  --_alert-padding-inline: var(--hb-gap-6);
+  --_alert-icon-gap: var(--hb-gap-4);
+  --_alert-actions-indent: var(--hb-gap-4);
+  --_alert-title-size: var(--hb-typography-subheader-3-size);
+  --_alert-title-line: var(--hb-typography-subheader-3-line);
+  --_alert-message-size: var(--hb-typography-body-2-size);
+  --_alert-message-line: var(--hb-typography-body-2-line);
+}
+
+.hb-alert.hb-alert_layout_inline {
+  --_alert-body-basis: 12rem;
+  --_alert-action-padding-block: var(--hb-gap-1);
+}
+
+.hb-alert.hb-alert_layout_inline > .hb-alert__content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hb-alert-actions-indent, var(--_alert-actions-indent));
+  align-items: center;
+}
+
+.hb-alert.hb-alert_layout_inline > .hb-alert__content > .hb-alert__body {
+  flex: 1 1 var(--hb-alert-body-basis, var(--_alert-body-basis));
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.hb-alert.hb-alert_layout_inline > .hb-alert__content > .hb-alert__actions {
+  max-inline-size: 100%;
+  margin-block-start: 0;
+}
+
+.hb-alert.hb-alert_layout_inline > .hb-alert__content > .hb-alert__actions > .hb-button {
+  max-inline-size: 100%;
+  block-size: auto;
+  padding-block: var(--hb-alert-action-padding-block, var(--_alert-action-padding-block));
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 /* Themes */

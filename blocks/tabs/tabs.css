@@ -4,7 +4,7 @@
  * @block tabs
  * @summary Tab list skin: the tablist itself plus its tab items.
  * @host div[role="tablist"]
- * @elements hb-tabs__tab
+ * @elements hb-tabs__tab, hb-tabs__icon, hb-tabs__counter
  * @modifiers hb-tabs_size_l|xl, hb-tabs_overflow_scroll
  * @states [aria-selected="true"]/[data-state="active"] (__tab), :disabled/[aria-disabled]/[data-disabled] (__tab)
  * @tokens --hb-tabs-*
@@ -17,6 +17,7 @@
 .hb-tabs {
   --_tabs-item-height: 36px;
   --_tabs-item-gap: 24px;
+  --_tabs-content-gap: var(--hb-gap-1);
   --_tabs-indicator-width: 2px;
   --_tabs-indicator-color: var(--hb-color-line-brand);
   --_tabs-line-width: var(--hb-size-border-width);
@@ -41,6 +42,7 @@
 
   box-sizing: border-box;
   display: flex;
+  gap: var(--hb-tabs-content-gap, var(--_tabs-content-gap));
   align-items: center;
   height: var(--hb-tabs-item-height, var(--_tabs-item-height));
   padding: 0;
@@ -59,6 +61,11 @@
   transition:
     color var(--hb-duration-fast) var(--hb-ease-linear),
     border-color var(--hb-duration-fast) var(--hb-ease-linear);
+}
+
+.hb-tabs__icon,
+.hb-tabs__counter {
+  flex: none;
 }
 
 .hb-tabs__tab:hover {

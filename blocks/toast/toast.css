@@ -5,12 +5,13 @@
  * @summary Notification card plus the hb-toaster region the consumer stacks them into.
  * @host div (hb-toaster: fixed region; hb-toast: div[role="status"])
  * @elements hb-toast__icon, hb-toast__content, hb-toast__title, hb-toast__message, hb-toast__actions, hb-toast__close
- * @modifiers hb-toast_theme_info|success|warning|danger
+ * @modifiers hb-toast_theme_info|success|warning|danger, hb-toast_animated, hb-toaster_mobile-wide
+ * @states [data-placement="top-start"|"top-end"|"bottom-start"|"bottom-end"] (region)
  * @tokens --hb-toast-*, --hb-toaster-*
  * @docs ./README.md
  *
  * Two tightly coupled classes in one file — the region is meaningless without cards, and the
- * card lives in the region. Queueing, auto-dismiss timers, enter/exit animation, and portal/
+ * card lives in the region. Queueing, auto-dismiss timers, mounting/dismissal, and portal/
  * stacking are ENTIRELY the consumer's responsibility; CSS only styles the card and lays out
  * the region (fixed, bottom-end corner by default).
  */
@@ -39,6 +40,23 @@
   width: auto;
   max-width: var(--hb-toaster-width, var(--_toaster-width));
   margin-inline-start: auto;
+}
+
+/* Corner names use the block edge followed by the logical inline edge. */
+.hb-toaster[data-placement='top-start'],
+.hb-toaster[data-placement='top-end'] {
+  inset-block: var(--hb-toaster-inset-block, var(--_toaster-inset-block)) auto;
+}
+
+.hb-toaster[data-placement='top-start'],
+.hb-toaster[data-placement='bottom-start'] {
+  margin-inline: 0 auto;
+}
+
+@media (max-width: 480px) {
+  .hb-toaster.hb-toaster_mobile-wide {
+    --_toaster-width: none;
+  }
 }
 
 /* --- Card --- */
@@ -155,4 +173,20 @@
 .hb-toast.hb-toast_theme_danger {
   --_toast-background: var(--hb-color-base-danger-light);
   --_toast-icon-color: var(--hb-color-text-danger-heavy);
+}
+
+@keyframes hb-toast-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hb-toast.hb-toast_animated {
+    animation: hb-toast-enter var(--hb-duration-fast) var(--hb-ease-out);
+  }
 }

@@ -8,6 +8,8 @@
     <script src="./demo.js"></script>
     <link rel="stylesheet" href="../index.css" />
     <link rel="stylesheet" href="./demo.css" />
+    <link rel="stylesheet" href="./alert.css" />
+    <script defer src="./alert.js"></script>
   </head>
   <body>
     <a class="demo-skip-link" href="#main-content">Skip to content</a>
@@ -52,6 +54,7 @@
               <option value="./textarea.html">textarea</option>
             </optgroup>
             <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html">label</option>
@@ -203,6 +206,13 @@
           <section aria-labelledby="nav-content">
             <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-content">Content</h2>
             <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
@@ -369,10 +379,10 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-alert&quot; role=&quot;alert&quot;&gt;
   &lt;div class=&quot;hb-alert__content&quot;&gt;
@@ -396,10 +406,10 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-alert hb-alert_theme_info&quot; role=&quot;alert&quot;&gt;
   &lt;svg class=&quot;hb-alert__icon hb-icon&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;
@@ -435,10 +445,10 @@
                 </button>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-alert hb-alert_theme_warning&quot; role=&quot;alert&quot;&gt;
   &lt;div class=&quot;hb-alert__content&quot;&gt;
@@ -476,10 +486,10 @@
                 <div class="hb-alert__content"><div class="hb-alert__message">Danger</div></div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-alert&quot; role=&quot;alert&quot;&gt;
   &lt;div class=&quot;hb-alert__content&quot;&gt;&lt;div class=&quot;hb-alert__message&quot;&gt;Normal&lt;/div&gt;&lt;/div&gt;
@@ -498,6 +508,225 @@
 &lt;/div&gt;</code></pre>
             </details>
           </div>
+          <h2 id="docs-sizes">Sizes</h2>
+          <p>
+            Small, default and large change padding, spacing and typography through the same public roles. The title is
+            optional.
+          </p>
+          <div class="demo-card">
+            <div
+              class="demo-card__preview demo-card__preview_block_alert demo-card__preview_variant_sizes demo-card__preview_example_alert_sizes"
+            >
+              <div class="hb-alert hb-alert_size_s hb-alert_theme_info" role="status">
+                <div class="hb-alert__content">
+                  <div class="hb-alert__message">Files are synced.</div>
+                </div>
+              </div>
+              <div class="hb-alert hb-alert_theme_info" role="status">
+                <div class="hb-alert__content">
+                  <div class="hb-alert__title">Sync complete</div>
+                  <div class="hb-alert__message">Files are synced.</div>
+                </div>
+              </div>
+              <div class="hb-alert hb-alert_size_l hb-alert_theme_info" role="status">
+                <div class="hb-alert__content">
+                  <div class="hb-alert__title">Sync complete</div>
+                  <div class="hb-alert__message">Files are synced.</div>
+                </div>
+              </div>
+            </div>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;div class=&quot;hb-alert hb-alert_size_s hb-alert_theme_info&quot; role=&quot;status&quot;&gt;
+  &lt;div class=&quot;hb-alert__content&quot;&gt;
+    &lt;div class=&quot;hb-alert__message&quot;&gt;Files are synced.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;hb-alert hb-alert_theme_info&quot; role=&quot;status&quot;&gt;
+  &lt;div class=&quot;hb-alert__content&quot;&gt;
+    &lt;div class=&quot;hb-alert__title&quot;&gt;Sync complete&lt;/div&gt;
+    &lt;div class=&quot;hb-alert__message&quot;&gt;Files are synced.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;hb-alert hb-alert_size_l hb-alert_theme_info&quot; role=&quot;status&quot;&gt;
+  &lt;div class=&quot;hb-alert__content&quot;&gt;
+    &lt;div class=&quot;hb-alert__title&quot;&gt;Sync complete&lt;/div&gt;
+    &lt;div class=&quot;hb-alert__message&quot;&gt;Files are synced.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+          <h2 id="docs-responsive-actions">Responsive actions</h2>
+          <p>
+            The sidebar and workspace show the same warning at different widths. Resize the workspace using the slider.
+            The inline layout groups title and message in <code>__body</code>. When that group&#39;s preferred width and
+            the actions fit, they share a row. Otherwise the actions move below the message and wrap between buttons.
+            Direct <code>.hb-button</code> children of <code>__actions</code> also wrap long labels within each button.
+            Custom action controls should allow their labels to wrap.
+          </p>
+          <div class="demo-card">
+            <div
+              class="demo-card__preview demo-card__preview_block_alert demo-card__preview_variant_responsive-actions demo-card__preview_example_alert_responsive-actions"
+            >
+              <label class="alert-width"
+                >Workspace width
+                <input type="range" min="14" max="58" value="58" step="1" aria-controls="workspace-alert" />
+              </label>
+              <div class="alert-columns">
+                <section class="alert-column alert-column-sidebar">
+                  <h3 class="hb-text hb-text_typography_subheader-2">Sidebar</h3>
+                  <div class="alert-example" id="sidebar-alert">
+                    <div class="hb-alert hb-alert_layout_inline hb-alert_theme_warning" role="alert">
+                      <svg class="hb-alert__icon hb-icon" viewBox="0 0 16 16" aria-hidden="true">
+                        <path fill="currentColor" d="M8 1 0 15h16zm-1 5h2v4H7zm0 5h2v2H7z" />
+                      </svg>
+                      <div class="hb-alert__content">
+                        <div class="hb-alert__body">
+                          <div class="hb-alert__title">Storage almost full</div>
+                          <div class="hb-alert__message">Your workspace is using 92% of its storage.</div>
+                        </div>
+                        <div class="hb-alert__actions">
+                          <button type="button" class="hb-button hb-button_view_outlined" data-storage="usage">
+                            Review storage usage
+                          </button>
+                          <button type="button" class="hb-button hb-button_view_normal" data-storage="cleanup">
+                            View cleanup suggestions
+                          </button>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        class="hb-alert__close hb-button hb-button_view_flat"
+                        aria-label="Dismiss storage warning"
+                      >
+                        ×
+                      </button>
+                    </div>
+                    <button type="button" class="alert-restore hb-button hb-button_view_outlined" hidden>
+                      Show storage warning
+                    </button>
+                    <output class="alert-result" aria-live="polite"></output>
+                  </div>
+                </section>
+                <section class="alert-column alert-column-workspace">
+                  <h3 class="hb-text hb-text_typography_subheader-2">Workspace</h3>
+                  <div class="alert-example" id="workspace-alert">
+                    <div class="hb-alert hb-alert_layout_inline hb-alert_theme_warning" role="alert">
+                      <svg class="hb-alert__icon hb-icon" viewBox="0 0 16 16" aria-hidden="true">
+                        <path fill="currentColor" d="M8 1 0 15h16zm-1 5h2v4H7zm0 5h2v2H7z" />
+                      </svg>
+                      <div class="hb-alert__content">
+                        <div class="hb-alert__body">
+                          <div class="hb-alert__title">Storage almost full</div>
+                          <div class="hb-alert__message">Your workspace is using 92% of its storage.</div>
+                        </div>
+                        <div class="hb-alert__actions">
+                          <button type="button" class="hb-button hb-button_view_outlined" data-storage="usage">
+                            Review storage usage
+                          </button>
+                          <button type="button" class="hb-button hb-button_view_normal" data-storage="cleanup">
+                            View cleanup suggestions
+                          </button>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        class="hb-alert__close hb-button hb-button_view_flat"
+                        aria-label="Dismiss storage warning"
+                      >
+                        ×
+                      </button>
+                    </div>
+                    <button type="button" class="alert-restore hb-button hb-button_view_outlined" hidden>
+                      Show storage warning
+                    </button>
+                    <output class="alert-result" aria-live="polite"></output>
+                  </div>
+                </section>
+              </div>
+            </div>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;label class=&quot;alert-width&quot;
+  &gt;Workspace width
+  &lt;input type=&quot;range&quot; min=&quot;14&quot; max=&quot;58&quot; value=&quot;58&quot; step=&quot;1&quot; aria-controls=&quot;workspace-alert&quot; /&gt;
+&lt;/label&gt;
+&lt;div class=&quot;alert-columns&quot;&gt;
+  &lt;section class=&quot;alert-column alert-column-sidebar&quot;&gt;
+    &lt;h3 class=&quot;hb-text hb-text_typography_subheader-2&quot;&gt;Sidebar&lt;/h3&gt;
+    &lt;div class=&quot;alert-example&quot; id=&quot;sidebar-alert&quot;&gt;
+      &lt;div class=&quot;hb-alert hb-alert_layout_inline hb-alert_theme_warning&quot; role=&quot;alert&quot;&gt;
+        &lt;svg class=&quot;hb-alert__icon hb-icon&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;
+          &lt;path fill=&quot;currentColor&quot; d=&quot;M8 1 0 15h16zm-1 5h2v4H7zm0 5h2v2H7z&quot; /&gt;
+        &lt;/svg&gt;
+        &lt;div class=&quot;hb-alert__content&quot;&gt;
+          &lt;div class=&quot;hb-alert__body&quot;&gt;
+            &lt;div class=&quot;hb-alert__title&quot;&gt;Storage almost full&lt;/div&gt;
+            &lt;div class=&quot;hb-alert__message&quot;&gt;Your workspace is using 92% of its storage.&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;hb-alert__actions&quot;&gt;
+            &lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_outlined&quot; data-storage=&quot;usage&quot;&gt;
+              Review storage usage
+            &lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_normal&quot; data-storage=&quot;cleanup&quot;&gt;
+              View cleanup suggestions
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;button
+          type=&quot;button&quot;
+          class=&quot;hb-alert__close hb-button hb-button_view_flat&quot;
+          aria-label=&quot;Dismiss storage warning&quot;
+        &gt;
+          ×
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;button type=&quot;button&quot; class=&quot;alert-restore hb-button hb-button_view_outlined&quot; hidden&gt;Show storage warning&lt;/button&gt;
+      &lt;output class=&quot;alert-result&quot; aria-live=&quot;polite&quot;&gt;&lt;/output&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;alert-column alert-column-workspace&quot;&gt;
+    &lt;h3 class=&quot;hb-text hb-text_typography_subheader-2&quot;&gt;Workspace&lt;/h3&gt;
+    &lt;div class=&quot;alert-example&quot; id=&quot;workspace-alert&quot;&gt;
+      &lt;div class=&quot;hb-alert hb-alert_layout_inline hb-alert_theme_warning&quot; role=&quot;alert&quot;&gt;
+        &lt;svg class=&quot;hb-alert__icon hb-icon&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;
+          &lt;path fill=&quot;currentColor&quot; d=&quot;M8 1 0 15h16zm-1 5h2v4H7zm0 5h2v2H7z&quot; /&gt;
+        &lt;/svg&gt;
+        &lt;div class=&quot;hb-alert__content&quot;&gt;
+          &lt;div class=&quot;hb-alert__body&quot;&gt;
+            &lt;div class=&quot;hb-alert__title&quot;&gt;Storage almost full&lt;/div&gt;
+            &lt;div class=&quot;hb-alert__message&quot;&gt;Your workspace is using 92% of its storage.&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;hb-alert__actions&quot;&gt;
+            &lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_outlined&quot; data-storage=&quot;usage&quot;&gt;
+              Review storage usage
+            &lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_normal&quot; data-storage=&quot;cleanup&quot;&gt;
+              View cleanup suggestions
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;button
+          type=&quot;button&quot;
+          class=&quot;hb-alert__close hb-button hb-button_view_flat&quot;
+          aria-label=&quot;Dismiss storage warning&quot;
+        &gt;
+          ×
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;button type=&quot;button&quot; class=&quot;alert-restore hb-button hb-button_view_outlined&quot; hidden&gt;Show storage warning&lt;/button&gt;
+      &lt;output class=&quot;alert-result&quot; aria-live=&quot;polite&quot;&gt;&lt;/output&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
           <h2 id="docs-modifiers">Modifiers</h2>
           <div class="demo-table" tabindex="0" role="region" aria-label="Modifiers table">
             <table>
@@ -510,6 +739,18 @@
                 </tr>
               </thead>
               <tbody>
+                <tr>
+                  <td><code>hb-alert_size_*</code></td>
+                  <td><code>s</code>, <code>l</code></td>
+                  <td><code>m</code></td>
+                  <td>Padding, gaps and type scale.</td>
+                </tr>
+                <tr>
+                  <td><code>hb-alert_layout_inline</code></td>
+                  <td><code>inline</code></td>
+                  <td>stacked</td>
+                  <td>Place actions beside the message when they fit.</td>
+                </tr>
                 <tr>
                   <td><code>hb-alert_theme_*</code></td>
                   <td><code>info</code>, <code>success</code>, <code>warning</code>, <code>danger</code></td>
@@ -529,6 +770,14 @@
                 </tr>
               </thead>
               <tbody>
+                <tr>
+                  <td><code>--hb-alert-body-basis</code></td>
+                  <td>Preferred message width in the inline layout (12rem).</td>
+                </tr>
+                <tr>
+                  <td><code>--hb-alert-action-padding-block</code></td>
+                  <td>Block padding of inline-layout action buttons.</td>
+                </tr>
                 <tr>
                   <td><code>--hb-alert-padding-block</code></td>
                   <td>Block padding.</td>
@@ -555,7 +804,7 @@
                 </tr>
                 <tr>
                   <td><code>--hb-alert-actions-indent</code></td>
-                  <td>Space above <code>__actions</code>.</td>
+                  <td>Gap between the message and actions.</td>
                 </tr>
                 <tr>
                   <td><code>--hb-alert-actions-gap</code></td>
@@ -600,10 +849,10 @@
                 <div class="hb-alert__content"><div class="hb-alert__message">Custom background</div></div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-alert&quot; role=&quot;alert&quot; style=&quot;--hb-alert-background: var(--hb-color-base-generic-hover)&quot;&gt;
   &lt;div class=&quot;hb-alert__content&quot;&gt;&lt;div class=&quot;hb-alert__message&quot;&gt;Custom background&lt;/div&gt;&lt;/div&gt;
@@ -612,9 +861,9 @@
           </div>
           <h2 id="docs-limits">Limits</h2>
           <p>
-            One size only — <code>s</code>/<code>l</code> variants are deferred. <code>__actions</code> lays out as
-            wrapped inline buttons; a horizontal-only layout variant is deferred. The
-            <code>role=&quot;alert&quot;</code> host and any dismiss/auto-hide behavior belong to the consumer.
+            The consumer provides the appropriate announcement semantics, action handlers and dismiss/restore behavior.
+            The base layout keeps actions below the message. The inline layout adapts to its own available width without
+            a viewport or container-query threshold.
           </p>
         </article>
       </main>

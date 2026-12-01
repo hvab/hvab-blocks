@@ -1,6 +1,6 @@
 # Toast
 
-Notification card (`hb-toast`) plus the `hb-toaster` region the consumer stacks cards into. The two classes live in one file because the region is meaningless without cards. Queueing, auto-dismiss timers, enter/exit animation, and portal/stacking are entirely the consumer's responsibility — CSS only styles the card and lays out the region.
+Notification card (`hb-toast`) plus the `hb-toaster` region the consumer stacks cards into. The two classes live in one file because the region is meaningless without cards. The consumer owns the queue, dismissal and stacking context. A newly mounted card can opt into a brief fade.
 
 ## Usage
 
@@ -122,22 +122,73 @@ Messages use `text-primary` in every theme; status tints and icon colors are unc
 </div>
 ```
 
+## Notification positions
+
+Set the region’s `data-placement` to `top-start`, `top-end`, `bottom-start` or `bottom-end` (default). Choose a corner, add notifications and dismiss them individually. The preview stands in for the viewport; cards follow insertion order from top to bottom in every corner. The example retains the last three notifications and scrolls its preview stack when necessary. Moving the region preserves its cards.
+
+At viewport widths up to 480px, `hb-toaster_mobile-wide` removes the default width cap and fills the space between both logical insets. An explicit `--hb-toaster-width` still sets a maximum. A mounted `hb-toast_animated` fades in when motion is enabled; with reduced motion it appears immediately.
+
+```html demo
+<div id="notification-positions">
+  <label class="hb-field">
+    <span class="hb-field__label">Notification corner</span>
+    <select class="hb-select hb-select_size_xl" name="corner">
+      <option value="bottom-end">Bottom end</option>
+      <option value="bottom-start">Bottom start</option>
+      <option value="top-end">Top end</option>
+      <option value="top-start">Top start</option>
+    </select>
+  </label>
+  <label class="hb-checkbox hb-checkbox_size_xl">
+    <input class="hb-checkbox__control" type="checkbox" name="mobile" checked />
+    <span class="hb-checkbox__box" aria-hidden="true"></span>
+    <span class="hb-checkbox__label">Full width on mobile</span>
+  </label>
+  <button class="hb-button hb-button_view_outlined hb-button_size_xl" type="button" data-add>Add notification</button>
+  <div class="demo-toast-frame">
+    <div
+      class="hb-toaster hb-toaster_mobile-wide"
+      role="region"
+      aria-label="Export notifications"
+      aria-live="polite"
+    ></div>
+  </div>
+  <template>
+    <div class="hb-toast hb-toast_animated">
+      <div class="hb-toast__content">
+        <div class="hb-toast__title"></div>
+        <div class="hb-toast__message">Your workspace export is ready to download.</div>
+      </div>
+      <button
+        class="hb-toast__close hb-button hb-button_view_flat hb-button_size_xl"
+        type="button"
+        aria-label="Dismiss notification"
+      >
+        ×
+      </button>
+    </div>
+  </template>
+</div>
+```
+
 ## Modifiers
 
-| Modifier           | Values                                 | Default | Purpose                                  |
-| ------------------ | -------------------------------------- | ------- | ---------------------------------------- |
-| `hb-toast_theme_*` | `info`, `success`, `warning`, `danger` | neutral | Tints the whole card and the icon color. |
+| Modifier                 | Values                                 | Default | Purpose                                  |
+| ------------------------ | -------------------------------------- | ------- | ---------------------------------------- |
+| `hb-toast_theme_*`       | `info`, `success`, `warning`, `danger` | neutral | Tints the whole card and the icon color. |
+| `hb-toaster_mobile-wide` | full                                   | off     | Use the available mobile width.          |
+| `hb-toast_animated`      | enter                                  | off     | Fade in on insertion.                    |
 
 ## Public Tokens
 
 ### `hb-toaster`
 
-| Token                       | Controls                                          |
-| --------------------------- | ------------------------------------------------- |
-| `--hb-toaster-inset-block`  | Distance from the block edge (bottom by default). |
-| `--hb-toaster-inset-inline` | Minimum distance from both inline edges.          |
-| `--hb-toaster-gap`          | Gap between stacked toasts.                       |
-| `--hb-toaster-width`        | Preferred maximum region width (default 320px).   |
+| Token                       | Controls                                                                |
+| --------------------------- | ----------------------------------------------------------------------- |
+| `--hb-toaster-inset-block`  | Distance from the block edge (bottom by default).                       |
+| `--hb-toaster-inset-inline` | Minimum distance from both inline edges.                                |
+| `--hb-toaster-gap`          | Gap between stacked toasts.                                             |
+| `--hb-toaster-width`        | Maximum region width (normally 320px, uncapped with mobile full width). |
 
 ### `hb-toast`
 
@@ -184,11 +235,11 @@ The toast block does not provide JavaScript behavior. The consumer owns:
 
 - the queue and how many toasts stack at once;
 - auto-dismiss timers and manual dismissal;
-- enter/exit animation and mount/unmount timing;
-- portal and stacking policy, and the toaster's screen corner.
+- mount/unmount timing and any exit animation;
+- portal and stacking policy, and which layout modifiers to apply.
 
 ## Limits
 
 The height limit covers one card, not the combined stack. The consumer must limit the queue/stack to the available viewport. Outside a toaster, the default height limit uses the whole viewport; override `--hb-toast-max-height` for other containers. Explicit height overrides and excessive padding/insets can exceed the available screen space and need consumer validation.
 
-Only the bottom-end corner is positioned by default — corner variants via modifiers, a separate mobile full-width variant, and built-in entrance keyframes are deferred. Width fitting uses the toaster's containing block; an ancestor that establishes a fixed-position containing block changes that boundary. Excessive inline insets or card padding can leave insufficient space and need consumer validation.
+Width fitting uses the toaster's containing block; an ancestor that establishes a fixed-position containing block changes that boundary. Excessive inline insets or card padding can leave insufficient space and need consumer validation.

@@ -52,6 +52,7 @@
               <option value="./textarea.html">textarea</option>
             </optgroup>
             <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html">label</option>
@@ -203,6 +204,13 @@
           <section aria-labelledby="nav-content">
             <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-content">Content</h2>
             <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
@@ -393,6 +401,11 @@
                   <td>No</td>
                   <td>Side-aware arrow. Requires <code>data-side</code> on the root.</td>
                 </tr>
+                <tr>
+                  <td><code>.hb-tooltip__excerpt</code></td>
+                  <td>No</td>
+                  <td>Optional limited-line text preview. Keep the arrow outside this element.</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -406,10 +419,10 @@
                 <span class="hb-tooltip__arrow"></span>
               </span>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;span class=&quot;hb-tooltip&quot; role=&quot;tooltip&quot;&gt;Tooltip without arrow&lt;/span&gt;
 &lt;span class=&quot;hb-tooltip&quot; role=&quot;tooltip&quot; data-side=&quot;top&quot;&gt;
@@ -438,10 +451,10 @@
                 >Left<span class="hb-tooltip__arrow"></span
               ></span>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;span class=&quot;hb-tooltip&quot; role=&quot;tooltip&quot; data-side=&quot;top&quot;&gt;Top&lt;span class=&quot;hb-tooltip__arrow&quot;&gt;&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;hb-tooltip&quot; role=&quot;tooltip&quot; data-side=&quot;right&quot;&gt;Right&lt;span class=&quot;hb-tooltip__arrow&quot;&gt;&lt;/span&gt;&lt;/span&gt;
@@ -452,9 +465,9 @@
           <h2 id="docs-narrow-containers">Narrow containers</h2>
           <p>
             Keep a tooltip brief and noninteractive. Bound its width using <code>--hb-tooltip-max-width</code> and the
-            space available at the placed bubble. The existing text wrapping can break a long filename; do not clip the
-            text or turn a tooltip into a scrollable panel. Longer explanations or content with actions belong in a
-            popover or dialog.
+            space available at the placed bubble. The existing text wrapping can break a long filename; keep standalone
+            hints fully readable without scrolling. Longer explanations or content with actions belong in a popover or
+            dialog.
           </p>
           <p>
             This static preview uses a 320px container and 16px gutters. The percentage is relative to that positioned
@@ -483,10 +496,10 @@
                 </span>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div style=&quot;position: relative; width: 320px; max-width: 100%; height: 140px&quot;&gt;
   &lt;span
@@ -511,6 +524,117 @@
             <code>aria-describedby</code> association shown in Usage and consumer-owned keyboard/pointer show and
             dismiss behavior on a real control.
           </p>
+          <h2 id="docs-float-surface-and-line-limit">Float surface and line limit</h2>
+          <p>
+            Use <code>.hb-tooltip_view_float</code> for a floating surface with primary text. Its arrow follows the same
+            background override as the bubble. Short hints can use either surface.
+          </p>
+          <div class="demo-card">
+            <div
+              class="demo-card__preview demo-card__preview_block_tooltip demo-card__preview_variant_float-surface-and-line-limit demo-card__preview_example_tooltip_float-surface-and-line-limit"
+            >
+              <span class="hb-tooltip" role="tooltip" data-side="top">
+                Draft saved<span class="hb-tooltip__arrow"></span>
+              </span>
+              <span class="hb-tooltip hb-tooltip_view_float" role="tooltip" data-side="top">
+                Draft saved<span class="hb-tooltip__arrow"></span>
+              </span>
+            </div>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;span class=&quot;hb-tooltip&quot; role=&quot;tooltip&quot; data-side=&quot;top&quot;&gt; Draft saved&lt;span class=&quot;hb-tooltip__arrow&quot;&gt;&lt;/span&gt; &lt;/span&gt;
+&lt;span class=&quot;hb-tooltip hb-tooltip_view_float&quot; role=&quot;tooltip&quot; data-side=&quot;top&quot;&gt;
+  Draft saved&lt;span class=&quot;hb-tooltip__arrow&quot;&gt;&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+            </details>
+          </div>
+          <p>
+            An import screen can show a limited preview beside a separate <strong>Import details</strong> disclosure.
+            Keep the full explanation there for keyboard and touch users. Without <code>.hb-tooltip__excerpt</code>, the
+            tooltip wraps in full. The excerpt accepts a positive integer line count and defaults to two lines. Only the
+            text is clipped, so the arrow remains visible. Keep actions outside the tooltip.
+          </p>
+          <div class="demo-card">
+            <div
+              class="demo-card__preview demo-card__preview_block_tooltip demo-card__preview_variant_float-surface-and-line-limit demo-card__preview_example_tooltip_float-surface-and-line-limit"
+            >
+              <div style="display: flex; flex-wrap: wrap; align-items: start; gap: var(--hb-gap-4)">
+                <div class="hb-tooltip" role="tooltip" style="width: 18rem; --hb-tooltip-max-width: 100%">
+                  Import theme_configuration_production_customer_workspace_2026.json to replace the draft settings.
+                  Published settings stay available until you publish the draft.
+                </div>
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr);
+                    width: 18rem;
+                    max-width: 100%;
+                    gap: var(--hb-gap-2);
+                  "
+                >
+                  <div
+                    id="import-tip"
+                    class="hb-tooltip hb-tooltip_view_float"
+                    role="tooltip"
+                    data-side="top"
+                    style="--hb-tooltip-max-width: 100%"
+                  >
+                    <span class="hb-tooltip__excerpt">
+                      Import theme_configuration_production_customer_workspace_2026.json to replace the draft settings.
+                      Published settings stay available until you publish the draft.
+                    </span>
+                    <span class="hb-tooltip__arrow"></span>
+                  </div>
+                  <details class="hb-accordion">
+                    <summary class="hb-accordion__summary" aria-describedby="import-tip">Import details</summary>
+                    <p class="hb-accordion__content" style="overflow-wrap: anywhere">
+                      Import theme_configuration_production_customer_workspace_2026.json to replace the draft settings.
+                      Published settings stay available until you publish the draft.
+                    </p>
+                  </details>
+                </div>
+              </div>
+            </div>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;div style=&quot;display: flex; flex-wrap: wrap; align-items: start; gap: var(--hb-gap-4)&quot;&gt;
+  &lt;div class=&quot;hb-tooltip&quot; role=&quot;tooltip&quot; style=&quot;width: 18rem; --hb-tooltip-max-width: 100%&quot;&gt;
+    Import theme_configuration_production_customer_workspace_2026.json to replace the draft settings. Published settings
+    stay available until you publish the draft.
+  &lt;/div&gt;
+  &lt;div
+    style=&quot;display: grid; grid-template-columns: minmax(0, 1fr); width: 18rem; max-width: 100%; gap: var(--hb-gap-2)&quot;
+  &gt;
+    &lt;div
+      id=&quot;import-tip&quot;
+      class=&quot;hb-tooltip hb-tooltip_view_float&quot;
+      role=&quot;tooltip&quot;
+      data-side=&quot;top&quot;
+      style=&quot;--hb-tooltip-max-width: 100%&quot;
+    &gt;
+      &lt;span class=&quot;hb-tooltip__excerpt&quot;&gt;
+        Import theme_configuration_production_customer_workspace_2026.json to replace the draft settings. Published
+        settings stay available until you publish the draft.
+      &lt;/span&gt;
+      &lt;span class=&quot;hb-tooltip__arrow&quot;&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;details class=&quot;hb-accordion&quot;&gt;
+      &lt;summary class=&quot;hb-accordion__summary&quot; aria-describedby=&quot;import-tip&quot;&gt;Import details&lt;/summary&gt;
+      &lt;p class=&quot;hb-accordion__content&quot; style=&quot;overflow-wrap: anywhere&quot;&gt;
+        Import theme_configuration_production_customer_workspace_2026.json to replace the draft settings. Published
+        settings stay available until you publish the draft.
+      &lt;/p&gt;
+    &lt;/details&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
           <h2 id="docs-states">States</h2>
           <div class="demo-table" tabindex="0" role="region" aria-label="States table">
             <table>
@@ -545,10 +669,10 @@
               <span class="hb-tooltip" role="tooltip" data-state="open">Open</span>
               <span class="hb-tooltip" role="tooltip" data-state="closed">Closed</span>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;span class=&quot;hb-tooltip&quot; role=&quot;tooltip&quot; data-state=&quot;open&quot;&gt;Open&lt;/span&gt;
 &lt;span class=&quot;hb-tooltip&quot; role=&quot;tooltip&quot; data-state=&quot;closed&quot;&gt;Closed&lt;/span&gt;</code></pre>
@@ -609,6 +733,10 @@
                   <td>Bubble shadow.</td>
                 </tr>
                 <tr>
+                  <td><code>--hb-tooltip-lines</code></td>
+                  <td>Maximum lines in the optional excerpt.</td>
+                </tr>
+                <tr>
                   <td><code>--hb-tooltip-arrow-size</code></td>
                   <td>Arrow square size before rotation.</td>
                 </tr>
@@ -641,9 +769,9 @@
                 <span class="hb-tooltip__arrow"></span>
               </span>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
-              <pre class="demo-card__code" tabindex="0"><code>&lt;span
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre class="hb-accordion__content demo-card__code" tabindex="0"><code>&lt;span
   class=&quot;hb-tooltip&quot;
   role=&quot;tooltip&quot;
   data-side=&quot;top&quot;
@@ -679,8 +807,8 @@
           </p>
           <h2 id="docs-limits">Limits</h2>
           <p>
-            Only the brand surface is included in v1. A float-surface variant and line clamp are intentionally deferred
-            until a real screen needs them.
+            A line-limited tooltip is a preview. Supply a separate, persistent way to read the explanation in full. Use
+            a popover or dialog for interactive content.
           </p>
         </article>
       </main>

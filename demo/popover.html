@@ -8,6 +8,8 @@
     <script src="./demo.js"></script>
     <link rel="stylesheet" href="../index.css" />
     <link rel="stylesheet" href="./demo.css" />
+    <link rel="stylesheet" href="./file-menu.css" />
+    <script defer src="./file-menu.js"></script>
   </head>
   <body>
     <a class="demo-skip-link" href="#main-content">Skip to content</a>
@@ -52,6 +54,7 @@
               <option value="./textarea.html">textarea</option>
             </optgroup>
             <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html">label</option>
@@ -203,6 +206,13 @@
           <section aria-labelledby="nav-content">
             <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-content">Content</h2>
             <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
@@ -366,10 +376,10 @@
             >
               <div class="hb-popover">Popover content goes here.</div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-popover&quot;&gt;Popover content goes here.&lt;/div&gt;</code></pre>
             </details>
@@ -405,9 +415,12 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
-              <pre class="demo-card__code" tabindex="0"><code>&lt;div style=&quot;padding-block-end: 160px&quot;&gt;
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;div style=&quot;padding-block-end: 160px&quot;&gt;
   &lt;div style=&quot;position: relative; display: inline-block&quot;&gt;
     &lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_outlined&quot;&gt;Actions&lt;/button&gt;
     &lt;div
@@ -420,6 +433,220 @@
       &lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_flat hb-button_size_s&quot; role=&quot;menuitem&quot;&gt;Export JSON&lt;/button&gt;
     &lt;/div&gt;
   &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+          <h2 id="docs-search-file-commands">Search file commands</h2>
+          <p>
+            Open <strong>File actions</strong>, type part of a command and press ↓ to highlight it. Keep typing to
+            refine the matches, then press Enter to run the command on the sample file.
+            <strong>Move to folder</strong> opens a second searchable menu. Use → to enter it, ← to return from an empty
+            folder search, or Escape to close the current level. Tab and Shift+Tab leave the menus in one step.
+          </p>
+          <p>
+            The demo composes a named nonmodal dialog, a searchbox and a menu using the existing popover, button and
+            text-input skins. The consumer owns filtering, command results, active descendants and focus. The searchbox
+            keeps DOM focus while arrows move the highlight through the commands and back to the field. Home and End
+            navigate the list only when the field is empty and a command is highlighted. Mouse hover previews a submenu
+            and focuses its searchbox when the pointer enters that panel.
+          </p>
+          <div class="demo-card">
+            <div
+              class="demo-card__preview demo-card__preview_block_popover demo-card__preview_variant_search-file-commands demo-card__preview_example_popover_search-file-commands"
+            >
+              <div class="file-menu">
+                <p><strong>Quarterly report.pdf</strong> · <span data-file-location>Inbox</span></p>
+                <button
+                  id="file-actions"
+                  class="hb-button hb-button_view_outlined"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-controls="file-panel"
+                >
+                  File actions
+                </button>
+                <div class="file-menu__panels">
+                  <div id="file-panel" class="hb-popover" role="dialog" aria-labelledby="file-actions" hidden>
+                    <label for="file-query">Filter file actions</label>
+                    <div class="file-menu__search">
+                      <input
+                        id="file-query"
+                        class="hb-text-input"
+                        type="text"
+                        role="searchbox"
+                        aria-controls="file-commands"
+                        autocomplete="off"
+                      />
+                      <button class="hb-button hb-button_view_flat" type="button" tabindex="-1" data-clear hidden>
+                        Clear
+                      </button>
+                    </div>
+                    <div id="file-commands" role="menu" aria-label="File commands">
+                      <button
+                        id="file-details"
+                        class="hb-button hb-button_view_flat"
+                        type="button"
+                        role="menuitem"
+                        tabindex="-1"
+                      >
+                        Show details
+                      </button>
+                      <button
+                        id="file-duplicate"
+                        class="hb-button hb-button_view_flat"
+                        type="button"
+                        role="menuitem"
+                        tabindex="-1"
+                      >
+                        Duplicate file
+                      </button>
+                      <button
+                        id="file-move"
+                        class="hb-button hb-button_view_flat"
+                        type="button"
+                        role="menuitem"
+                        tabindex="-1"
+                        aria-haspopup="dialog"
+                        aria-expanded="false"
+                        aria-controls="folder-panel"
+                      >
+                        Move to folder <span aria-hidden="true">›</span>
+                      </button>
+                    </div>
+                    <span role="status" data-empty></span>
+                  </div>
+                  <div id="folder-panel" class="hb-popover" role="dialog" aria-label="Move to folder" hidden>
+                    <label for="folder-query">Filter folders</label>
+                    <div class="file-menu__search">
+                      <input
+                        id="folder-query"
+                        class="hb-text-input"
+                        type="text"
+                        role="searchbox"
+                        aria-controls="file-folders"
+                        autocomplete="off"
+                      />
+                      <button class="hb-button hb-button_view_flat" type="button" tabindex="-1" data-clear hidden>
+                        Clear
+                      </button>
+                    </div>
+                    <div id="file-folders" role="menu" aria-label="Destination folders">
+                      <button
+                        id="folder-inbox"
+                        class="hb-button hb-button_view_flat"
+                        type="button"
+                        role="menuitem"
+                        tabindex="-1"
+                      >
+                        Inbox
+                      </button>
+                      <button
+                        id="folder-projects"
+                        class="hb-button hb-button_view_flat"
+                        type="button"
+                        role="menuitem"
+                        tabindex="-1"
+                      >
+                        Projects
+                      </button>
+                      <button
+                        id="folder-archive"
+                        class="hb-button hb-button_view_flat"
+                        type="button"
+                        role="menuitem"
+                        tabindex="-1"
+                      >
+                        Archive
+                      </button>
+                    </div>
+                    <span role="status" data-empty></span>
+                  </div>
+                </div>
+                <p role="status" data-file-result></p>
+              </div>
+            </div>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;div class=&quot;file-menu&quot;&gt;
+  &lt;p&gt;&lt;strong&gt;Quarterly report.pdf&lt;/strong&gt; · &lt;span data-file-location&gt;Inbox&lt;/span&gt;&lt;/p&gt;
+  &lt;button
+    id=&quot;file-actions&quot;
+    class=&quot;hb-button hb-button_view_outlined&quot;
+    type=&quot;button&quot;
+    aria-haspopup=&quot;dialog&quot;
+    aria-expanded=&quot;false&quot;
+    aria-controls=&quot;file-panel&quot;
+  &gt;
+    File actions
+  &lt;/button&gt;
+  &lt;div class=&quot;file-menu__panels&quot;&gt;
+    &lt;div id=&quot;file-panel&quot; class=&quot;hb-popover&quot; role=&quot;dialog&quot; aria-labelledby=&quot;file-actions&quot; hidden&gt;
+      &lt;label for=&quot;file-query&quot;&gt;Filter file actions&lt;/label&gt;
+      &lt;div class=&quot;file-menu__search&quot;&gt;
+        &lt;input
+          id=&quot;file-query&quot;
+          class=&quot;hb-text-input&quot;
+          type=&quot;text&quot;
+          role=&quot;searchbox&quot;
+          aria-controls=&quot;file-commands&quot;
+          autocomplete=&quot;off&quot;
+        /&gt;
+        &lt;button class=&quot;hb-button hb-button_view_flat&quot; type=&quot;button&quot; tabindex=&quot;-1&quot; data-clear hidden&gt;Clear&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div id=&quot;file-commands&quot; role=&quot;menu&quot; aria-label=&quot;File commands&quot;&gt;
+        &lt;button id=&quot;file-details&quot; class=&quot;hb-button hb-button_view_flat&quot; type=&quot;button&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;
+          Show details
+        &lt;/button&gt;
+        &lt;button id=&quot;file-duplicate&quot; class=&quot;hb-button hb-button_view_flat&quot; type=&quot;button&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;
+          Duplicate file
+        &lt;/button&gt;
+        &lt;button
+          id=&quot;file-move&quot;
+          class=&quot;hb-button hb-button_view_flat&quot;
+          type=&quot;button&quot;
+          role=&quot;menuitem&quot;
+          tabindex=&quot;-1&quot;
+          aria-haspopup=&quot;dialog&quot;
+          aria-expanded=&quot;false&quot;
+          aria-controls=&quot;folder-panel&quot;
+        &gt;
+          Move to folder &lt;span aria-hidden=&quot;true&quot;&gt;›&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;span role=&quot;status&quot; data-empty&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;folder-panel&quot; class=&quot;hb-popover&quot; role=&quot;dialog&quot; aria-label=&quot;Move to folder&quot; hidden&gt;
+      &lt;label for=&quot;folder-query&quot;&gt;Filter folders&lt;/label&gt;
+      &lt;div class=&quot;file-menu__search&quot;&gt;
+        &lt;input
+          id=&quot;folder-query&quot;
+          class=&quot;hb-text-input&quot;
+          type=&quot;text&quot;
+          role=&quot;searchbox&quot;
+          aria-controls=&quot;file-folders&quot;
+          autocomplete=&quot;off&quot;
+        /&gt;
+        &lt;button class=&quot;hb-button hb-button_view_flat&quot; type=&quot;button&quot; tabindex=&quot;-1&quot; data-clear hidden&gt;Clear&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div id=&quot;file-folders&quot; role=&quot;menu&quot; aria-label=&quot;Destination folders&quot;&gt;
+        &lt;button id=&quot;folder-inbox&quot; class=&quot;hb-button hb-button_view_flat&quot; type=&quot;button&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;
+          Inbox
+        &lt;/button&gt;
+        &lt;button id=&quot;folder-projects&quot; class=&quot;hb-button hb-button_view_flat&quot; type=&quot;button&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;
+          Projects
+        &lt;/button&gt;
+        &lt;button id=&quot;folder-archive&quot; class=&quot;hb-button hb-button_view_flat&quot; type=&quot;button&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;
+          Archive
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;span role=&quot;status&quot; data-empty&gt;&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p role=&quot;status&quot; data-file-result&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
             </details>
           </div>
@@ -470,10 +697,10 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div style=&quot;position: relative; width: 320px; max-width: 100%; height: 240px&quot;&gt;
   &lt;div
@@ -523,10 +750,10 @@
               <div class="hb-popover" data-state="open">Open</div>
               <div class="hb-popover" data-state="closed">Closed</div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-popover&quot; data-state=&quot;open&quot;&gt;Open&lt;/div&gt;
 &lt;div class=&quot;hb-popover&quot; data-state=&quot;closed&quot;&gt;Closed&lt;/div&gt;</code></pre>
@@ -622,10 +849,10 @@
             >
               <div class="hb-popover" style="--hb-popover-max-width: 240px">Narrow popover</div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-popover&quot; style=&quot;--hb-popover-max-width: 240px&quot;&gt;Narrow popover&lt;/div&gt;</code></pre>
             </details>

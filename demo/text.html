@@ -52,6 +52,7 @@
               <option value="./textarea.html">textarea</option>
             </optgroup>
             <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html">label</option>
@@ -204,6 +205,13 @@
           <section aria-labelledby="nav-content">
             <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-content">Content</h2>
             <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
@@ -371,10 +379,10 @@
               <strong class="hb-text hb-text_typography_subheader-2">Section title</strong>
               <code class="hb-text hb-text_typography_code-inline-2">npm run demo:check</code>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;p class=&quot;hb-text hb-text_typography_body-2&quot;&gt;The quick brown fox jumps over the lazy dog.&lt;/p&gt;
 &lt;strong class=&quot;hb-text hb-text_typography_subheader-2&quot;&gt;Section title&lt;/strong&gt;
@@ -399,10 +407,10 @@
               <span class="hb-text hb-text_typography_caption-2">Caption 2</span>
               <span class="hb-text hb-text_typography_caption-1">Caption 1</span>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;span class=&quot;hb-text hb-text_typography_display-4&quot;&gt;Display 4&lt;/span&gt;
 &lt;span class=&quot;hb-text hb-text_typography_display-2&quot;&gt;Display 2&lt;/span&gt;
@@ -428,10 +436,10 @@
               <span class="hb-text hb-text_typography_code-inline-2">npm run demo:check</span>
               <span class="hb-text hb-text_typography_code-inline-1">npm run format:check</span>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;span class=&quot;hb-text hb-text_typography_code-3&quot;&gt;const size = &quot;large&quot;;&lt;/span&gt;
 &lt;span class=&quot;hb-text hb-text_typography_code-2&quot;&gt;const size = &quot;medium&quot;;&lt;/span&gt;
@@ -466,10 +474,10 @@
               <span class="hb-text hb-text_color_warning">warning</span>
               <span class="hb-text hb-text_color_danger">danger</span>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;span class=&quot;hb-text hb-text_color_primary&quot;&gt;primary&lt;/span&gt;
 &lt;span class=&quot;hb-text hb-text_color_secondary&quot;&gt;secondary&lt;/span&gt;
@@ -494,10 +502,10 @@
                 A very long single-line label that should be clipped with an ellipsis.
               </span>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;span class=&quot;hb-text hb-text_typography_body-2 hb-text_overflow_ellipsis&quot; style=&quot;max-width: 18rem&quot;&gt;
   A very long single-line label that should be clipped with an ellipsis.
@@ -581,10 +589,10 @@
                 Public token override
               </span>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;span class=&quot;hb-text hb-text_typography_body-2&quot; style=&quot;--hb-text-color: hotpink; --hb-text-weight: 700&quot;&gt;
   Public token override

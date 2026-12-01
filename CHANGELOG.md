@@ -8,6 +8,14 @@ The public API consists of `hb-*` block classes, public `--hb-*` system and comp
 
 ## [Unreleased]
 
+### Added
+
+- Native accordion for expandable sections and catalogue source disclosures.
+- Scrollable dialog forms, top and logical side sheets, and selectable bottom sheet heights.
+- Four logical toast corners, optional full mobile width and reduced-motion-aware entry.
+- Tab icons and counters, alert sizes and inline actions, a floating tooltip surface and optional excerpt, and a public gap for label separators.
+- Catalogue examples for searching file commands, switching overflowing tabs, jumping to a page and adapting alerts to container width. Keyboard, focus and selection behavior live in the examples.
+
 ## [0.4.0] - 2026-10-19
 
 ### Added

@@ -52,6 +52,7 @@
               <option value="./textarea.html">textarea</option>
             </optgroup>
             <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html" selected>label</option>
@@ -203,6 +204,13 @@
           <section aria-labelledby="nav-content">
             <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-content">Content</h2>
             <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
@@ -364,10 +372,10 @@
             >
               <span class="hb-label"><span class="hb-label__content">New</span></span>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;span class=&quot;hb-label&quot;&gt;&lt;span class=&quot;hb-label__content&quot;&gt;New&lt;/span&gt;&lt;/span&gt;</code></pre>
             </details>
@@ -382,12 +390,53 @@
                 ><span class="hb-label__value">Active</span>
               </span>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
-              <pre class="demo-card__code" tabindex="0"><code>&lt;span class=&quot;hb-label&quot;&gt;
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;span class=&quot;hb-label&quot;&gt;
   &lt;span class=&quot;hb-label__content&quot;&gt;Status&lt;/span&gt;&lt;span class=&quot;hb-label__separator&quot;&gt;:&lt;/span
   &gt;&lt;span class=&quot;hb-label__value&quot;&gt;Active&lt;/span&gt;
 &lt;/span&gt;</code></pre>
+            </details>
+          </div>
+          <h2 id="docs-metadata-spacing">Metadata spacing</h2>
+          <p>
+            Each label sets its own gap on both inline sides of the separator. Compare the default, compact and wide
+            spacing.
+          </p>
+          <div class="demo-card">
+            <div
+              class="demo-card__preview demo-card__preview_block_label demo-card__preview_variant_metadata-spacing demo-card__preview_example_label_metadata-spacing"
+            >
+              <span class="hb-label"
+                ><span class="hb-label__content">File</span><span class="hb-label__separator">:</span
+                ><span class="hb-label__value">Quarterly report</span></span
+              >
+              <span class="hb-label" style="--hb-label-separator-gap: 0"
+                ><span class="hb-label__content">File</span><span class="hb-label__separator">:</span
+                ><span class="hb-label__value">Quarterly report</span></span
+              >
+              <span class="hb-label" style="--hb-label-separator-gap: 12px"
+                ><span class="hb-label__content">File</span><span class="hb-label__separator">:</span
+                ><span class="hb-label__value">Quarterly report</span></span
+              >
+            </div>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre class="hb-accordion__content demo-card__code" tabindex="0"><code>&lt;span class=&quot;hb-label&quot;
+  &gt;&lt;span class=&quot;hb-label__content&quot;&gt;File&lt;/span&gt;&lt;span class=&quot;hb-label__separator&quot;&gt;:&lt;/span
+  &gt;&lt;span class=&quot;hb-label__value&quot;&gt;Quarterly report&lt;/span&gt;&lt;/span
+&gt;
+&lt;span class=&quot;hb-label&quot; style=&quot;--hb-label-separator-gap: 0&quot;
+  &gt;&lt;span class=&quot;hb-label__content&quot;&gt;File&lt;/span&gt;&lt;span class=&quot;hb-label__separator&quot;&gt;:&lt;/span
+  &gt;&lt;span class=&quot;hb-label__value&quot;&gt;Quarterly report&lt;/span&gt;&lt;/span
+&gt;
+&lt;span class=&quot;hb-label&quot; style=&quot;--hb-label-separator-gap: 12px&quot;
+  &gt;&lt;span class=&quot;hb-label__content&quot;&gt;File&lt;/span&gt;&lt;span class=&quot;hb-label__separator&quot;&gt;:&lt;/span
+  &gt;&lt;span class=&quot;hb-label__value&quot;&gt;Quarterly report&lt;/span&gt;&lt;/span
+&gt;</code></pre>
             </details>
           </div>
           <h2 id="docs-sizes">Sizes</h2>
@@ -399,10 +448,10 @@
               <span class="hb-label hb-label_size_s"><span class="hb-label__content">s</span></span>
               <span class="hb-label hb-label_size_m"><span class="hb-label__content">m</span></span>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;span class=&quot;hb-label hb-label_size_xs&quot;&gt;&lt;span class=&quot;hb-label__content&quot;&gt;xs&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;hb-label hb-label_size_s&quot;&gt;&lt;span class=&quot;hb-label__content&quot;&gt;s&lt;/span&gt;&lt;/span&gt;
@@ -429,10 +478,10 @@
               <span class="hb-label hb-label_theme_unknown"><span class="hb-label__content">Unknown</span></span>
               <span class="hb-label hb-label_theme_clear"><span class="hb-label__content">Clear</span></span>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;span class=&quot;hb-label&quot;&gt;&lt;span class=&quot;hb-label__content&quot;&gt;Normal&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;hb-label hb-label_theme_info&quot;&gt;&lt;span class=&quot;hb-label__content&quot;&gt;Info&lt;/span&gt;&lt;/span&gt;
@@ -454,10 +503,10 @@
                 <span class="hb-label hb-label_theme_warning"><span class="hb-label__content">Warning</span></span>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div style=&quot;padding: var(--hb-gap-4); background: var(--hb-color-base-float)&quot;&gt;
   &lt;span class=&quot;hb-label hb-label_theme_info&quot;&gt;&lt;span class=&quot;hb-label__content&quot;&gt;Info&lt;/span&gt;&lt;/span&gt;
@@ -531,6 +580,10 @@
                   <td>Background color.</td>
                 </tr>
                 <tr>
+                  <td><code>--hb-label-separator-gap</code></td>
+                  <td>Inline margin on either side of the separator.</td>
+                </tr>
+                <tr>
                   <td><code>--hb-label-border</code></td>
                   <td>Border (box-shadow-based, used by <code>clear</code> theme).</td>
                 </tr>
@@ -550,9 +603,9 @@
                 ><span class="hb-label__content">Brand</span></span
               >
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
-              <pre class="demo-card__code" tabindex="0"><code>&lt;span
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre class="hb-accordion__content demo-card__code" tabindex="0"><code>&lt;span
   class=&quot;hb-label&quot;
   style=&quot;--hb-label-background: var(--hb-color-base-brand); --hb-label-text-color: var(--hb-color-text-brand-contrast)&quot;
   &gt;&lt;span class=&quot;hb-label__content&quot;&gt;Brand&lt;/span&gt;&lt;/span

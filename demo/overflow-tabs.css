@@ -1,0 +1,71 @@
+.workspace-width {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hb-gap-2);
+  align-items: center;
+}
+
+.workspace-sections {
+  display: grid;
+  gap: var(--hb-gap-3);
+  inline-size: 30rem;
+  max-inline-size: 100%;
+}
+
+.workspace-tab-row {
+  display: flex;
+  gap: var(--hb-gap-2);
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.workspace-tab-row .hb-tabs {
+  flex: 1;
+  flex-wrap: nowrap;
+  min-inline-size: 0;
+}
+
+.workspace-tab-row .hb-tabs__tab {
+  flex: 0 0 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.workspace-tab-row[data-measuring] .hb-tabs__tab {
+  max-inline-size: none;
+}
+
+.workspace-tab-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workspace-sections [hidden] {
+  display: none;
+}
+
+.workspace-menu {
+  display: grid;
+  justify-self: end;
+  max-inline-size: 100%;
+}
+
+.workspace-menu [role='menuitem'] {
+  justify-content: start;
+  block-size: auto;
+  text-align: start;
+  white-space: normal;
+}
+
+.workspace-sections [role='tabpanel'] p {
+  margin-block: var(--hb-gap-1) 0;
+}
+
+@media (pointer: coarse) {
+  .workspace-tab-row .hb-tabs__tab,
+  .workspace-sections button,
+  .workspace-width input {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}

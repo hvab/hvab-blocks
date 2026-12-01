@@ -8,6 +8,8 @@
     <script src="./demo.js"></script>
     <link rel="stylesheet" href="../index.css" />
     <link rel="stylesheet" href="./demo.css" />
+    <link rel="stylesheet" href="./sheet.css" />
+    <script defer src="./sheet.js"></script>
   </head>
   <body>
     <a class="demo-skip-link" href="#main-content">Skip to content</a>
@@ -52,6 +54,7 @@
               <option value="./textarea.html">textarea</option>
             </optgroup>
             <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html">label</option>
@@ -206,6 +209,13 @@
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
                   href="./card.html"
                   >card</a
                 >
@@ -353,7 +363,7 @@
         <header class="demo-header">
           <h1 class="demo-title hb-text hb-text_typography_display-1">Sheet</h1>
           <p class="demo-lead hb-text hb-text_typography_body-3">
-            Bottom sheet (typically mobile): a veil plus a panel that slides up from the bottom. Opening/closing, swipe
+            Edge sheet with a veil and a scrollable panel. The default opens from the bottom. Opening/closing, swipe
             gestures, drag-to-resize, and scroll lock are consumer behavior.
           </p>
         </header>
@@ -388,10 +398,10 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-sheet&quot; data-state=&quot;open&quot; style=&quot;position: static; width: 360px; max-width: 100%; height: 400px&quot;&gt;
   &lt;div class=&quot;hb-sheet__panel&quot;&gt;
@@ -459,9 +469,9 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
-              <pre class="demo-card__code" tabindex="0"><code>&lt;div
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre class="hb-accordion__content demo-card__code" tabindex="0"><code>&lt;div
   class=&quot;hb-sheet&quot;
   data-state=&quot;open&quot;
   style=&quot;
@@ -534,10 +544,10 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-sheet&quot; data-state=&quot;open&quot; style=&quot;position: static; width: 360px; max-width: 100%; height: 160px&quot;&gt;
   &lt;div class=&quot;hb-sheet__panel&quot;&gt;
@@ -582,10 +592,10 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-sheet&quot; data-state=&quot;open&quot; style=&quot;position: static; width: 360px; max-width: 100%; height: 160px&quot;&gt;
   &lt;div class=&quot;hb-sheet__panel&quot;&gt;
@@ -603,6 +613,167 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+            </details>
+          </div>
+          <h2 id="docs-edges-and-heights">Edges and heights</h2>
+          <p>
+            Open the export review from any edge. On the bottom sheet, use the height buttons to switch between 12rem,
+            20rem and 32rem. The panel clamps to its available block size. Side panels use up to 24rem of inline space
+            and follow the writing direction. Each edge keeps the content away from the physical safe-area insets.
+          </p>
+          <p>
+            The catalogue places the sheet inside a native modal dialog. The browser handles keyboard containment,
+            Escape and focus return. The demo controls the edge and height; <strong>Finish review</strong> dismisses the
+            panel after its last paragraph.
+          </p>
+          <div class="demo-card">
+            <div
+              class="demo-card__preview demo-card__preview_block_sheet demo-card__preview_variant_edges-and-heights demo-card__preview_example_sheet_edges-and-heights"
+            >
+              <div id="sheet-edges">
+                <button type="button" class="hb-button hb-button_view_outlined hb-button_size_xl" data-edge="top">
+                  Top
+                </button>
+                <button type="button" class="hb-button hb-button_view_outlined hb-button_size_xl" data-edge="start">
+                  Inline start
+                </button>
+                <button type="button" class="hb-button hb-button_view_outlined hb-button_size_xl" data-edge="end">
+                  Inline end
+                </button>
+                <button type="button" class="hb-button hb-button_view_outlined hb-button_size_xl" data-edge="bottom">
+                  Bottom
+                </button>
+              </div>
+              <dialog id="sheet-review" aria-labelledby="sheet-review-title">
+                <div class="hb-sheet" data-state="closed">
+                  <div class="hb-sheet__panel">
+                    <div class="hb-sheet__content">
+                      <h3
+                        class="hb-text hb-text_typography_subheader-2"
+                        id="sheet-review-title"
+                        tabindex="-1"
+                        autofocus
+                      >
+                        Export review
+                      </h3>
+                      <div role="group" aria-label="Panel height" data-heights>
+                        <button
+                          type="button"
+                          class="hb-button hb-button_view_outlined hb-button_size_xl"
+                          data-height="small"
+                          aria-pressed="true"
+                        >
+                          Small
+                        </button>
+                        <button
+                          type="button"
+                          class="hb-button hb-button_view_outlined hb-button_size_xl"
+                          data-height="medium"
+                          aria-pressed="false"
+                        >
+                          Medium
+                        </button>
+                        <button
+                          type="button"
+                          class="hb-button hb-button_view_outlined hb-button_size_xl"
+                          data-height="large"
+                          aria-pressed="false"
+                        >
+                          Large
+                        </button>
+                      </div>
+                      <p>Confirm the export settings before leaving the workspace.</p>
+                      <h4>Destination</h4>
+                      <p>
+                        The archive will appear in the shared exports folder. Anyone with access to the workspace can
+                        download it.
+                      </p>
+                      <h4>Included files</h4>
+                      <p>
+                        Theme definitions, saved palettes and preview images are included. Personal drafts and account
+                        details stay private.
+                      </p>
+                      <h4>Notifications</h4>
+                      <p>
+                        The workspace owner will receive a notification when the archive is ready. A copy of the export
+                        summary is kept with the files.
+                      </p>
+                      <button type="button" class="hb-button hb-button_view_action hb-button_size_xl" data-finish>
+                        Finish review
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </dialog>
+            </div>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;div id=&quot;sheet-edges&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_outlined hb-button_size_xl&quot; data-edge=&quot;top&quot;&gt;Top&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_outlined hb-button_size_xl&quot; data-edge=&quot;start&quot;&gt;
+    Inline start
+  &lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_outlined hb-button_size_xl&quot; data-edge=&quot;end&quot;&gt;Inline end&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_outlined hb-button_size_xl&quot; data-edge=&quot;bottom&quot;&gt;Bottom&lt;/button&gt;
+&lt;/div&gt;
+&lt;dialog id=&quot;sheet-review&quot; aria-labelledby=&quot;sheet-review-title&quot;&gt;
+  &lt;div class=&quot;hb-sheet&quot; data-state=&quot;closed&quot;&gt;
+    &lt;div class=&quot;hb-sheet__panel&quot;&gt;
+      &lt;div class=&quot;hb-sheet__content&quot;&gt;
+        &lt;h3 class=&quot;hb-text hb-text_typography_subheader-2&quot; id=&quot;sheet-review-title&quot; tabindex=&quot;-1&quot; autofocus&gt;
+          Export review
+        &lt;/h3&gt;
+        &lt;div role=&quot;group&quot; aria-label=&quot;Panel height&quot; data-heights&gt;
+          &lt;button
+            type=&quot;button&quot;
+            class=&quot;hb-button hb-button_view_outlined hb-button_size_xl&quot;
+            data-height=&quot;small&quot;
+            aria-pressed=&quot;true&quot;
+          &gt;
+            Small
+          &lt;/button&gt;
+          &lt;button
+            type=&quot;button&quot;
+            class=&quot;hb-button hb-button_view_outlined hb-button_size_xl&quot;
+            data-height=&quot;medium&quot;
+            aria-pressed=&quot;false&quot;
+          &gt;
+            Medium
+          &lt;/button&gt;
+          &lt;button
+            type=&quot;button&quot;
+            class=&quot;hb-button hb-button_view_outlined hb-button_size_xl&quot;
+            data-height=&quot;large&quot;
+            aria-pressed=&quot;false&quot;
+          &gt;
+            Large
+          &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;p&gt;Confirm the export settings before leaving the workspace.&lt;/p&gt;
+        &lt;h4&gt;Destination&lt;/h4&gt;
+        &lt;p&gt;
+          The archive will appear in the shared exports folder. Anyone with access to the workspace can download it.
+        &lt;/p&gt;
+        &lt;h4&gt;Included files&lt;/h4&gt;
+        &lt;p&gt;
+          Theme definitions, saved palettes and preview images are included. Personal drafts and account details stay
+          private.
+        &lt;/p&gt;
+        &lt;h4&gt;Notifications&lt;/h4&gt;
+        &lt;p&gt;
+          The workspace owner will receive a notification when the archive is ready. A copy of the export summary is
+          kept with the files.
+        &lt;/p&gt;
+        &lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_action hb-button_size_xl&quot; data-finish&gt;
+          Finish review
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</code></pre>
             </details>
           </div>
           <h2 id="docs-states">States</h2>
@@ -624,11 +795,22 @@
                 <tr>
                   <td>Closed</td>
                   <td><code>data-state=&quot;closed&quot;</code></td>
-                  <td>Veil fades out, panel translates down by 100%; consumers may also unmount instead.</td>
+                  <td>
+                    Veil fades out, panel translates out at the selected edge; consumers may also unmount instead.
+                  </td>
                 </tr>
               </tbody>
             </table>
           </div>
+          <p>
+            Use <code>data-side=&quot;bottom|top|start|end&quot;</code> on the host for placement; omitting it uses the
+            bottom edge. <code>data-snap=&quot;small|medium|large&quot;</code> selects a fixed height. Without a snap, a
+            horizontal panel follows its content and a side panel stretches vertically.
+          </p>
+          <p>
+            Set <code>--hb-sheet-panel-width</code> on the host or an ancestor to size a side panel’s column. Its shift
+            follows the inline direction, with percentages measured against the column width.
+          </p>
           <h2 id="docs-public-tokens">Public Tokens</h2>
           <div class="demo-table" tabindex="0" role="region" aria-label="Public Tokens table">
             <table>
@@ -652,6 +834,14 @@
                   <td>Veil opacity.</td>
                 </tr>
                 <tr>
+                  <td><code>--hb-sheet-panel-width</code></td>
+                  <td>Panel inline size, limited by the host.</td>
+                </tr>
+                <tr>
+                  <td><code>--hb-sheet-panel-height</code></td>
+                  <td>Panel block size, overriding the current snap.</td>
+                </tr>
+                <tr>
                   <td><code>--hb-sheet-panel-max-block</code></td>
                   <td>Panel max height.</td>
                 </tr>
@@ -665,7 +855,7 @@
                 </tr>
                 <tr>
                   <td><code>--hb-sheet-panel-radius</code></td>
-                  <td>Top corner radius.</td>
+                  <td>Exposed panel corner radius.</td>
                 </tr>
                 <tr>
                   <td><code>--hb-sheet-panel-shadow</code></td>
@@ -673,7 +863,7 @@
                 </tr>
                 <tr>
                   <td><code>--hb-sheet-panel-shift</code></td>
-                  <td>Panel vertical translate (closed transition).</td>
+                  <td>Panel translation along its active axis.</td>
                 </tr>
                 <tr>
                   <td><code>--hb-sheet-handle-width</code></td>
@@ -719,10 +909,10 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-sheet&quot; data-state=&quot;open&quot; style=&quot;position: static; width: 360px; max-width: 100%; height: 160px&quot;&gt;
   &lt;div class=&quot;hb-sheet__panel&quot; style=&quot;--hb-sheet-panel-radius: var(--hb-radius-l)&quot;&gt;
@@ -743,7 +933,11 @@
             <li>portal and stacking policy.</li>
           </ul>
           <h2 id="docs-limits">Limits</h2>
-          <p>Only a bottom sheet is provided — top/side variants and height snap points are deferred.</p>
+          <p>
+            Snap heights are CSS sizes. Drag thresholds, gestures, page scroll locking and portal placement belong to
+            the consumer. The scrollable content slot must contain the final actions if they need to remain reachable in
+            a short panel.
+          </p>
         </article>
       </main>
     </div>

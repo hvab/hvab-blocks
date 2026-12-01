@@ -5,7 +5,7 @@
  * @summary Content layout for a modal: header, body, footer, and an optional close slot.
  * @host div
  * @elements hb-dialog__header, hb-dialog__title, hb-dialog__body, hb-dialog__footer, hb-dialog__divider, hb-dialog__close
- * @modifiers hb-dialog_size_s|m|l
+ * @modifiers hb-dialog_size_s|m|l, hb-dialog_scroll_body
  * @tokens --hb-dialog-*
  * @docs ./README.md
  *
@@ -18,6 +18,7 @@
   --_dialog-width: 480px;
   --_dialog-side-padding: var(--hb-gap-8);
   --_dialog-header-padding-top: var(--hb-gap-5);
+  --_dialog-header-gap: var(--hb-gap-2);
   --_dialog-header-padding-bottom: var(--hb-gap-2);
   --_dialog-body-padding-block: var(--hb-gap-2);
   --_dialog-footer-padding: var(--hb-gap-6);
@@ -39,6 +40,34 @@
   width: var(--hb-dialog-width, var(--_dialog-width));
   max-width: 100%;
   container: hb-dialog / inline-size;
+}
+
+/* Let the panel resolve its own height limit, including percentages. */
+.hb-modal__panel[open]:not([hidden]):has(> .hb-dialog_scroll_body),
+.hb-modal__panel:not(dialog, [hidden]):has(> .hb-dialog_scroll_body) {
+  display: flex;
+  flex-direction: column;
+}
+
+.hb-dialog.hb-dialog_scroll_body {
+  min-block-size: 0;
+  max-block-size: inherit;
+}
+
+.hb-modal__panel > .hb-dialog.hb-dialog_scroll_body {
+  max-block-size: none;
+}
+
+.hb-dialog.hb-dialog_scroll_body > .hb-dialog__header {
+  flex-shrink: 0;
+  gap: var(--hb-dialog-header-gap, var(--_dialog-header-gap));
+}
+
+.hb-dialog.hb-dialog_scroll_body > .hb-dialog__header > .hb-dialog__close {
+  position: static;
+  flex: none;
+  align-self: flex-start;
+  margin-inline-start: auto;
 }
 
 /* Sizes */

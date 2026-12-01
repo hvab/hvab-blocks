@@ -33,7 +33,7 @@ const groups = [
       'textarea',
     ],
   },
-  { title: 'Content', pages: ['card', 'divider', 'label', 'table'] },
+  { title: 'Content', pages: ['accordion', 'card', 'divider', 'label', 'table'] },
   { title: 'Feedback', pages: ['alert', 'progress', 'skeleton', 'spin', 'toast'] },
   { title: 'Navigation', pages: ['breadcrumbs', 'link', 'pagination', 'tabs'] },
   { title: 'Overlays', pages: ['dialog', 'modal', 'popover', 'sheet', 'tooltip'] },
@@ -160,14 +160,17 @@ function renderExample(block, example) {
           <div class="${previewClass}">
 ${indent(example.code, 12)}
           </div>
-          <details class="demo-card__source">
-            <summary>HTML source</summary>
-            <pre class="demo-card__code" tabindex="0"><code>${escapeHtml(example.code)}</code></pre>
+          <details class="hb-accordion demo-card__source">
+            <summary class="hb-accordion__summary">HTML source</summary>
+            <pre class="hb-accordion__content demo-card__code" tabindex="0"><code>${escapeHtml(example.code)}</code></pre>
           </details>
         </div>`;
 }
 
 function renderShell({ title, documentTitle = title, lead, body, currentBlock }) {
+  const asset = { popover: 'file-menu', tabs: 'overflow-tabs' }[currentBlock] ?? currentBlock;
+  const stylesheet = asset && existsSync(path.join(root, 'demo', asset + '.css'));
+  const script = asset && existsSync(path.join(root, 'demo', asset + '.js'));
   return `<!doctype html>
 <html lang="en" data-color-scheme="light">
   <head>
@@ -178,6 +181,8 @@ function renderShell({ title, documentTitle = title, lead, body, currentBlock })
     <script src="./demo.js"></script>
     <link rel="stylesheet" href="../index.css" />
     <link rel="stylesheet" href="./demo.css" />
+    ${stylesheet ? `<link rel="stylesheet" href="./${asset}.css" />` : ''}
+    ${script ? `<script defer src="./${asset}.js"></script>` : ''}
   </head>
   <body>
     <a class="demo-skip-link" href="#main-content">Skip to content</a>

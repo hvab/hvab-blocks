@@ -1,0 +1,23 @@
+[data-page-browser] {
+  display: grid;
+  gap: var(--hb-gap-2);
+  max-inline-size: 28rem;
+}
+
+[data-page-browser] .hb-pagination,
+[data-page-browser] form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hb-gap-2);
+  align-items: center;
+}
+
+[data-page-browser] input {
+  inline-size: 8ch;
+  min-inline-size: 7rem;
+}
+
+[data-page-browser] [role='alert']:not(:empty) {
+  flex-basis: 100%;
+  color: var(--hb-color-text-danger-heavy);
+}

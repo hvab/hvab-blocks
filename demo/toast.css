@@ -1,0 +1,40 @@
+@property --demo-toast-inset-block {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 0;
+}
+
+#notification-positions {
+  display: grid;
+  gap: var(--hb-gap-3);
+  justify-items: start;
+}
+
+#notification-positions label:has(input) {
+  display: flex;
+  gap: var(--hb-gap-2);
+  align-items: center;
+  min-height: var(--hb-size-control-height-xl);
+}
+
+.demo-toast-frame {
+  position: relative;
+  width: 100%;
+  height: 24rem;
+  outline: 1px solid var(--hb-color-line-generic);
+  background: var(--hb-color-base-background);
+}
+
+.demo-toast-frame .hb-toaster {
+  --demo-toast-inset-block: var(--hb-toaster-inset-block, var(--hb-gap-3));
+
+  position: absolute;
+  max-height: calc(100% - 2 * var(--demo-toast-inset-block));
+  overflow: auto;
+}
+
+.demo-toast-frame .hb-toast {
+  --hb-toast-close-space: var(--hb-size-control-height-xl);
+
+  flex: none;
+}

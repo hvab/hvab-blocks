@@ -1,6 +1,6 @@
 # Sheet
 
-Bottom sheet (typically mobile): a veil plus a panel that slides up from the bottom. Opening/closing, swipe gestures, drag-to-resize, and scroll lock are consumer behavior.
+Edge sheet with a veil and a scrollable panel. The default opens from the bottom. Opening/closing, swipe gestures, drag-to-resize, and scroll lock are consumer behavior.
 
 ## Usage
 
@@ -106,12 +106,88 @@ Wrap only plain-text slots and the actions that need multiple lines. Preserve in
 </div>
 ```
 
+## Edges and heights
+
+Open the export review from any edge. On the bottom sheet, use the height buttons to switch between 12rem, 20rem and 32rem. The panel clamps to its available block size. Side panels use up to 24rem of inline space and follow the writing direction. Each edge keeps the content away from the physical safe-area insets.
+
+The catalogue places the sheet inside a native modal dialog. The browser handles keyboard containment, Escape and focus return. The demo controls the edge and height; **Finish review** dismisses the panel after its last paragraph.
+
+```html demo
+<div id="sheet-edges">
+  <button type="button" class="hb-button hb-button_view_outlined hb-button_size_xl" data-edge="top">Top</button>
+  <button type="button" class="hb-button hb-button_view_outlined hb-button_size_xl" data-edge="start">
+    Inline start
+  </button>
+  <button type="button" class="hb-button hb-button_view_outlined hb-button_size_xl" data-edge="end">Inline end</button>
+  <button type="button" class="hb-button hb-button_view_outlined hb-button_size_xl" data-edge="bottom">Bottom</button>
+</div>
+<dialog id="sheet-review" aria-labelledby="sheet-review-title">
+  <div class="hb-sheet" data-state="closed">
+    <div class="hb-sheet__panel">
+      <div class="hb-sheet__content">
+        <h3 class="hb-text hb-text_typography_subheader-2" id="sheet-review-title" tabindex="-1" autofocus>
+          Export review
+        </h3>
+        <div role="group" aria-label="Panel height" data-heights>
+          <button
+            type="button"
+            class="hb-button hb-button_view_outlined hb-button_size_xl"
+            data-height="small"
+            aria-pressed="true"
+          >
+            Small
+          </button>
+          <button
+            type="button"
+            class="hb-button hb-button_view_outlined hb-button_size_xl"
+            data-height="medium"
+            aria-pressed="false"
+          >
+            Medium
+          </button>
+          <button
+            type="button"
+            class="hb-button hb-button_view_outlined hb-button_size_xl"
+            data-height="large"
+            aria-pressed="false"
+          >
+            Large
+          </button>
+        </div>
+        <p>Confirm the export settings before leaving the workspace.</p>
+        <h4>Destination</h4>
+        <p>
+          The archive will appear in the shared exports folder. Anyone with access to the workspace can download it.
+        </p>
+        <h4>Included files</h4>
+        <p>
+          Theme definitions, saved palettes and preview images are included. Personal drafts and account details stay
+          private.
+        </p>
+        <h4>Notifications</h4>
+        <p>
+          The workspace owner will receive a notification when the archive is ready. A copy of the export summary is
+          kept with the files.
+        </p>
+        <button type="button" class="hb-button hb-button_view_action hb-button_size_xl" data-finish>
+          Finish review
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>
+```
+
 ## States
 
-| State  | Markup                              | Notes                                                                              |
-| ------ | ----------------------------------- | ---------------------------------------------------------------------------------- |
-| Open   | no attribute or `data-state="open"` | Veil visible, panel at rest.                                                       |
-| Closed | `data-state="closed"`               | Veil fades out, panel translates down by 100%; consumers may also unmount instead. |
+| State  | Markup                              | Notes                                                                                          |
+| ------ | ----------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Open   | no attribute or `data-state="open"` | Veil visible, panel at rest.                                                                   |
+| Closed | `data-state="closed"`               | Veil fades out, panel translates out at the selected edge; consumers may also unmount instead. |
+
+Use `data-side="bottom|top|start|end"` on the host for placement; omitting it uses the bottom edge. `data-snap="small|medium|large"` selects a fixed height. Without a snap, a horizontal panel follows its content and a side panel stretches vertically.
+
+Set `--hb-sheet-panel-width` on the host or an ancestor to size a side panel’s column. Its shift follows the inline direction, with percentages measured against the column width.
 
 ## Public Tokens
 
@@ -120,12 +196,14 @@ Wrap only plain-text slots and the actions that need multiple lines. Preserve in
 | `--hb-sheet-visibility`             | Visibility value.                                 |
 | `--hb-sheet-veil`                   | Veil color.                                       |
 | `--hb-sheet-opacity`                | Veil opacity.                                     |
+| `--hb-sheet-panel-width`            | Panel inline size, limited by the host.           |
+| `--hb-sheet-panel-height`           | Panel block size, overriding the current snap.    |
 | `--hb-sheet-panel-max-block`        | Panel max height.                                 |
 | `--hb-sheet-panel-text-color`       | Panel text color.                                 |
 | `--hb-sheet-panel-background`       | Panel background.                                 |
-| `--hb-sheet-panel-radius`           | Top corner radius.                                |
+| `--hb-sheet-panel-radius`           | Exposed panel corner radius.                      |
 | `--hb-sheet-panel-shadow`           | Panel shadow.                                     |
-| `--hb-sheet-panel-shift`            | Panel vertical translate (closed transition).     |
+| `--hb-sheet-panel-shift`            | Panel translation along its active axis.          |
 | `--hb-sheet-handle-width`           | Handle width.                                     |
 | `--hb-sheet-handle-height`          | Handle height.                                    |
 | `--hb-sheet-handle-margin`          | Handle margin.                                    |
@@ -155,4 +233,4 @@ The sheet block does not provide JavaScript behavior. The consumer owns:
 
 ## Limits
 
-Only a bottom sheet is provided — top/side variants and height snap points are deferred.
+Snap heights are CSS sizes. Drag thresholds, gestures, page scroll locking and portal placement belong to the consumer. The scrollable content slot must contain the final actions if they need to remain reachable in a short panel.

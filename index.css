@@ -34,6 +34,7 @@
 @import url('blocks/progress/progress.css');
 @import url('blocks/label/label.css');
 @import url('blocks/alert/alert.css');
+@import url('blocks/accordion/accordion.css');
 @import url('blocks/card/card.css');
 @import url('blocks/table/table.css');
 @import url('blocks/breadcrumbs/breadcrumbs.css');

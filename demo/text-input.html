@@ -52,6 +52,7 @@
               <option value="./textarea.html">textarea</option>
             </optgroup>
             <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html">label</option>
@@ -204,6 +205,13 @@
           <section aria-labelledby="nav-content">
             <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-content">Content</h2>
             <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
@@ -366,10 +374,10 @@
               <input class="hb-text-input" type="text" placeholder="Theme name" />
               <input class="hb-text-input" type="text" aria-label="Theme name" value="My theme" />
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;input class=&quot;hb-text-input&quot; type=&quot;text&quot; placeholder=&quot;Theme name&quot; /&gt;
 &lt;input class=&quot;hb-text-input&quot; type=&quot;text&quot; aria-label=&quot;Theme name&quot; value=&quot;My theme&quot; /&gt;</code></pre>
@@ -385,10 +393,10 @@
               <input class="hb-text-input hb-text-input_size_l" type="text" placeholder="size l" />
               <input class="hb-text-input hb-text-input_size_xl" type="text" placeholder="size xl" />
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;input class=&quot;hb-text-input hb-text-input_size_s&quot; type=&quot;text&quot; placeholder=&quot;size s&quot; /&gt;
 &lt;input class=&quot;hb-text-input hb-text-input_size_m&quot; type=&quot;text&quot; placeholder=&quot;size m&quot; /&gt;
@@ -412,10 +420,10 @@
               <input class="hb-text-input" type="text" aria-label="Theme name (disabled)" value="Disabled" disabled />
               <input class="hb-text-input" type="text" placeholder="Placeholder" />
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;input class=&quot;hb-text-input&quot; type=&quot;text&quot; aria-label=&quot;Theme name (default)&quot; value=&quot;Default&quot; /&gt;
 &lt;input class=&quot;hb-text-input&quot; type=&quot;text&quot; aria-label=&quot;Theme name (invalid)&quot; value=&quot;Invalid&quot; aria-invalid=&quot;true&quot; /&gt;
@@ -446,10 +454,10 @@
                 </p>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-field hb-field_layout_inline&quot;&gt;
   &lt;label class=&quot;hb-field__label&quot; for=&quot;name&quot;&gt;Theme name&lt;/label&gt;
@@ -585,9 +593,9 @@
                 style="--hb-text-input-radius: 999px"
               />
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
-              <pre class="demo-card__code" tabindex="0"><code>&lt;input
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre class="hb-accordion__content demo-card__code" tabindex="0"><code>&lt;input
   class=&quot;hb-text-input&quot;
   type=&quot;text&quot;
   aria-label=&quot;Theme name (pill radius)&quot;

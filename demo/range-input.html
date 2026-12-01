@@ -52,6 +52,7 @@
               <option value="./textarea.html">textarea</option>
             </optgroup>
             <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html">label</option>
@@ -204,6 +205,13 @@
           <section aria-labelledby="nav-content">
             <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-content">Content</h2>
             <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
@@ -367,9 +375,12 @@
                 <input class="hb-range-input__control" type="range" min="0" max="100" value="40" aria-label="Value" />
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
-              <pre class="demo-card__code" tabindex="0"><code>&lt;div class=&quot;hb-range-input&quot;&gt;
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;div class=&quot;hb-range-input&quot;&gt;
   &lt;input class=&quot;hb-range-input__control&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;40&quot; aria-label=&quot;Value&quot; /&gt;
 &lt;/div&gt;</code></pre>
             </details>
@@ -392,10 +403,10 @@
                 <input class="hb-range-input__control" type="range" min="0" max="100" value="70" aria-label="size xl" />
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-range-input hb-range-input_size_s&quot;&gt;
   &lt;input class=&quot;hb-range-input__control&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;25&quot; aria-label=&quot;size s&quot; /&gt;
@@ -438,9 +449,12 @@
                 </datalist>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
-              <pre class="demo-card__code" tabindex="0"><code>&lt;div class=&quot;hb-range-input&quot;&gt;
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;div class=&quot;hb-range-input&quot;&gt;
   &lt;input
     class=&quot;hb-range-input__control&quot;
     type=&quot;range&quot;
@@ -490,9 +504,12 @@
                 />
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
-              <pre class="demo-card__code" tabindex="0"><code>&lt;div class=&quot;hb-range-input&quot;&gt;
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;div class=&quot;hb-range-input&quot;&gt;
   &lt;input class=&quot;hb-range-input__control&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;60&quot; aria-label=&quot;Default&quot; /&gt;
 &lt;/div&gt;
 &lt;div class=&quot;hb-range-input&quot; aria-invalid=&quot;true&quot;&gt;
@@ -524,10 +541,10 @@
                 <span class="hb-field__addons"><output>18</output></span>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-field hb-field_layout_inline&quot;&gt;
   &lt;label class=&quot;hb-field__label&quot; for=&quot;font-size&quot;&gt;Font size&lt;/label&gt;
@@ -676,10 +693,10 @@
                 />
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-range-input&quot; style=&quot;--hb-range-input-thumb-size: 28px; --hb-range-input-track-size: 8px&quot;&gt;
   &lt;input class=&quot;hb-range-input__control&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;45&quot; aria-label=&quot;Override&quot; /&gt;

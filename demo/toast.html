@@ -8,6 +8,8 @@
     <script src="./demo.js"></script>
     <link rel="stylesheet" href="../index.css" />
     <link rel="stylesheet" href="./demo.css" />
+    <link rel="stylesheet" href="./toast.css" />
+    <script defer src="./toast.js"></script>
   </head>
   <body>
     <a class="demo-skip-link" href="#main-content">Skip to content</a>
@@ -52,6 +54,7 @@
               <option value="./textarea.html">textarea</option>
             </optgroup>
             <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html">label</option>
@@ -206,6 +209,13 @@
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
                   href="./card.html"
                   >card</a
                 >
@@ -354,9 +364,8 @@
           <h1 class="demo-title hb-text hb-text_typography_display-1">Toast</h1>
           <p class="demo-lead hb-text hb-text_typography_body-3">
             Notification card (hb-toast) plus the hb-toaster region the consumer stacks cards into. The two classes live
-            in one file because the region is meaningless without cards. Queueing, auto-dismiss timers, enter/exit
-            animation, and portal/stacking are entirely the consumer's responsibility — CSS only styles the card and
-            lays out the region.
+            in one file because the region is meaningless without cards. The consumer owns the queue, dismissal and
+            stacking context. A newly mounted card can opt into a brief fade.
           </p>
         </header>
         <article class="demo-docs">
@@ -373,10 +382,10 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-toaster&quot; style=&quot;position: static&quot;&gt;
   &lt;div class=&quot;hb-toast&quot; role=&quot;status&quot;&gt;
@@ -414,10 +423,10 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div style=&quot;position: relative; width: 320px; max-width: 100%; height: 160px&quot;&gt;
   &lt;div class=&quot;hb-toaster&quot; style=&quot;position: absolute&quot;&gt;
@@ -457,10 +466,10 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-toaster&quot; style=&quot;position: static&quot;&gt;
   &lt;div class=&quot;hb-toast hb-toast_theme_success&quot; role=&quot;status&quot;&gt;
@@ -564,10 +573,10 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-toaster&quot; style=&quot;position: static&quot;&gt;
   &lt;div class=&quot;hb-toast&quot; role=&quot;status&quot;&gt;
@@ -630,10 +639,10 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-toaster&quot; style=&quot;position: static&quot;&gt;
   &lt;div class=&quot;hb-toast hb-toast_theme_info&quot; role=&quot;status&quot;&gt;
@@ -648,6 +657,114 @@
   &lt;div class=&quot;hb-toast hb-toast_theme_danger&quot; role=&quot;status&quot;&gt;
     &lt;div class=&quot;hb-toast__content&quot;&gt;&lt;div class=&quot;hb-toast__message&quot;&gt;Danger&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+          <h2 id="docs-notification-positions">Notification positions</h2>
+          <p>
+            Set the region’s <code>data-placement</code> to <code>top-start</code>, <code>top-end</code>,
+            <code>bottom-start</code> or <code>bottom-end</code> (default). Choose a corner, add notifications and
+            dismiss them individually. The preview stands in for the viewport; cards follow insertion order from top to
+            bottom in every corner. The example retains the last three notifications and scrolls its preview stack when
+            necessary. Moving the region preserves its cards.
+          </p>
+          <p>
+            At viewport widths up to 480px, <code>hb-toaster_mobile-wide</code> removes the default width cap and fills
+            the space between both logical insets. An explicit <code>--hb-toaster-width</code> still sets a maximum. A
+            mounted <code>hb-toast_animated</code> fades in when motion is enabled; with reduced motion it appears
+            immediately.
+          </p>
+          <div class="demo-card">
+            <div
+              class="demo-card__preview demo-card__preview_block_toast demo-card__preview_variant_notification-positions demo-card__preview_example_toast_notification-positions"
+            >
+              <div id="notification-positions">
+                <label class="hb-field">
+                  <span class="hb-field__label">Notification corner</span>
+                  <select class="hb-select hb-select_size_xl" name="corner">
+                    <option value="bottom-end">Bottom end</option>
+                    <option value="bottom-start">Bottom start</option>
+                    <option value="top-end">Top end</option>
+                    <option value="top-start">Top start</option>
+                  </select>
+                </label>
+                <label class="hb-checkbox hb-checkbox_size_xl">
+                  <input class="hb-checkbox__control" type="checkbox" name="mobile" checked />
+                  <span class="hb-checkbox__box" aria-hidden="true"></span>
+                  <span class="hb-checkbox__label">Full width on mobile</span>
+                </label>
+                <button class="hb-button hb-button_view_outlined hb-button_size_xl" type="button" data-add>
+                  Add notification
+                </button>
+                <div class="demo-toast-frame">
+                  <div
+                    class="hb-toaster hb-toaster_mobile-wide"
+                    role="region"
+                    aria-label="Export notifications"
+                    aria-live="polite"
+                  ></div>
+                </div>
+                <template>
+                  <div class="hb-toast hb-toast_animated">
+                    <div class="hb-toast__content">
+                      <div class="hb-toast__title"></div>
+                      <div class="hb-toast__message">Your workspace export is ready to download.</div>
+                    </div>
+                    <button
+                      class="hb-toast__close hb-button hb-button_view_flat hb-button_size_xl"
+                      type="button"
+                      aria-label="Dismiss notification"
+                    >
+                      ×
+                    </button>
+                  </div>
+                </template>
+              </div>
+            </div>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;div id=&quot;notification-positions&quot;&gt;
+  &lt;label class=&quot;hb-field&quot;&gt;
+    &lt;span class=&quot;hb-field__label&quot;&gt;Notification corner&lt;/span&gt;
+    &lt;select class=&quot;hb-select hb-select_size_xl&quot; name=&quot;corner&quot;&gt;
+      &lt;option value=&quot;bottom-end&quot;&gt;Bottom end&lt;/option&gt;
+      &lt;option value=&quot;bottom-start&quot;&gt;Bottom start&lt;/option&gt;
+      &lt;option value=&quot;top-end&quot;&gt;Top end&lt;/option&gt;
+      &lt;option value=&quot;top-start&quot;&gt;Top start&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;hb-checkbox hb-checkbox_size_xl&quot;&gt;
+    &lt;input class=&quot;hb-checkbox__control&quot; type=&quot;checkbox&quot; name=&quot;mobile&quot; checked /&gt;
+    &lt;span class=&quot;hb-checkbox__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;hb-checkbox__label&quot;&gt;Full width on mobile&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;button class=&quot;hb-button hb-button_view_outlined hb-button_size_xl&quot; type=&quot;button&quot; data-add&gt;Add notification&lt;/button&gt;
+  &lt;div class=&quot;demo-toast-frame&quot;&gt;
+    &lt;div
+      class=&quot;hb-toaster hb-toaster_mobile-wide&quot;
+      role=&quot;region&quot;
+      aria-label=&quot;Export notifications&quot;
+      aria-live=&quot;polite&quot;
+    &gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;template&gt;
+    &lt;div class=&quot;hb-toast hb-toast_animated&quot;&gt;
+      &lt;div class=&quot;hb-toast__content&quot;&gt;
+        &lt;div class=&quot;hb-toast__title&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;hb-toast__message&quot;&gt;Your workspace export is ready to download.&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;button
+        class=&quot;hb-toast__close hb-button hb-button_view_flat hb-button_size_xl&quot;
+        type=&quot;button&quot;
+        aria-label=&quot;Dismiss notification&quot;
+      &gt;
+        ×
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/template&gt;
 &lt;/div&gt;</code></pre>
             </details>
           </div>
@@ -668,6 +785,18 @@
                   <td><code>info</code>, <code>success</code>, <code>warning</code>, <code>danger</code></td>
                   <td>neutral</td>
                   <td>Tints the whole card and the icon color.</td>
+                </tr>
+                <tr>
+                  <td><code>hb-toaster_mobile-wide</code></td>
+                  <td>full</td>
+                  <td>off</td>
+                  <td>Use the available mobile width.</td>
+                </tr>
+                <tr>
+                  <td><code>hb-toast_animated</code></td>
+                  <td>enter</td>
+                  <td>off</td>
+                  <td>Fade in on insertion.</td>
                 </tr>
               </tbody>
             </table>
@@ -697,7 +826,7 @@
                 </tr>
                 <tr>
                   <td><code>--hb-toaster-width</code></td>
-                  <td>Preferred maximum region width (default 320px).</td>
+                  <td>Maximum region width (normally 320px, uncapped with mobile full width).</td>
                 </tr>
               </tbody>
             </table>
@@ -822,10 +951,10 @@
                 </div>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-toaster&quot; style=&quot;position: static&quot;&gt;
   &lt;div class=&quot;hb-toast&quot; role=&quot;status&quot; style=&quot;--hb-toast-radius: var(--hb-radius-xl)&quot;&gt;
@@ -839,8 +968,8 @@
           <ul>
             <li>the queue and how many toasts stack at once;</li>
             <li>auto-dismiss timers and manual dismissal;</li>
-            <li>enter/exit animation and mount/unmount timing;</li>
-            <li>portal and stacking policy, and the toaster&#39;s screen corner.</li>
+            <li>mount/unmount timing and any exit animation;</li>
+            <li>portal and stacking policy, and which layout modifiers to apply.</li>
           </ul>
           <h2 id="docs-limits">Limits</h2>
           <p>
@@ -850,10 +979,9 @@
             padding/insets can exceed the available screen space and need consumer validation.
           </p>
           <p>
-            Only the bottom-end corner is positioned by default — corner variants via modifiers, a separate mobile
-            full-width variant, and built-in entrance keyframes are deferred. Width fitting uses the toaster&#39;s
-            containing block; an ancestor that establishes a fixed-position containing block changes that boundary.
-            Excessive inline insets or card padding can leave insufficient space and need consumer validation.
+            Width fitting uses the toaster&#39;s containing block; an ancestor that establishes a fixed-position
+            containing block changes that boundary. Excessive inline insets or card padding can leave insufficient space
+            and need consumer validation.
           </p>
         </article>
       </main>

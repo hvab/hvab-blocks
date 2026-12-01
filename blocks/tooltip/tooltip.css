@@ -4,7 +4,8 @@
  * @block tooltip
  * @summary Overlay skin for contextual hints.
  * @host [role="tooltip"]
- * @elements hb-tooltip__arrow
+ * @elements hb-tooltip__arrow, hb-tooltip__excerpt
+ * @modifiers hb-tooltip_view_float
  * @states [data-state="open"], [data-state="closed"], [data-side="top|right|bottom|left"]
  * @tokens --hb-tooltip-*
  * @docs ./README.md
@@ -43,6 +44,24 @@
   transition:
     opacity var(--hb-duration-fast) var(--hb-ease-out),
     visibility var(--hb-duration-fast) var(--hb-ease-out);
+}
+
+.hb-tooltip.hb-tooltip_view_float {
+  --_tooltip-text-color: var(--hb-color-text-primary);
+  --_tooltip-background: var(--hb-color-base-float);
+}
+
+.hb-tooltip:not([hidden]):has(> .hb-tooltip__excerpt) {
+  display: inline-block;
+}
+
+.hb-tooltip__excerpt {
+  --_tooltip-lines: 2;
+
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: var(--hb-tooltip-lines, var(--_tooltip-lines));
+  -webkit-box-orient: vertical;
 }
 
 /* Arrow: a 45-degree diamond overlapped by 1px to hide side corners. */

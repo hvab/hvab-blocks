@@ -91,7 +91,9 @@ try {
         disabled: document.querySelector(':disabled').value,
         invalid: [...document.querySelectorAll('[aria-invalid="true"]')].map((control) => control.value.trim()),
         readonly: document.querySelector('[readonly]')?.value,
-        fieldNames: [...document.querySelectorAll('label')].map((label) => label.textContent.trim()),
+        fieldNames: [...document.querySelectorAll('.demo-card__preview label')].map((label) =>
+          label.textContent.trim()
+        ),
       }));
       assert.equal(state.disabled, block === 'textarea' ? 'Disabled value' : 'Disabled');
       assert.deepEqual(

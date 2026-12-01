@@ -16,10 +16,11 @@ Render a tooltip near its anchor and position it from consumer code. Use `role="
 
 ## Anatomy
 
-| Part                 | Required | Purpose                                             |
-| -------------------- | -------- | --------------------------------------------------- |
-| `.hb-tooltip`        | Yes      | Tooltip bubble.                                     |
-| `.hb-tooltip__arrow` | No       | Side-aware arrow. Requires `data-side` on the root. |
+| Part                   | Required | Purpose                                                                  |
+| ---------------------- | -------- | ------------------------------------------------------------------------ |
+| `.hb-tooltip`          | Yes      | Tooltip bubble.                                                          |
+| `.hb-tooltip__arrow`   | No       | Side-aware arrow. Requires `data-side` on the root.                      |
+| `.hb-tooltip__excerpt` | No       | Optional limited-line text preview. Keep the arrow outside this element. |
 
 ```html demo
 <span class="hb-tooltip" role="tooltip">Tooltip without arrow</span>
@@ -42,7 +43,7 @@ Render a tooltip near its anchor and position it from consumer code. Use `role="
 
 ## Narrow containers
 
-Keep a tooltip brief and noninteractive. Bound its width using `--hb-tooltip-max-width` and the space available at the placed bubble. The existing text wrapping can break a long filename; do not clip the text or turn a tooltip into a scrollable panel. Longer explanations or content with actions belong in a popover or dialog.
+Keep a tooltip brief and noninteractive. Bound its width using `--hb-tooltip-max-width` and the space available at the placed bubble. The existing text wrapping can break a long filename; keep standalone hints fully readable without scrolling. Longer explanations or content with actions belong in a popover or dialog.
 
 This static preview uses a 320px container and 16px gutters. The percentage is relative to that positioned container. Real positioning code must supply the available dimensions for the chosen side, including room for an arrow when present, and update them on resize or placement changes. A width limit alone cannot guarantee that an arbitrary tooltip fits vertically.
 
@@ -67,6 +68,52 @@ This static preview uses a 320px container and 16px gutters. The percentage is r
 
 The preview is always visible to demonstrate geometry; it does not implement a trigger. Use the `aria-describedby` association shown in Usage and consumer-owned keyboard/pointer show and dismiss behavior on a real control.
 
+## Float surface and line limit
+
+Use `.hb-tooltip_view_float` for a floating surface with primary text. Its arrow follows the same background override as the bubble. Short hints can use either surface.
+
+```html demo
+<span class="hb-tooltip" role="tooltip" data-side="top"> Draft saved<span class="hb-tooltip__arrow"></span> </span>
+<span class="hb-tooltip hb-tooltip_view_float" role="tooltip" data-side="top">
+  Draft saved<span class="hb-tooltip__arrow"></span>
+</span>
+```
+
+An import screen can show a limited preview beside a separate **Import details** disclosure. Keep the full explanation there for keyboard and touch users. Without `.hb-tooltip__excerpt`, the tooltip wraps in full. The excerpt accepts a positive integer line count and defaults to two lines. Only the text is clipped, so the arrow remains visible. Keep actions outside the tooltip.
+
+```html demo
+<div style="display: flex; flex-wrap: wrap; align-items: start; gap: var(--hb-gap-4)">
+  <div class="hb-tooltip" role="tooltip" style="width: 18rem; --hb-tooltip-max-width: 100%">
+    Import theme_configuration_production_customer_workspace_2026.json to replace the draft settings. Published settings
+    stay available until you publish the draft.
+  </div>
+  <div
+    style="display: grid; grid-template-columns: minmax(0, 1fr); width: 18rem; max-width: 100%; gap: var(--hb-gap-2)"
+  >
+    <div
+      id="import-tip"
+      class="hb-tooltip hb-tooltip_view_float"
+      role="tooltip"
+      data-side="top"
+      style="--hb-tooltip-max-width: 100%"
+    >
+      <span class="hb-tooltip__excerpt">
+        Import theme_configuration_production_customer_workspace_2026.json to replace the draft settings. Published
+        settings stay available until you publish the draft.
+      </span>
+      <span class="hb-tooltip__arrow"></span>
+    </div>
+    <details class="hb-accordion">
+      <summary class="hb-accordion__summary" aria-describedby="import-tip">Import details</summary>
+      <p class="hb-accordion__content" style="overflow-wrap: anywhere">
+        Import theme_configuration_production_customer_workspace_2026.json to replace the draft settings. Published
+        settings stay available until you publish the draft.
+      </p>
+    </details>
+  </div>
+</div>
+```
+
 ## States
 
 | State  | Markup                              | Notes                                                                           |
@@ -83,21 +130,22 @@ The preview is always visible to demonstrate geometry; it does not implement a t
 
 Override public tokens on the tooltip itself or on an ancestor. Do not set private `--_tooltip-*` variables from consumer code.
 
-| Token                         | Controls                           |
-| ----------------------------- | ---------------------------------- |
-| `--hb-tooltip-max-width`      | Maximum bubble width.              |
-| `--hb-tooltip-padding-block`  | Block padding.                     |
-| `--hb-tooltip-padding-inline` | Inline padding.                    |
-| `--hb-tooltip-radius`         | Border radius.                     |
-| `--hb-tooltip-font-size`      | Font size.                         |
-| `--hb-tooltip-line`           | Line height.                       |
-| `--hb-tooltip-font-weight`    | Font weight.                       |
-| `--hb-tooltip-text-color`     | Text color.                        |
-| `--hb-tooltip-background`     | Bubble and arrow background.       |
-| `--hb-tooltip-shadow`         | Bubble shadow.                     |
-| `--hb-tooltip-arrow-size`     | Arrow square size before rotation. |
-| `--hb-tooltip-visibility`     | Visibility value.                  |
-| `--hb-tooltip-opacity`        | Opacity value.                     |
+| Token                         | Controls                               |
+| ----------------------------- | -------------------------------------- |
+| `--hb-tooltip-max-width`      | Maximum bubble width.                  |
+| `--hb-tooltip-padding-block`  | Block padding.                         |
+| `--hb-tooltip-padding-inline` | Inline padding.                        |
+| `--hb-tooltip-radius`         | Border radius.                         |
+| `--hb-tooltip-font-size`      | Font size.                             |
+| `--hb-tooltip-line`           | Line height.                           |
+| `--hb-tooltip-font-weight`    | Font weight.                           |
+| `--hb-tooltip-text-color`     | Text color.                            |
+| `--hb-tooltip-background`     | Bubble and arrow background.           |
+| `--hb-tooltip-shadow`         | Bubble shadow.                         |
+| `--hb-tooltip-lines`          | Maximum lines in the optional excerpt. |
+| `--hb-tooltip-arrow-size`     | Arrow square size before rotation.     |
+| `--hb-tooltip-visibility`     | Visibility value.                      |
+| `--hb-tooltip-opacity`        | Opacity value.                         |
 
 ```html demo
 <span
@@ -133,4 +181,4 @@ The arrow center overlaps the bubble by 1px. This hides side corners and leaves 
 
 ## Limits
 
-Only the brand surface is included in v1. A float-surface variant and line clamp are intentionally deferred until a real screen needs them.
+A line-limited tooltip is a preview. Supply a separate, persistent way to read the explanation in full. Use a popover or dialog for interactive content.

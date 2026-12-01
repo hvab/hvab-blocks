@@ -129,6 +129,7 @@ Read the block README before using a block. It contains copy-paste examples and 
 ### Surfaces and navigation
 
 - [Breadcrumbs](blocks/breadcrumbs/README.md)
+- [Accordion](blocks/accordion/README.md)
 - [Card](blocks/card/README.md)
 - [Pagination](blocks/pagination/README.md)
 - [Table](blocks/table/README.md)

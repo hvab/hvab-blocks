@@ -52,6 +52,7 @@
               <option value="./textarea.html">textarea</option>
             </optgroup>
             <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html">label</option>
@@ -204,6 +205,13 @@
           <section aria-labelledby="nav-content">
             <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-content">Content</h2>
             <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
@@ -369,9 +377,12 @@
                 <span class="hb-radio__label">Normal</span>
               </label>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
-              <pre class="demo-card__code" tabindex="0"><code>&lt;label class=&quot;hb-radio&quot;&gt;
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;label class=&quot;hb-radio&quot;&gt;
   &lt;input class=&quot;hb-radio__control&quot; type=&quot;radio&quot; name=&quot;density&quot; value=&quot;normal&quot; checked /&gt;
   &lt;span class=&quot;hb-radio__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
   &lt;span class=&quot;hb-radio__label&quot;&gt;Normal&lt;/span&gt;
@@ -399,9 +410,12 @@
                 <span class="hb-radio__label">size xl</span>
               </label>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
-              <pre class="demo-card__code" tabindex="0"><code>&lt;label class=&quot;hb-radio hb-radio_size_m&quot;&gt;
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;label class=&quot;hb-radio hb-radio_size_m&quot;&gt;
   &lt;input class=&quot;hb-radio__control&quot; type=&quot;radio&quot; name=&quot;sizes&quot; /&gt;
   &lt;span class=&quot;hb-radio__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
   &lt;span class=&quot;hb-radio__label&quot;&gt;size m&lt;/span&gt;
@@ -439,9 +453,12 @@
                 <span class="hb-radio__label">Disabled</span>
               </label>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
-              <pre class="demo-card__code" tabindex="0"><code>&lt;label class=&quot;hb-radio&quot;&gt;
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;label class=&quot;hb-radio&quot;&gt;
   &lt;input class=&quot;hb-radio__control&quot; type=&quot;radio&quot; name=&quot;states&quot; /&gt;
   &lt;span class=&quot;hb-radio__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
   &lt;span class=&quot;hb-radio__label&quot;&gt;Default&lt;/span&gt;
@@ -481,10 +498,10 @@
                 </label>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div role=&quot;radiogroup&quot; aria-label=&quot;Density&quot; style=&quot;display: flex; flex-wrap: wrap; gap: 1rem&quot;&gt;
   &lt;label class=&quot;hb-radio&quot;&gt;
@@ -630,10 +647,10 @@
                 <span class="hb-radio__label">28px</span>
               </label>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;label class=&quot;hb-radio&quot; style=&quot;--hb-radio-box-size: 28px; --hb-radio-disc-inset: 9px&quot;&gt;
   &lt;input class=&quot;hb-radio__control&quot; type=&quot;radio&quot; checked /&gt;

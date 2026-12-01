@@ -1,11 +1,43 @@
 # Current work
 
-Updated 2026-10-19.
+Updated 2026-12-02.
+
+## Overnight catalogue — 2026-12-01
+
+Start `5748fab` on main. Existing local changes: IDEAS, PROGRESS and the two untracked OVERNIGHT documents. Node 24.22.0, npm 12.2.2; Chrome and Safari installed. Work locally. Core owns shared sources, generation and acceptance.
+
+| Card | Status   | Owner  | Exclusive paths                                            | Evidence                                                                                                                                    | Next action              |
+| ---- | -------- | ------ | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| 01   | accepted | menu   | blocks/popover/, dedicated file-menu demo/check            | File command / keyboard and pointer / AX ([result](/private/tmp/hvab-night-1201/evidence/development-file-menu.log))                        | Owner walkthrough        |
+| 02   | accepted | core   | blocks/accordion/, dedicated accordion demo/check          | Native disclosure / disabled JS / inside link and input ([result](/private/tmp/hvab-night-1201/evidence/development-accordion.log))         | Owner walkthrough        |
+| 03   | accepted | panels | blocks/dialog/, dedicated dialog demo/check                | Modal body scroll / low viewport / actions and return focus ([result](/private/tmp/hvab-night-1201/evidence/development-dialog.log))        | Owner walkthrough        |
+| 04   | accepted | panels | blocks/toast/, dedicated toast demo/check                  | 32 corner measurements / RTL / motion / width override ([result](/private/tmp/hvab-night-1201/evidence/panels/toast-positions.json))        | Owner walkthrough        |
+| 05   | accepted | tabs   | blocks/tabs/, dedicated overflow-tabs demo/check           | Resize with menu open / selected panel / AX ([result](/private/tmp/hvab-night-1201/evidence/development-overflow-tabs.log))                 | Owner walkthrough        |
+| 06   | accepted | core   | blocks/pagination/, dedicated pagination demo/check        | First, middle, last, single / corrections and native selection ([result](/private/tmp/hvab-night-1201/evidence/development-pagination.log)) | Owner walkthrough        |
+| 07   | accepted | panels | blocks/sheet/, dedicated sheet demo/check                  | 32 edge measurements / three heights / safe-area emulation ([result](/private/tmp/hvab-night-1201/evidence/panels/sheet-edges.json))        | Owner walkthrough        |
+| 08   | accepted | tabs   | blocks/alert/, dedicated alert demo/check                  | Three paddings / coarse targets / baseline parity ([result](/private/tmp/hvab-night-1201/evidence/development-alert.log))                   | Owner walkthrough        |
+| 09   | accepted | menu   | blocks/tooltip/, dedicated tooltip demo/check              | Both surfaces and arrows / 1× and 2× / full disclosure ([result](/private/tmp/hvab-night-1201/evidence/development-tooltip.log))            | Owner walkthrough        |
+| 10   | accepted | core   | blocks/label/, dedicated label demo/check                  | Eight width/theme/direction combinations / 4, 0, 12 px ([result](/private/tmp/hvab-night-1201/evidence/core/label.json))                    | Owner walkthrough        |
+| 11   | accepted | tabs   | blocks/alert/, dedicated alert demo/check                  | Fixed viewport, container 686 → 224 → 686 px ([result](/private/tmp/hvab-night-1201/evidence/tabs/alert-layout.json))                       | Owner walkthrough        |
+| 12   | accepted | core   | temporary prototype, dedicated color-experiment demo/check | 59-role comparison / native input / target compatibility ([result](/private/tmp/hvab-night-1201/evidence/core/color-results.json))          | Owner review of decision |
+
+Baseline snapshot: demo:check, docs:check, lint:styles, format:check and pack:check pass. Chrome 158.0.8127.88: 328 disabled/forced-color checks passed (four optional historical image checks skipped on baseline); field/color-input 8,735 assertions passed. Chrome and ephemeral HTTP ports require execution outside the default sandbox.
+
+Acceptance completed on the local working tree. The coordinator and three subagents reviewed the source and repeated the interactions against the generated HTTP catalogue. Card 12 was independently reproduced from the token copy. Local source, generated pages and evidence are ready for owner review.
+
+### Final verification
+
+- `npm run demo:build`, `demo:check`, `docs:check`, `lint:styles`, `format:check`, `pack:check` and `git diff --check` passed. The packed archive contained 82 files and resolved all 56 local documentation links.
+- All nine new browser suites passed against both the development server and a separate `npm run pages:build` output served at `/hvab-blocks/`. Both crawls opened 35 pages and checked 75 distinct link URLs. Development loaded 94 resources, Pages loaded 93. The browser reported zero console, runtime, resource or internal link errors. See [development report](/private/tmp/hvab-night-1201/evidence/development.json) and [Pages report](/private/tmp/hvab-night-1201/evidence/pages.json).
+- The existing disabled and forced-color suites passed all 332 checks including four comparisons with revision `3b211d4`. The field/color-input matrix passed 8,735 assertions. The documentation checks passed for text-input, textarea, progress and popover. Their initial label assertion also failed on the unchanged baseline: it included the catalogue navigation select. It now targets labels in the live examples.
+- Review fixed an 8.69 px wide one-letter touch tab (now 44 × 44 px), the implicit submit action in the long dialog and the source disclosure content padding override. Tests cover these cases. Alert uses intrinsic wrapping; at a fixed 1280 px viewport its action rows separate at a 224 px container and rejoin at 686 px.
+- Tested on macOS in Chromium 158.0.8127.88, using real dispatched keys/pointer events and the browser accessibility tree. Touch, forced colours, safe areas, reduced motion and OS scheme were emulated. Physical devices, screen-reader speech and other browser engines remain unverified. The full-width toast option honours the consumer width cap. The queue in the demo retains the newest three cards.
+- The review catalogue is served at [127.0.0.1:8196/demo/](http://127.0.0.1:8196/demo/). Restart it from the repository root with `npm start -- --hostname 127.0.0.1 --port 8196`. Package version 0.4.0 and HEAD `5748fab` were retained. Screenshots, comparison copies, logs and the colour prototype are outside the source tree in `/private/tmp/hvab-night-1201/`.
 
 ## State
 
 - The original audit and agreed post-audit fixes are complete. Both findings from the combined changelog/API/package review were corrected in a6c9ddd. See [history/AUDIT-2026-10.md](history/AUDIT-2026-10.md) for completion evidence and recovery of the original reports.
-- Version 0.4.0 is released: tag v0.4.0 at 9813f7f, GitHub Release published and Pages deployed. The accepted demo and previous accumulated fixes are included; Unreleased is empty.
+- Version 0.4.0 is released: tag v0.4.0 at 9813f7f, GitHub Release published and Pages deployed. The accepted demo and previous accumulated fixes are included. The reviewed overnight additions appear under Unreleased.
 - The core has no outstanding implementation gate from this audit. Optional ideas belong in [IDEAS.md](IDEAS.md); consumer adoption/compatibility work belongs in the consumer repository.
 - Local component acceptance is bounded by the recorded environments. Historical missing-device coverage is not a new blanket manual gate for every change.
 
@@ -117,6 +149,16 @@ Completed:
 - Atomically pushed main and v0.4.0. Remote main and the peeled tag match 9813f7f. Published [GitHub Release v0.4.0](https://github.com/hvab/hvab-blocks/releases/tag/v0.4.0) on 2026-10-19 with the exact changelog entry; draft/prerelease are both false. npm registry publication was not part of this release.
 - Independent [Pages deployment 39264572812](https://github.com/hvab/hvab-blocks/actions/runs/39264572812) succeeded for the release commit. Verified 82 public files byte-for-byte against the release sources: all 34 HTML pages, shared demo script/style, CSS sources, project license and distributed top-level documentation at https://hvab.github.io/hvab-blocks/.
 
+## Filterable menu research — 2026-10-22
+
+Owner-requested scope: review the Base UI filterable-menu article and record a deferred idea in IDEAS.
+
+Plan and definition of done: capture the command-search use case, accessibility interactions and CSS/consumer boundary with a source link; keep implementation deferred until a concrete screen needs it. Review the documentation diff and run the required style/format and catalogue-serving checks.
+
+Completed: added the deferred filterable-action-menu idea with the article link, dialog/searchbox semantics, active-descendant navigation, contextual Home/End behavior, submenu focus, Tab exit and future accessibility verification scope. Implementation remains deferred; the next step is to identify a concrete command-menu screen and evaluate existing block composition.
+
+Verification: documentation diff reviewed; lint:styles, format:check and git diff --check pass. npm start served /demo/ with HTTP 200 at localhost:8160. Documentation-only change; no runtime or assistive-technology acceptance claimed.
+
 ## Tooling update — 2026-12-01
 
 Align the four formatter and stylelint dependencies in the manifest and lockfile with dotfiles25 0.2.3. Verify the installed versions, lint, formatting and the catalogue response at `/demo/`.
@@ -125,4 +167,36 @@ Installed Prettier 3.10.1, Stylelint 17.16.0, Recess Order 7.10.2 and stylelint-
 
 ## Next step
 
-The release is complete. Future accepted changes accumulate under Unreleased until another batch release is explicitly requested. No audit implementation or consumer-integration gate is open in this repository.
+Owner walkthrough of the [reviewed catalogue](http://127.0.0.1:8197/demo/). To reopen it locally, run `npm start -- --hostname 127.0.0.1 --port 8197`. The [overnight plan](OVERNIGHT-PLAN.md) lists the original scenarios.
+
+## Colour experiment — card 12
+
+Decision: keep explicit light/dark colour maps. The target in `.browserslistrc` is `defaults and fully supports css-has`. On 2026-12-01 Browserslist 4.29.6 / caniuse-lite 1.0.30001829 selected Chrome 109 and Opera Mobile 80 among the targets. MDN BCD 8.1.11 records colour-function support from Chrome 123 and Opera Android 82. See [MDN compatibility](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark#browser_compatibility).
+
+A temporary prototype combined the two 59-role maps into 59 paired declarations at the root. Explicit boundaries set `color-scheme`; the default was light. In Chrome 158, each role was applied to a button foreground and a separate unstyled text field exposed native paint. “Light” below is black at 85% on the button and white on the native input; the stock dark role is white at 85%.
+
+| Scenario                                  | Current map                     | Prototype                                                      |
+| ----------------------------------------- | ------------------------------- | -------------------------------------------------------------- |
+| No attribute, light OS                    | Light                           | All 59 match; white input                                      |
+| No attribute, dark OS                     | Light                           | All 59 match; white input                                      |
+| Explicit light, dark OS                   | Light                           | All 59 match; white input                                      |
+| Explicit dark, light OS                   | Dark role; white input          | All 59 match; input becomes rgb(59 59 59) with white text      |
+| Dark → light → dark                       | Dark role; white input          | All 59 match; dark input                                       |
+| Light → dark → light                      | Light role; white input         | All 59 match; white input                                      |
+| Local override on dark host               | rgb(9 80 140); white input      | All 59 match; dark input                                       |
+| Light ancestor override, nested dark host | Dark role restored; white input | 58/59 match; ancestor rgb(9 80 140) persists and input is dark |
+
+Pairing would halve the role declarations while retaining both colour literals per role. Supporting the current target would also require a fallback palette. Redeclaring the paired roles at theme boundaries could restore override isolation, but would still change native controls. The existing maps preserve all three behaviours. The prototype, runner and computed values are under `/private/tmp/hvab-night-1201/evidence/core/`.
+
+## Overnight implementation review — 2026-12-02
+
+Review the twelve cards against the plan and the public CSS contract. Inspect keyboard interaction, layout, documentation and catalogue integration. Correct confirmed defects in the owning sources, regenerate the catalogue and verify the affected behaviours, style, formatting and local serving.
+
+- The inline alert now wraps direct action buttons in the distributed CSS. Without the demo styles, both buttons fit the action group in a 224px alert. A line-limited tooltip on a `span` now forms a single 160px box at a 160px cap and displays two lines.
+- In the file menu, keyboard navigation keeps the highlighted command in view and the empty command result stays in the accessibility tree for its first announcement. On reaching either pagination boundary with an arrow button, focus moves to the available arrow.
+- A scrollable dialog now keeps its header and footer in place when the modal panel uses a percentage height limit. Saving the form and immediately reopening it preserves the last saved values. Reopening a sheet immediately after closing it keeps the new panel visible.
+- Side sheet motion follows CSS direction and the panel width. A 50% shift of a 448px panel moved it 224px in each direction. Edge and closed-state rules target the owning panel, isolating nested sheets. Set a side panel’s width on the sheet host or an ancestor.
+- A unitless zero block inset now preserves the toast preview’s scroll limit. A 140px frame containing 298px of notifications remained 140px tall.
+- The project Stylelint command now covers the page-specific catalogue styles. The recorded colour experiment agrees with its saved measurements and browser target list.
+
+Verified on the generated catalogue and an isolated Pages build. All nine interactive examples passed in Chromium 158. All 35 Pages documents had unique IDs and their local references resolved. The package contains 82 files with 56 working local documentation links. Stylelint, Prettier, documentation, catalogue freshness and whitespace checks passed. Browser coverage for this review was Chromium on macOS, with emulated touch and display preferences.

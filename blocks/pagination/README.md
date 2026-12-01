@@ -48,6 +48,40 @@ Row of page controls. `__item` is a native `<button>`/`<a>` (page numbers, prev/
 </nav>
 ```
 
+## Jump to page
+
+Choose a collection or enter a page number and press Enter. Leading and trailing spaces and leading zeroes are accepted. The trimmed value must contain only decimal digits and represent a page from 1 through the collection total. Invalid input keeps the current result and reports the allowed range. Changing collections returns to page 1.
+
+```html demo
+<section data-page-browser aria-label="Archive browser">
+  <label for="archive-collection">Collection</label>
+  <select id="archive-collection" class="hb-select hb-select_size_xl">
+    <option value="120034">Full archive</option>
+    <option value="1">Featured record</option>
+  </select>
+  <nav class="hb-pagination hb-pagination_size_xl" aria-label="Archive pages">
+    <button type="button" class="hb-pagination__item" data-previous disabled aria-label="Previous page">‹</button>
+    <span aria-live="polite" aria-atomic="true" data-page-summary>Page 1 of 120034</span>
+    <button type="button" class="hb-pagination__item" data-next aria-label="Next page">›</button>
+  </nav>
+  <form>
+    <label for="archive-page">Go to page</label>
+    <input
+      class="hb-text-input hb-text-input_size_xl"
+      id="archive-page"
+      name="page"
+      type="text"
+      inputmode="numeric"
+      value="1"
+      aria-describedby="archive-page-error"
+    />
+    <button class="hb-button hb-button_size_xl hb-button_view_outlined" type="submit">Go</button>
+    <span id="archive-page-error" role="alert"></span>
+  </form>
+  <p data-page-content>Full archive · Record 1</p>
+</section>
+```
+
 ## Modifiers
 
 | Modifier               | Values         | Default | Purpose                       |
@@ -87,4 +121,4 @@ Row of page controls. `__item` is a native `<button>`/`<a>` (page numbers, prev/
 
 ## Limits
 
-No "page N of M" summary and no jump-to-page input — both deferred. Page range calculation and ellipsis placement are the consumer's responsibility.
+The consumer owns the current page, page count, validation, results and ellipsis placement. The catalogue composes the jump form with native controls and the existing input and button blocks.

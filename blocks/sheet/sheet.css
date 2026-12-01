@@ -2,21 +2,24 @@
 
 /**
  * @block sheet
- * @summary Bottom sheet (typically mobile): a veil plus a panel that slides up from the bottom.
+ * @summary Edge sheet: a veil and a panel that opens from a chosen edge.
  * @host div
  * @elements hb-sheet__panel, hb-sheet__handle, hb-sheet__content
- * @states [data-state="open"|"closed"]
+ * @states [data-state="open"|"closed"], [data-side="top"|"bottom"|"start"|"end"], [data-snap="small"|"medium"|"large"]
  * @tokens --hb-sheet-*
  * @docs ./README.md
  *
  * Opening/closing, swipe gestures, drag-to-resize, scroll lock, and portal/stacking are
- * consumer behavior. Closed state fades the veil and translates the panel down by 100%.
+ * consumer behavior. Closed state fades the veil and shifts the panel beyond its edge.
  */
 
 .hb-sheet {
   --_sheet-veil: var(--hb-color-sfx-veil);
   --_sheet-visibility: visible;
   --_sheet-opacity: 1;
+  --_sheet-panel-width: 100%;
+  --_sheet-panel-height: auto;
+  --_sheet-closed-shift: 100%;
 
   position: fixed;
   inset: 0;
@@ -31,6 +34,45 @@
     visibility var(--hb-duration-standard) var(--hb-ease-out);
 }
 
+/* The inline edges follow the direction of the sheet. */
+.hb-sheet[data-side='top'] {
+  --_sheet-closed-shift: -100%;
+
+  align-items: flex-start;
+}
+
+.hb-sheet[data-side='start'],
+.hb-sheet[data-side='end'] {
+  --_sheet-panel-width: min(24rem, calc(100% - var(--hb-gap-6)));
+
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: min(100%, var(--hb-sheet-panel-width, var(--_sheet-panel-width)));
+  align-items: stretch;
+}
+
+.hb-sheet[data-side='start'] {
+  --_sheet-closed-shift: -100%;
+
+  justify-content: flex-start;
+}
+
+.hb-sheet[data-side='end'] {
+  justify-content: flex-end;
+}
+
+.hb-sheet[data-snap='small'] {
+  --_sheet-panel-height: 12rem;
+}
+
+.hb-sheet[data-snap='medium'] {
+  --_sheet-panel-height: 20rem;
+}
+
+.hb-sheet[data-snap='large'] {
+  --_sheet-panel-height: 32rem;
+}
+
 .hb-sheet__panel {
   --_sheet-panel-background: var(--hb-color-base-modal);
   --_sheet-panel-text-color: var(--hb-color-text-primary);
@@ -42,7 +84,9 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  width: 100%;
+  inline-size: var(--hb-sheet-panel-width, var(--_sheet-panel-width));
+  max-inline-size: 100%;
+  block-size: var(--hb-sheet-panel-height, var(--_sheet-panel-height));
   max-block-size: var(--hb-sheet-panel-max-block, var(--_sheet-panel-max-block));
   overflow: hidden;
   color: var(--hb-sheet-panel-text-color, var(--_sheet-panel-text-color));
@@ -52,6 +96,34 @@
   box-shadow: var(--hb-sheet-panel-shadow, var(--_sheet-panel-shadow));
   transform: translateY(var(--hb-sheet-panel-shift, var(--_sheet-panel-shift)));
   transition: transform var(--hb-duration-standard) var(--hb-ease-out);
+}
+
+.hb-sheet[data-side='top'] > .hb-sheet__panel {
+  border-radius: 0;
+  border-end-start-radius: var(--hb-sheet-panel-radius, var(--_sheet-panel-radius));
+  border-end-end-radius: var(--hb-sheet-panel-radius, var(--_sheet-panel-radius));
+}
+
+.hb-sheet[data-side='start'] > .hb-sheet__panel,
+.hb-sheet[data-side='end'] > .hb-sheet__panel {
+  --_sheet-panel-max-block: 100%;
+
+  position: relative;
+  inset-inline-start: var(--hb-sheet-panel-shift, var(--_sheet-panel-shift));
+  inline-size: 100%;
+  border-radius: 0;
+  transform: none;
+  transition-property: inset-inline-start;
+}
+
+.hb-sheet[data-side='start'] > .hb-sheet__panel {
+  border-start-end-radius: var(--hb-sheet-panel-radius, var(--_sheet-panel-radius));
+  border-end-end-radius: var(--hb-sheet-panel-radius, var(--_sheet-panel-radius));
+}
+
+.hb-sheet[data-side='end'] > .hb-sheet__panel {
+  border-start-start-radius: var(--hb-sheet-panel-radius, var(--_sheet-panel-radius));
+  border-end-start-radius: var(--hb-sheet-panel-radius, var(--_sheet-panel-radius));
 }
 
 /* Drag handle slot at the top of the panel. */
@@ -75,21 +147,30 @@
 
   box-sizing: border-box;
   padding-block: 0 env(safe-area-inset-bottom, 0);
-  padding-inline: max(
-      var(--hb-sheet-content-padding-inline, var(--_sheet-content-padding-inline)),
-      env(safe-area-inset-left, 0px)
-    )
-    max(var(--hb-sheet-content-padding-inline, var(--_sheet-content-padding-inline)), env(safe-area-inset-right, 0px));
+  padding-right: max(
+    var(--hb-sheet-content-padding-inline, var(--_sheet-content-padding-inline)),
+    env(safe-area-inset-right, 0px)
+  );
+  padding-left: max(
+    var(--hb-sheet-content-padding-inline, var(--_sheet-content-padding-inline)),
+    env(safe-area-inset-left, 0px)
+  );
   overflow-y: auto;
   overscroll-behavior-y: contain;
 }
 
-/* State: closed; fade the veil and slide the panel down. */
+.hb-sheet[data-side='top'] > .hb-sheet__panel > .hb-sheet__content,
+.hb-sheet[data-side='start'] > .hb-sheet__panel > .hb-sheet__content,
+.hb-sheet[data-side='end'] > .hb-sheet__panel > .hb-sheet__content {
+  padding-block-start: env(safe-area-inset-top, 0);
+}
+
+/* State: closed; fade the veil and slide the panel beyond its edge. */
 .hb-sheet[data-state='closed'] {
   --_sheet-visibility: hidden;
   --_sheet-opacity: 0;
 }
 
-.hb-sheet[data-state='closed'] .hb-sheet__panel {
-  --_sheet-panel-shift: 100%;
+.hb-sheet[data-state='closed'] > .hb-sheet__panel {
+  --_sheet-panel-shift: var(--_sheet-closed-shift);
 }

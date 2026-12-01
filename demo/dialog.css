@@ -1,0 +1,17 @@
+#export-settings {
+  --hb-dialog-side-padding: var(--hb-gap-4);
+  --hb-dialog-footer-padding: var(--hb-gap-3);
+  --hb-dialog-header-padding-top: var(--hb-gap-3);
+}
+
+#export-settings .hb-dialog__body {
+  display: grid;
+  gap: var(--hb-gap-3);
+}
+
+@media (pointer: coarse) {
+  #export-settings {
+    --hb-button-height: var(--hb-size-control-height-xl);
+    --hb-text-input-height: var(--hb-size-control-height-xl);
+  }
+}

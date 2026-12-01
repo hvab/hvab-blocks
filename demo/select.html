@@ -52,6 +52,7 @@
               <option value="./textarea.html">textarea</option>
             </optgroup>
             <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html">label</option>
@@ -204,6 +205,13 @@
           <section aria-labelledby="nav-content">
             <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-content">Content</h2>
             <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
@@ -369,10 +377,10 @@
                 <option>Roboto</option>
               </select>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;select class=&quot;hb-select&quot; aria-label=&quot;Font&quot;&gt;
   &lt;option&gt;System UI&lt;/option&gt;
@@ -403,10 +411,10 @@
                 <option>System UI</option>
               </select>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;select class=&quot;hb-select hb-select_size_s&quot; aria-label=&quot;size s&quot;&gt;
   &lt;option&gt;size s&lt;/option&gt;
@@ -444,10 +452,10 @@
                 <option>System UI</option>
               </select>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;select class=&quot;hb-select&quot; aria-label=&quot;Default&quot;&gt;
   &lt;option&gt;Default&lt;/option&gt;
@@ -486,10 +494,10 @@
                 <p class="hb-field__message hb-field__message_view_error">Choose a preset before export.</p>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-field hb-field_layout_inline&quot;&gt;
   &lt;label class=&quot;hb-field__label&quot; for=&quot;font&quot;&gt;Font&lt;/label&gt;
@@ -638,10 +646,10 @@
                 <option>System UI</option>
               </select>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;select class=&quot;hb-select&quot; aria-label=&quot;Override&quot; style=&quot;--hb-select-radius: 999px&quot;&gt;
   &lt;option&gt;Pill radius&lt;/option&gt;

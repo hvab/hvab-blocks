@@ -52,6 +52,7 @@
               <option value="./textarea.html" selected>textarea</option>
             </optgroup>
             <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html">label</option>
@@ -204,6 +205,13 @@
           <section aria-labelledby="nav-content">
             <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-content">Content</h2>
             <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
@@ -366,10 +374,10 @@
               <textarea class="hb-textarea" rows="3" placeholder="Theme notes"></textarea>
               <textarea class="hb-textarea" rows="3" aria-label="Theme notes">Existing multiline value</textarea>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;textarea class=&quot;hb-textarea&quot; rows=&quot;3&quot; placeholder=&quot;Theme notes&quot;&gt;&lt;/textarea&gt;
 &lt;textarea class=&quot;hb-textarea&quot; rows=&quot;3&quot; aria-label=&quot;Theme notes&quot;&gt;Existing multiline value&lt;/textarea&gt;</code></pre>
@@ -388,10 +396,10 @@ size l</textarea>
               <textarea class="hb-textarea hb-textarea_size_xl" rows="2" aria-label="Theme notes (size xl)">
 size xl</textarea>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;textarea class=&quot;hb-textarea hb-textarea_size_s&quot; rows=&quot;2&quot; placeholder=&quot;size s&quot;&gt;&lt;/textarea&gt;
 &lt;textarea class=&quot;hb-textarea hb-textarea_size_m&quot; rows=&quot;2&quot; aria-label=&quot;Theme notes (size m)&quot;&gt;size m&lt;/textarea&gt;
@@ -413,10 +421,10 @@ resize horizontal</textarea>
               <textarea class="hb-textarea hb-textarea_resize_both" rows="2" aria-label="Theme notes">
 resize both</textarea>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;textarea class=&quot;hb-textarea hb-textarea_resize_none&quot; rows=&quot;2&quot; aria-label=&quot;Theme notes&quot;&gt;resize none&lt;/textarea&gt;
 &lt;textarea class=&quot;hb-textarea hb-textarea_resize_vertical&quot; rows=&quot;2&quot; aria-label=&quot;Theme notes&quot;&gt;resize vertical&lt;/textarea&gt;
@@ -437,10 +445,10 @@ Readonly value</textarea>
               <textarea class="hb-textarea" rows="3" aria-label="Theme notes (disabled)" disabled>
 Disabled value</textarea>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;textarea class=&quot;hb-textarea&quot; rows=&quot;3&quot; placeholder=&quot;Default&quot;&gt;&lt;/textarea&gt;
 &lt;textarea class=&quot;hb-textarea&quot; rows=&quot;3&quot; aria-label=&quot;Theme notes (invalid)&quot; aria-invalid=&quot;true&quot;&gt;Invalid value&lt;/textarea&gt;
@@ -475,9 +483,12 @@ Disabled value</textarea>
                 <p class="hb-field__message hb-field__message_view_error">This field is required.</p>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
-              <pre class="demo-card__code" tabindex="0"><code>&lt;div class=&quot;hb-field&quot;&gt;
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;div class=&quot;hb-field&quot;&gt;
   &lt;label class=&quot;hb-field__label&quot; for=&quot;theme-note&quot;&gt;Description&lt;/label&gt;
   &lt;textarea
     class=&quot;hb-field__control hb-textarea&quot;
@@ -641,9 +652,9 @@ Required before export.&lt;/textarea&gt;
               >
             Custom height</textarea>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
-              <pre class="demo-card__code" tabindex="0"><code>&lt;textarea
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre class="hb-accordion__content demo-card__code" tabindex="0"><code>&lt;textarea
   class=&quot;hb-textarea&quot;
   rows=&quot;2&quot;
   aria-label=&quot;Theme notes (custom height)&quot;

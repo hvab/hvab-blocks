@@ -43,3 +43,21 @@ CHROME_BIN=/path/to/chrome node tests/field-color-input.mjs
 On macOS the default executable is Google Chrome. The test starts a local HTTP server and an isolated headless browser profile, then removes the profile. No dependencies are installed. Set `REPORT_PATH` to save the measured snapshots as JSON.
 
 The matrix covers both selective block import orders and the full entrypoint, light/dark schemes, vertical/inline fields, standalone/wrapped inputs, default and public widths, every color-input size, invalid/disabled combinations, hover/focus, public overrides, messages, label/addon geometry, and neighboring full-width slots. Hover/focus pseudo states are forced through CDP; this does not replace cross-browser or real consumer keyboard/pointer checks.
+
+## Interactive catalogue examples
+
+Generate the catalogue with `npm run demo:build`. Run any of the following checks with Node 22+ and Chrome from the repository root:
+
+```sh
+node tests/file-menu.mjs
+node tests/accordion.mjs
+node tests/dialog.mjs
+node tests/toast.mjs
+node tests/overflow-tabs.mjs
+node tests/pagination.mjs
+node tests/sheet.mjs
+node tests/alert.mjs
+node tests/tooltip.mjs
+```
+
+Each opens an isolated browser profile on the generated page. Set `HB_DEMO_URL` to a served directory, including its trailing slash, to exercise the development catalogue or the built Pages site. For example, use `http://127.0.0.1:8196/demo/` for the local catalogue. Set `HB_TEST_ARTIFACTS` to an existing directory to save supported screenshots and measurements.

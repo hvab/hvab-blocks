@@ -13,6 +13,7 @@
  */
 
 .hb-label {
+  --_label-separator-gap: var(--hb-gap-1);
   --_label-height: 24px;
   --_label-radius: var(--hb-radius-s);
   --_label-padding-inline: 10px;
@@ -47,7 +48,7 @@
 }
 
 .hb-label__separator {
-  margin-inline: 4px;
+  margin-inline: var(--hb-label-separator-gap, var(--_label-separator-gap));
 }
 
 /* Sizes */

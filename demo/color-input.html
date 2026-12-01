@@ -52,6 +52,7 @@
               <option value="./textarea.html">textarea</option>
             </optgroup>
             <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html">label</option>
@@ -204,6 +205,13 @@
           <section aria-labelledby="nav-content">
             <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-content">Content</h2>
             <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
@@ -365,10 +373,10 @@
             >
               <input class="hb-color-input" type="color" value="#16181d" aria-label="Accent color" />
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;input class=&quot;hb-color-input&quot; type=&quot;color&quot; value=&quot;#16181d&quot; aria-label=&quot;Accent color&quot; /&gt;</code></pre>
             </details>
@@ -383,10 +391,10 @@
               <input class="hb-color-input hb-color-input_size_l" type="color" value="#30aa6e" aria-label="size l" />
               <input class="hb-color-input hb-color-input_size_xl" type="color" value="#e9033a" aria-label="size xl" />
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;input class=&quot;hb-color-input hb-color-input_size_s&quot; type=&quot;color&quot; value=&quot;#16181d&quot; aria-label=&quot;size s&quot; /&gt;
 &lt;input class=&quot;hb-color-input hb-color-input_size_m&quot; type=&quot;color&quot; value=&quot;#5b57f0&quot; aria-label=&quot;size m&quot; /&gt;
@@ -403,10 +411,10 @@
               <input class="hb-color-input" type="color" value="#e9033a" aria-invalid="true" aria-label="Invalid" />
               <input class="hb-color-input" type="color" value="#bdbdbd" disabled aria-label="Disabled" />
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;input class=&quot;hb-color-input&quot; type=&quot;color&quot; value=&quot;#5b57f0&quot; aria-label=&quot;Default&quot; /&gt;
 &lt;input class=&quot;hb-color-input&quot; type=&quot;color&quot; value=&quot;#e9033a&quot; aria-invalid=&quot;true&quot; aria-label=&quot;Invalid&quot; /&gt;
@@ -449,10 +457,10 @@
                 <p class="hb-field__message hb-field__message_view_error">This color conflicts with the background.</p>
               </div>
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
               <pre
-                class="demo-card__code"
+                class="hb-accordion__content demo-card__code"
                 tabindex="0"
               ><code>&lt;div class=&quot;hb-field hb-field_layout_inline&quot;&gt;
   &lt;label class=&quot;hb-field__label&quot; for=&quot;accent&quot;&gt;Accent&lt;/label&gt;
@@ -587,9 +595,9 @@
                 style="--hb-color-input-control-width: 72px; --hb-color-input-control-height: 32px"
               />
             </div>
-            <details class="demo-card__source">
-              <summary>HTML source</summary>
-              <pre class="demo-card__code" tabindex="0"><code>&lt;input
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre class="hb-accordion__content demo-card__code" tabindex="0"><code>&lt;input
   class=&quot;hb-color-input&quot;
   type=&quot;color&quot;
   value=&quot;#5b57f0&quot;
