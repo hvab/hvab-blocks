@@ -37,7 +37,7 @@ Acceptance completed on the local working tree. The coordinator and three subage
 ## State
 
 - The original audit and agreed post-audit fixes are complete. Both findings from the combined changelog/API/package review were corrected in a6c9ddd. See [history/AUDIT-2026-10.md](history/AUDIT-2026-10.md) for completion evidence and recovery of the original reports.
-- Version 0.4.0 is released: tag v0.4.0 at 9813f7f, GitHub Release published and Pages deployed. The accepted demo and previous accumulated fixes are included. The reviewed overnight additions appear under Unreleased.
+- Version 0.4.0 was released at 9813f7f. Version 0.5.0 covers the reviewed overnight additions. See the [0.5.0 changelog](../CHANGELOG.md#050---2026-12-02).
 - The core has no outstanding implementation gate from this audit. Optional ideas belong in [IDEAS.md](IDEAS.md); consumer adoption/compatibility work belongs in the consumer repository.
 - Local component acceptance is bounded by the recorded environments. Historical missing-device coverage is not a new blanket manual gate for every change.
 
@@ -200,3 +200,9 @@ Review the twelve cards against the plan and the public CSS contract. Inspect ke
 - The project Stylelint command now covers the page-specific catalogue styles. The recorded colour experiment agrees with its saved measurements and browser target list.
 
 Verified on the generated catalogue and an isolated Pages build. All nine interactive examples passed in Chromium 158. All 35 Pages documents had unique IDs and their local references resolved. The package contains 82 files with 56 working local documentation links. Stylelint, Prettier, documentation, catalogue freshness and whitespace checks passed. Browser coverage for this review was Chromium on macOS, with emulated touch and display preferences.
+
+## Version 0.5.0 — 2026-12-02
+
+The owner approved a minor GitHub release from reviewed `main` at `f0fbe5e`. Date the public changelog, verify the catalogue and package, then publish the version commit, annotated tag and [GitHub Release](https://github.com/hvab/hvab-blocks/releases/tag/v0.5.0). Verify that GitHub Pages serves the versioned changelog.
+
+Release preparation passed the documented checks. Compared with v0.4.0, all previous public CSS names and export paths are present. The package check verified 82 files and 56 local documentation links, and the local catalogue returned HTTP 200.

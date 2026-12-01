@@ -8,6 +8,8 @@ The public API consists of `hb-*` block classes, public `--hb-*` system and comp
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-02
+
 ### Added
 
 - Native accordion for expandable sections and catalogue source disclosures.
@@ -15,6 +17,10 @@ The public API consists of `hb-*` block classes, public `--hb-*` system and comp
 - Four logical toast corners, optional full mobile width and reduced-motion-aware entry.
 - Tab icons and counters, alert sizes and inline actions, a floating tooltip surface and optional excerpt, and a public gap for label separators.
 - Catalogue examples for searching file commands, switching overflowing tabs, jumping to a page and adapting alerts to container width. Keyboard, focus and selection behavior live in the examples.
+
+### Upgrade notes
+
+- Existing public classes, tokens and package exports remain available. The full CSS entry point includes the new accordion. For selective imports, use `hvab-blocks/blocks/accordion/accordion.css` with the existing tokens.
 
 ## [0.4.0] - 2026-10-19
 
