@@ -12,7 +12,13 @@ The owner completed the visual walkthrough. Independent re-review accepted all 1
 - Vitest 10/10 on Node 24 and 22. Playwright 44/44 by default and 132/132 each on dev and isolated Pages. Legacy checks passed including 95 disabled, 237 forced colors with historical CSS, 8735 field assertions, nine catalogue scripts and Chrome AX. Lint, format, docs, demo, package and diff checks passed.
 - Two Firefox hover stress runs timed out under load. Normal runs passed and range screenshots matched. Physical devices, screen-reader speech and Safari remain unverified. The dependency files were unchanged during fixes and npm audit was not repeated.
 
-The plan is complete. Changes remain [Unreleased](../CHANGELOG.md#unreleased) at package version 0.5.0 pending a separate [release decision](../RELEASE.md). Presets and optional fluid sizing remain [deferred ideas](IDEAS.md).
+The plan is complete. Presets and optional fluid sizing remain [deferred ideas](IDEAS.md).
+
+## Version 0.6.0 — 2026-12-22
+
+The [0.6.0 release](https://github.com/hvab/hvab-blocks/releases/tag/v0.6.0) covers the accepted changes in `e5c0714`. The obsolete overnight documents were removed separately in `a7182aa`. The [release checks](../RELEASE.md) passed. The package contained 88 files and 86 valid local documentation links. The local catalogue returned HTTP 200 and linked all three new blocks.
+
+The [public changelog](../CHANGELOG.md#060---2026-12-22) includes selective import paths. The [hosted catalogue](https://hvab.github.io/hvab-blocks/) follows `main` independently of version tags.
 
 ## Design notes
 

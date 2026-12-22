@@ -8,6 +8,8 @@ The public API consists of `hb-*` block classes, public `--hb-*` system and comp
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-22
+
 ### Added
 
 - List items with wrapping text, independent selection and highlight, size overrides and reserved checkmarks. File commands and overflow tabs use the same rows.
@@ -18,6 +20,10 @@ The public API consists of `hb-*` block classes, public `--hb-*` system and comp
 ### Changed
 
 - Decorative hover styles require a hover-capable pointer. Keyboard focus and persistent selection still work on touch screens.
+
+### Upgrade notes
+
+- Existing public classes, tokens and package exports remain available. The full CSS entry point includes all three new blocks. For selective imports, load the existing tokens followed by `hvab-blocks/blocks/list-item/list-item.css`, `hvab-blocks/blocks/definition-list/definition-list.css` or `hvab-blocks/blocks/drop-zone/drop-zone.css` as needed.
 
 ## [0.5.0] - 2026-12-02
 
