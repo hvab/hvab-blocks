@@ -1,0 +1,46 @@
+.format-tools {
+  --hb-button-padding: var(--hb-gap-2);
+
+  display: flex;
+  gap: var(--hb-gap-2);
+  width: fit-content;
+  padding-block-end: var(--hb-gap-10);
+}
+
+.format-tools > span {
+  position: relative;
+  display: flex;
+}
+
+.format-tools button {
+  min-inline-size: 44px;
+}
+
+.format-tools button[aria-pressed='true'] {
+  --hb-button-background: var(--hb-color-base-selection);
+  --hb-button-background-hover: var(--hb-color-base-selection);
+  --hb-button-border-color: currentcolor;
+  --hb-button-border-width: 3px;
+}
+
+.format-tools .hb-tooltip {
+  position: absolute;
+  inset-block-start: 100%;
+  left: 50%;
+  width: max-content;
+  transform: translateX(-50%);
+}
+
+.format-tools > span:first-child .hb-tooltip,
+.format-tools > span:last-child .hb-tooltip {
+  left: auto;
+  transform: none;
+}
+
+.format-tools > span:first-child .hb-tooltip {
+  inset-inline-start: 0;
+}
+
+.format-tools > span:last-child .hb-tooltip {
+  inset-inline-end: 0;
+}

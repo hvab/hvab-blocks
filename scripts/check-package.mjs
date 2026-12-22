@@ -53,7 +53,7 @@ try {
   assert.deepEqual(errors, [], `Broken documentation links in archive:\n${errors.join('\n')}`);
   for (const file of report.files) {
     assert.ok(
-      !/^(?:audit|\.project|demo|scripts|node_modules)\//.test(file.path),
+      !/^(?:audit|\.project|demo|scripts|tests|node_modules)\//.test(file.path) && !/\.[cm]?js$/.test(file.path),
       `Unexpected development file in archive: ${file.path}`
     );
   }

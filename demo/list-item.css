@@ -1,0 +1,26 @@
+.row-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--hb-gap-4);
+}
+
+.people-picker {
+  display: grid;
+  gap: var(--hb-gap-2);
+  max-inline-size: 24rem;
+  overflow-wrap: anywhere;
+}
+
+.people-picker .hb-popover {
+  --hb-popover-min-width: 0;
+  --hb-popover-max-width: 100%;
+}
+
+.people-picker [role='listbox'] {
+  max-block-size: 9rem;
+  overflow: auto;
+}
+
+.people-picker [hidden] {
+  display: none;
+}

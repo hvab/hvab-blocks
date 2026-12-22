@@ -142,17 +142,19 @@
   white-space: nowrap;
 }
 
-.hb-radio-group__option:hover:not(
-    .hb-radio-group[aria-disabled='true'] .hb-radio-group__option,
-    .hb-radio-group[data-disabled] .hb-radio-group__option,
-    :has(.hb-radio-group__control:checked),
-    :has(.hb-radio-group__control[aria-checked='true']),
-    :has(.hb-radio-group__control:disabled),
-    :has(.hb-radio-group__control[aria-disabled='true']),
-    :has(.hb-radio-group__control[data-disabled])
-  ) {
-  --_radio-group-option-text-color: var(--hb-radio-group-text-color-hover, var(--_radio-group-text-color-hover));
-  --_radio-group-option-background: var(--hb-radio-group-background-hover, var(--_radio-group-background-hover));
+@media (any-hover: hover) {
+  .hb-radio-group__option:hover:not(
+      .hb-radio-group[aria-disabled='true'] .hb-radio-group__option,
+      .hb-radio-group[data-disabled] .hb-radio-group__option,
+      :has(.hb-radio-group__control:checked),
+      :has(.hb-radio-group__control[aria-checked='true']),
+      :has(.hb-radio-group__control:disabled),
+      :has(.hb-radio-group__control[aria-disabled='true']),
+      :has(.hb-radio-group__control[data-disabled])
+    ) {
+    --_radio-group-option-text-color: var(--hb-radio-group-text-color-hover, var(--_radio-group-text-color-hover));
+    --_radio-group-option-background: var(--hb-radio-group-background-hover, var(--_radio-group-background-hover));
+  }
 }
 
 .hb-radio-group__option:has(.hb-radio-group__control:focus-visible) {

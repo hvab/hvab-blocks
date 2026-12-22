@@ -44,6 +44,7 @@
               <option value="./button.html">button</option>
               <option value="./checkbox.html">checkbox</option>
               <option value="./color-input.html">color-input</option>
+              <option value="./drop-zone.html">drop-zone</option>
               <option value="./field.html">field</option>
               <option value="./radio.html">radio</option>
               <option value="./radio-group.html">radio-group</option>
@@ -56,8 +57,10 @@
             <optgroup label="Content">
               <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
+              <option value="./definition-list.html">definition-list</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html">label</option>
+              <option value="./list-item.html">list-item</option>
               <option value="./table.html">table</option>
             </optgroup>
             <optgroup label="Feedback">
@@ -148,6 +151,13 @@
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./drop-zone.html"
+                  >drop-zone</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
                   href="./field.html"
                   >field</a
                 >
@@ -223,6 +233,13 @@
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./definition-list.html"
+                  >definition-list</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
                   href="./divider.html"
                   >divider</a
                 >
@@ -232,6 +249,13 @@
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
                   href="./label.html"
                   >label</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./list-item.html"
+                  >list-item</a
                 >
               </li>
               <li>
@@ -732,6 +756,163 @@
       &lt;button class=&quot;hb-button hb-button_view_action&quot; value=&quot;save&quot;&gt;Save export settings&lt;/button&gt;
     &lt;/div&gt;
   &lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+            </details>
+          </div>
+          <h2 id="docs-nested-menus">Nested menus</h2>
+          <p>
+            The catalogue opens a native dialog with focus on <strong>Move project</strong>. The two named
+            <a href="./popover.html">popover</a> menus expand inside the panel so they fit on narrow screens. The
+            buttons use <a href="./list-item.html">list item</a> styles. The folder change is local to this example.
+          </p>
+          <ul>
+            <li>
+              Enter or Space opens a menu or activates an item. Up and Down move between commands, Home and End go to
+              the ends. Right opens <strong>Team folders</strong> and Left returns to its trigger (reversed in RTL).
+            </li>
+            <li>
+              Choosing a folder updates the status, closes both menus and focuses <strong>Move project</strong>. The
+              last choice survives dismissal and reopening.
+            </li>
+            <li>
+              Escape closes one level per press, returning focus to <strong>Team folders</strong>,
+              <strong>Move project</strong>, then <strong>Organize project</strong>. Pressing either menu trigger again
+              closes its branch and focuses that trigger.
+            </li>
+            <li>
+              From either menu, Tab or Shift+Tab closes both menus and moves to <strong>Done</strong> or
+              <strong>Close</strong>. Focus cycles inside the dialog without changing the folder.
+            </li>
+            <li>
+              A click outside the menus, including on the backdrop, closes the menus and restores focus to
+              <strong>Move project</strong>. The dialog stays open until <strong>Close</strong>,
+              <strong>Done</strong> or Escape dismisses it and returns focus to <strong>Organize project</strong>.
+            </li>
+          </ul>
+          <div class="demo-card">
+            <div
+              class="demo-card__preview demo-card__preview_block_dialog demo-card__preview_variant_nested-menus demo-card__preview_example_dialog_nested-menus"
+            >
+              <button
+                id="organize-open"
+                class="hb-button hb-button_view_outlined hb-button_size_xl"
+                type="button"
+                aria-haspopup="dialog"
+              >
+                Organize project
+              </button>
+              <dialog id="organize" class="hb-modal__panel" aria-labelledby="organize-title">
+                <div class="hb-dialog hb-dialog_scroll_body">
+                  <div class="hb-dialog__header">
+                    <div class="hb-dialog__title" id="organize-title">Organize project</div>
+                    <button type="button" class="hb-dialog__close hb-button hb-button_size_xl" data-dismiss>
+                      Close
+                    </button>
+                  </div>
+                  <div class="hb-dialog__body">
+                    <p role="status">Folder: Inbox</p>
+                    <button
+                      type="button"
+                      id="move-project"
+                      class="hb-button hb-button_view_outlined hb-button_size_xl"
+                      aria-haspopup="menu"
+                      aria-expanded="false"
+                      aria-controls="move-menu"
+                      autofocus
+                    >
+                      Move project
+                    </button>
+                    <div class="hb-popover" role="menu" id="move-menu" aria-labelledby="move-project" hidden>
+                      <button
+                        type="button"
+                        id="team-folders"
+                        class="hb-list-item hb-list-item_size_xl"
+                        role="menuitem"
+                        aria-haspopup="menu"
+                        aria-expanded="false"
+                        aria-controls="team-menu"
+                        tabindex="-1"
+                      >
+                        <span class="hb-list-item__title">Team folders</span>
+                        <span aria-hidden="true" class="hb-list-item__trailing">▾</span>
+                      </button>
+                      <div class="hb-popover" role="menu" id="team-menu" aria-labelledby="team-folders" hidden>
+                        <button type="button" class="hb-list-item hb-list-item_size_xl" role="menuitem" tabindex="-1">
+                          Design
+                        </button>
+                        <button type="button" class="hb-list-item hb-list-item_size_xl" role="menuitem" tabindex="-1">
+                          Research
+                        </button>
+                      </div>
+                      <button type="button" class="hb-list-item hb-list-item_size_xl" role="menuitem" tabindex="-1">
+                        Inbox
+                      </button>
+                    </div>
+                  </div>
+                  <div class="hb-dialog__footer">
+                    <button type="button" class="hb-button hb-button_view_action hb-button_size_xl" data-dismiss>
+                      Done
+                    </button>
+                  </div>
+                </div>
+              </dialog>
+            </div>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre class="hb-accordion__content demo-card__code" tabindex="0"><code>&lt;button
+  id=&quot;organize-open&quot;
+  class=&quot;hb-button hb-button_view_outlined hb-button_size_xl&quot;
+  type=&quot;button&quot;
+  aria-haspopup=&quot;dialog&quot;
+&gt;
+  Organize project
+&lt;/button&gt;
+&lt;dialog id=&quot;organize&quot; class=&quot;hb-modal__panel&quot; aria-labelledby=&quot;organize-title&quot;&gt;
+  &lt;div class=&quot;hb-dialog hb-dialog_scroll_body&quot;&gt;
+    &lt;div class=&quot;hb-dialog__header&quot;&gt;
+      &lt;div class=&quot;hb-dialog__title&quot; id=&quot;organize-title&quot;&gt;Organize project&lt;/div&gt;
+      &lt;button type=&quot;button&quot; class=&quot;hb-dialog__close hb-button hb-button_size_xl&quot; data-dismiss&gt;Close&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;hb-dialog__body&quot;&gt;
+      &lt;p role=&quot;status&quot;&gt;Folder: Inbox&lt;/p&gt;
+      &lt;button
+        type=&quot;button&quot;
+        id=&quot;move-project&quot;
+        class=&quot;hb-button hb-button_view_outlined hb-button_size_xl&quot;
+        aria-haspopup=&quot;menu&quot;
+        aria-expanded=&quot;false&quot;
+        aria-controls=&quot;move-menu&quot;
+        autofocus
+      &gt;
+        Move project
+      &lt;/button&gt;
+      &lt;div class=&quot;hb-popover&quot; role=&quot;menu&quot; id=&quot;move-menu&quot; aria-labelledby=&quot;move-project&quot; hidden&gt;
+        &lt;button
+          type=&quot;button&quot;
+          id=&quot;team-folders&quot;
+          class=&quot;hb-list-item hb-list-item_size_xl&quot;
+          role=&quot;menuitem&quot;
+          aria-haspopup=&quot;menu&quot;
+          aria-expanded=&quot;false&quot;
+          aria-controls=&quot;team-menu&quot;
+          tabindex=&quot;-1&quot;
+        &gt;
+          &lt;span class=&quot;hb-list-item__title&quot;&gt;Team folders&lt;/span&gt;
+          &lt;span aria-hidden=&quot;true&quot; class=&quot;hb-list-item__trailing&quot;&gt;▾&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;div class=&quot;hb-popover&quot; role=&quot;menu&quot; id=&quot;team-menu&quot; aria-labelledby=&quot;team-folders&quot; hidden&gt;
+          &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_xl&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;Design&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_xl&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;
+            Research
+          &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_xl&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;Inbox&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;hb-dialog__footer&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_action hb-button_size_xl&quot; data-dismiss&gt;Done&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
 &lt;/dialog&gt;</code></pre>
             </details>
           </div>

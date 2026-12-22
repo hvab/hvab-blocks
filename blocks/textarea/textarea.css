@@ -51,8 +51,10 @@
   color: var(--hb-textarea-placeholder-color, var(--_textarea-placeholder-color));
 }
 
-.hb-textarea:hover {
-  --_textarea-border-color: var(--hb-color-line-generic-hover);
+@media (any-hover: hover) {
+  .hb-textarea:hover {
+    --_textarea-border-color: var(--hb-color-line-generic-hover);
+  }
 }
 
 .hb-textarea:focus-visible {

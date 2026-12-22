@@ -60,9 +60,11 @@
   animation: var(--hb-button-animation, var(--_button-animation));
 }
 
-.hb-button:hover {
-  color: var(--hb-button-text-color-hover, var(--_button-text-color-hover));
-  background-color: var(--hb-button-background-hover, var(--_button-background-hover));
+@media (any-hover: hover) {
+  .hb-button:hover {
+    color: var(--hb-button-text-color-hover, var(--_button-text-color-hover));
+    background-color: var(--hb-button-background-hover, var(--_button-background-hover));
+  }
 }
 
 .hb-button:focus-visible {

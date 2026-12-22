@@ -50,20 +50,13 @@
   max-inline-size: 100%;
 }
 
-.workspace-menu [role='menuitem'] {
-  justify-content: start;
-  block-size: auto;
-  text-align: start;
-  white-space: normal;
-}
-
 .workspace-sections [role='tabpanel'] p {
   margin-block: var(--hb-gap-1) 0;
 }
 
-@media (pointer: coarse) {
+@media (any-pointer: coarse) {
   .workspace-tab-row .hb-tabs__tab,
-  .workspace-sections button,
+  .workspace-more,
   .workspace-width input {
     min-inline-size: 44px;
     min-block-size: 44px;

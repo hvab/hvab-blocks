@@ -56,19 +56,21 @@
   cursor: pointer;
 }
 
-.hb-card[data-clickable]:hover {
-  --_card-border-color: var(--hb-color-line-generic-hover);
-}
+@media (any-hover: hover) {
+  .hb-card[data-clickable]:hover {
+    --_card-border-color: var(--hb-color-line-generic-hover);
+  }
 
-.hb-card.hb-card_view_filled[data-clickable]:hover {
-  --_card-background: var(--hb-color-base-generic-hover);
-  --_card-border-color: transparent;
-}
+  .hb-card.hb-card_view_filled[data-clickable]:hover {
+    --_card-background: var(--hb-color-base-generic-hover);
+    --_card-border-color: transparent;
+  }
 
-.hb-card.hb-card_view_raised[data-clickable]:hover {
-  --_card-background: var(--hb-color-base-float-hover);
-  --_card-border-color: transparent;
-  --_card-shadow: 0 3px 10px var(--hb-color-sfx-shadow);
+  .hb-card.hb-card_view_raised[data-clickable]:hover {
+    --_card-background: var(--hb-color-base-float-hover);
+    --_card-border-color: transparent;
+    --_card-shadow: 0 3px 10px var(--hb-color-sfx-shadow);
+  }
 }
 
 .hb-card[data-clickable]:focus-visible {

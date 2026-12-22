@@ -44,6 +44,7 @@
               <option value="./button.html">button</option>
               <option value="./checkbox.html">checkbox</option>
               <option value="./color-input.html">color-input</option>
+              <option value="./drop-zone.html">drop-zone</option>
               <option value="./field.html">field</option>
               <option value="./radio.html">radio</option>
               <option value="./radio-group.html">radio-group</option>
@@ -56,8 +57,10 @@
             <optgroup label="Content">
               <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
+              <option value="./definition-list.html">definition-list</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html">label</option>
+              <option value="./list-item.html">list-item</option>
               <option value="./table.html">table</option>
             </optgroup>
             <optgroup label="Feedback">
@@ -148,6 +151,13 @@
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./drop-zone.html"
+                  >drop-zone</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
                   href="./field.html"
                   >field</a
                 >
@@ -223,6 +233,13 @@
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./definition-list.html"
+                  >definition-list</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
                   href="./divider.html"
                   >divider</a
                 >
@@ -232,6 +249,13 @@
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
                   href="./label.html"
                   >label</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./list-item.html"
+                  >list-item</a
                 >
               </li>
               <li>
@@ -770,6 +794,137 @@
         &lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_action hb-button_size_xl&quot; data-finish&gt;
           Finish review
         &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</code></pre>
+            </details>
+          </div>
+          <h2 id="docs-project-picker">Project picker</h2>
+          <p>
+            The catalogue combines a native modal dialog, a <a href="./text-input.html">text input</a> and
+            <a href="./list-item.html">list item</a> buttons. At ordinary heights the title, Close and search stay above
+            a scrolling list. At 30rem of viewport height or less, the entire content scrolls with only the search field
+            sticky. Keep the panel’s safe-area padding and leave room for focus outlines below the sticky field. The
+            other sheets still scroll their whole content.
+          </p>
+          <ul>
+            <li>
+              <strong>Choose project</strong> opens the sheet with an empty filter and focus in search. Tab and
+              Shift+Tab move between visible controls in the modal without committing a choice.
+            </li>
+            <li>
+              A project button updates the current project and closes the sheet. <strong>Close</strong>,
+              <strong>Cancel</strong>, Escape and a click on the veil close it without changing the project.
+            </li>
+            <li>
+              All dismissals return focus to <strong>Choose project</strong>. Reopening resets the search and scroll
+              position.
+            </li>
+          </ul>
+          <div class="demo-card">
+            <div
+              class="demo-card__preview demo-card__preview_block_sheet demo-card__preview_variant_project-picker demo-card__preview_example_sheet_project-picker"
+            >
+              <button
+                id="project-picker-open"
+                class="hb-button hb-button_view_outlined hb-button_size_xl"
+                type="button"
+                aria-haspopup="dialog"
+              >
+                Choose project
+              </button>
+              <p id="current-project" role="status">Current project: Atlas</p>
+              <dialog id="project-picker" aria-labelledby="project-picker-title">
+                <div class="hb-sheet" data-snap="large">
+                  <div class="hb-sheet__panel">
+                    <div class="hb-sheet__content">
+                      <div class="project-header">
+                        <h3 class="hb-text hb-text_typography_subheader-2" id="project-picker-title">Choose project</h3>
+                        <button class="hb-button hb-button_size_xl" type="button" data-close>Close</button>
+                      </div>
+                      <div class="project-search">
+                        <input
+                          type="text"
+                          class="hb-text-input hb-text-input_size_xl"
+                          aria-label="Search projects"
+                          placeholder="Search projects"
+                          autofocus
+                        />
+                      </div>
+                      <div class="project-results">
+                        <div role="group" aria-label="Projects">
+                          <button type="button" class="hb-list-item hb-list-item_size_xl">Atlas</button>
+                          <button type="button" class="hb-list-item hb-list-item_size_xl">Beacon</button>
+                          <button type="button" class="hb-list-item hb-list-item_size_xl">Cedar</button>
+                          <button type="button" class="hb-list-item hb-list-item_size_xl">Dawn</button>
+                          <button type="button" class="hb-list-item hb-list-item_size_xl">Field notes</button>
+                          <button type="button" class="hb-list-item hb-list-item_size_xl">Horizon</button>
+                          <button type="button" class="hb-list-item hb-list-item_size_xl">Island</button>
+                          <button type="button" class="hb-list-item hb-list-item_size_xl">North star</button>
+                          <button type="button" class="hb-list-item hb-list-item_size_xl">Orchard</button>
+                          <button type="button" class="hb-list-item hb-list-item_size_xl">River</button>
+                          <button type="button" class="hb-list-item hb-list-item_size_xl">Spring</button>
+                          <button type="button" class="hb-list-item hb-list-item_size_xl">
+                            WorkspaceMigrationAndArchive2026
+                          </button>
+                        </div>
+                        <div role="status"></div>
+                        <button type="button" class="hb-button hb-button_view_outlined hb-button_size_xl" data-close>
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </dialog>
+            </div>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre class="hb-accordion__content demo-card__code" tabindex="0"><code>&lt;button
+  id=&quot;project-picker-open&quot;
+  class=&quot;hb-button hb-button_view_outlined hb-button_size_xl&quot;
+  type=&quot;button&quot;
+  aria-haspopup=&quot;dialog&quot;
+&gt;
+  Choose project
+&lt;/button&gt;
+&lt;p id=&quot;current-project&quot; role=&quot;status&quot;&gt;Current project: Atlas&lt;/p&gt;
+&lt;dialog id=&quot;project-picker&quot; aria-labelledby=&quot;project-picker-title&quot;&gt;
+  &lt;div class=&quot;hb-sheet&quot; data-snap=&quot;large&quot;&gt;
+    &lt;div class=&quot;hb-sheet__panel&quot;&gt;
+      &lt;div class=&quot;hb-sheet__content&quot;&gt;
+        &lt;div class=&quot;project-header&quot;&gt;
+          &lt;h3 class=&quot;hb-text hb-text_typography_subheader-2&quot; id=&quot;project-picker-title&quot;&gt;Choose project&lt;/h3&gt;
+          &lt;button class=&quot;hb-button hb-button_size_xl&quot; type=&quot;button&quot; data-close&gt;Close&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;project-search&quot;&gt;
+          &lt;input
+            type=&quot;text&quot;
+            class=&quot;hb-text-input hb-text-input_size_xl&quot;
+            aria-label=&quot;Search projects&quot;
+            placeholder=&quot;Search projects&quot;
+            autofocus
+          /&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;project-results&quot;&gt;
+          &lt;div role=&quot;group&quot; aria-label=&quot;Projects&quot;&gt;
+            &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_xl&quot;&gt;Atlas&lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_xl&quot;&gt;Beacon&lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_xl&quot;&gt;Cedar&lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_xl&quot;&gt;Dawn&lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_xl&quot;&gt;Field notes&lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_xl&quot;&gt;Horizon&lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_xl&quot;&gt;Island&lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_xl&quot;&gt;North star&lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_xl&quot;&gt;Orchard&lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_xl&quot;&gt;River&lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_xl&quot;&gt;Spring&lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_xl&quot;&gt;WorkspaceMigrationAndArchive2026&lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div role=&quot;status&quot;&gt;&lt;/div&gt;
+          &lt;button type=&quot;button&quot; class=&quot;hb-button hb-button_view_outlined hb-button_size_xl&quot; data-close&gt;Cancel&lt;/button&gt;
+        &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;

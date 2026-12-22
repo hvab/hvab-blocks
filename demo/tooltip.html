@@ -8,6 +8,8 @@
     <script src="./demo.js"></script>
     <link rel="stylesheet" href="../index.css" />
     <link rel="stylesheet" href="./demo.css" />
+    <link rel="stylesheet" href="./tooltip.css" />
+    <script defer src="./tooltip.js"></script>
   </head>
   <body>
     <a class="demo-skip-link" href="#main-content">Skip to content</a>
@@ -42,6 +44,7 @@
               <option value="./button.html">button</option>
               <option value="./checkbox.html">checkbox</option>
               <option value="./color-input.html">color-input</option>
+              <option value="./drop-zone.html">drop-zone</option>
               <option value="./field.html">field</option>
               <option value="./radio.html">radio</option>
               <option value="./radio-group.html">radio-group</option>
@@ -54,8 +57,10 @@
             <optgroup label="Content">
               <option value="./accordion.html">accordion</option>
               <option value="./card.html">card</option>
+              <option value="./definition-list.html">definition-list</option>
               <option value="./divider.html">divider</option>
               <option value="./label.html">label</option>
+              <option value="./list-item.html">list-item</option>
               <option value="./table.html">table</option>
             </optgroup>
             <optgroup label="Feedback">
@@ -146,6 +151,13 @@
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./drop-zone.html"
+                  >drop-zone</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
                   href="./field.html"
                   >field</a
                 >
@@ -221,6 +233,13 @@
               <li>
                 <a
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./definition-list.html"
+                  >definition-list</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
                   href="./divider.html"
                   >divider</a
                 >
@@ -230,6 +249,13 @@
                   class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
                   href="./label.html"
                   >label</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./list-item.html"
+                  >list-item</a
                 >
               </li>
               <li>
@@ -632,6 +658,166 @@
       &lt;/p&gt;
     &lt;/details&gt;
   &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+          <h2 id="docs-shared-delay">Shared delay</h2>
+          <p>
+            The catalogue groups three <a href="./icon.html">icon</a> buttons. Their names are available without a
+            tooltip. Pointer hover waits 500 ms for the first hint. The next opens immediately if a hint is showing or
+            closed less than 300 ms ago. Keyboard focus always shows the hint immediately. Only one hint is visible at a
+            time.
+          </p>
+          <ul>
+            <li>
+              Moving the pointer off the button and its hint dismisses a hover hint or cancels a pending one. Tab and
+              Shift+Tab follow the normal focus order, dismissing the previous hint.
+            </li>
+            <li>
+              Escape cancels or hides the hint without moving focus. An outside press dismisses it and follows normal
+              pointer focus. Hints have no actions or separate close control.
+            </li>
+            <li>Pressing a button toggles its formatting state. Dismissing a hint preserves those choices.</li>
+          </ul>
+          <div class="demo-card">
+            <div
+              class="demo-card__preview demo-card__preview_block_tooltip demo-card__preview_variant_shared-delay demo-card__preview_example_tooltip_shared-delay"
+            >
+              <div class="format-tools" role="group" aria-label="Text formatting">
+                <span>
+                  <button
+                    type="button"
+                    class="hb-button hb-button_view_outlined hb-button_size_xl"
+                    aria-label="Bold"
+                    aria-pressed="false"
+                    aria-describedby="bold-tip"
+                  >
+                    <svg
+                      class="hb-icon hb-icon_size_l"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 10V3h6a3.5 3.5 0 0 1 0 7H5v7h7a3.5 3.5 0 0 0 0-7h-1" />
+                    </svg>
+                  </button>
+                  <span class="hb-tooltip" id="bold-tip" role="tooltip" hidden>Toggle bold</span>
+                </span>
+                <span>
+                  <button
+                    type="button"
+                    class="hb-button hb-button_view_outlined hb-button_size_xl"
+                    aria-label="Italic"
+                    aria-pressed="false"
+                    aria-describedby="italic-tip"
+                  >
+                    <svg
+                      class="hb-icon hb-icon_size_l"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path d="M8 3h8m-4 0L8 17m-4 0h8" />
+                    </svg>
+                  </button>
+                  <span class="hb-tooltip" id="italic-tip" role="tooltip" hidden>Toggle italics</span>
+                </span>
+                <span>
+                  <button
+                    type="button"
+                    class="hb-button hb-button_view_outlined hb-button_size_xl"
+                    aria-label="Underline"
+                    aria-pressed="false"
+                    aria-describedby="underline-tip"
+                  >
+                    <svg
+                      class="hb-icon hb-icon_size_l"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 2v6a5 5 0 0 0 10 0V2M3 17h14" />
+                    </svg>
+                  </button>
+                  <span class="hb-tooltip" id="underline-tip" role="tooltip" hidden>Toggle underline</span>
+                </span>
+              </div>
+            </div>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;div class=&quot;format-tools&quot; role=&quot;group&quot; aria-label=&quot;Text formatting&quot;&gt;
+  &lt;span&gt;
+    &lt;button
+      type=&quot;button&quot;
+      class=&quot;hb-button hb-button_view_outlined hb-button_size_xl&quot;
+      aria-label=&quot;Bold&quot;
+      aria-pressed=&quot;false&quot;
+      aria-describedby=&quot;bold-tip&quot;
+    &gt;
+      &lt;svg
+        class=&quot;hb-icon hb-icon_size_l&quot;
+        viewBox=&quot;0 0 20 20&quot;
+        fill=&quot;none&quot;
+        stroke=&quot;currentColor&quot;
+        stroke-width=&quot;2.5&quot;
+        aria-hidden=&quot;true&quot;
+      &gt;
+        &lt;path d=&quot;M5 10V3h6a3.5 3.5 0 0 1 0 7H5v7h7a3.5 3.5 0 0 0 0-7h-1&quot; /&gt;
+      &lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;span class=&quot;hb-tooltip&quot; id=&quot;bold-tip&quot; role=&quot;tooltip&quot; hidden&gt;Toggle bold&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span&gt;
+    &lt;button
+      type=&quot;button&quot;
+      class=&quot;hb-button hb-button_view_outlined hb-button_size_xl&quot;
+      aria-label=&quot;Italic&quot;
+      aria-pressed=&quot;false&quot;
+      aria-describedby=&quot;italic-tip&quot;
+    &gt;
+      &lt;svg
+        class=&quot;hb-icon hb-icon_size_l&quot;
+        viewBox=&quot;0 0 20 20&quot;
+        fill=&quot;none&quot;
+        stroke=&quot;currentColor&quot;
+        stroke-width=&quot;2&quot;
+        aria-hidden=&quot;true&quot;
+      &gt;
+        &lt;path d=&quot;M8 3h8m-4 0L8 17m-4 0h8&quot; /&gt;
+      &lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;span class=&quot;hb-tooltip&quot; id=&quot;italic-tip&quot; role=&quot;tooltip&quot; hidden&gt;Toggle italics&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span&gt;
+    &lt;button
+      type=&quot;button&quot;
+      class=&quot;hb-button hb-button_view_outlined hb-button_size_xl&quot;
+      aria-label=&quot;Underline&quot;
+      aria-pressed=&quot;false&quot;
+      aria-describedby=&quot;underline-tip&quot;
+    &gt;
+      &lt;svg
+        class=&quot;hb-icon hb-icon_size_l&quot;
+        viewBox=&quot;0 0 20 20&quot;
+        fill=&quot;none&quot;
+        stroke=&quot;currentColor&quot;
+        stroke-width=&quot;2&quot;
+        aria-hidden=&quot;true&quot;
+      &gt;
+        &lt;path d=&quot;M5 2v6a5 5 0 0 0 10 0V2M3 17h14&quot; /&gt;
+      &lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;span class=&quot;hb-tooltip&quot; id=&quot;underline-tip&quot; role=&quot;tooltip&quot; hidden&gt;Toggle underline&lt;/span&gt;
+  &lt;/span&gt;
 &lt;/div&gt;</code></pre>
             </details>
           </div>

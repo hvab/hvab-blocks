@@ -58,8 +58,10 @@
     background-color var(--hb-duration-fast) var(--hb-ease-linear);
 }
 
-.hb-pagination__item:hover {
-  background: var(--hb-pagination-item-background-hover, var(--_pagination-item-background-hover));
+@media (any-hover: hover) {
+  .hb-pagination__item:hover {
+    background: var(--hb-pagination-item-background-hover, var(--_pagination-item-background-hover));
+  }
 }
 
 .hb-pagination__item:focus-visible {

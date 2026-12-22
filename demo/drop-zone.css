@@ -1,0 +1,40 @@
+.csv-import {
+  --hb-progress-fill-background: var(--hb-color-base-brand);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+
+.csv-import .hb-drop-zone,
+.csv-import .hb-alert,
+.csv-import .hb-progress,
+.csv-import [role='status']:not(:empty) {
+  margin-block-start: var(--hb-gap-3);
+}
+
+.csv-import [hidden] {
+  display: none;
+}
+
+.csv-import .hb-checkbox {
+  align-items: center;
+  justify-self: start;
+}
+
+@media (any-pointer: coarse) {
+  .csv-import .hb-checkbox {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}
+
+@media (forced-colors: active) {
+  .csv-import .hb-progress {
+    --hb-progress-track-background: Canvas;
+    --hb-progress-fill-background: Highlight;
+
+    outline: 1px solid CanvasText;
+    forced-color-adjust: none;
+  }
+}

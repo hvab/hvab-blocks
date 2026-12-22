@@ -164,6 +164,74 @@ Put `hb-dialog_scroll_body` on the direct child of an `hb-modal__panel`. The pan
 </dialog>
 ```
 
+## Nested menus
+
+The catalogue opens a native dialog with focus on **Move project**. The two named [popover](../popover/README.md) menus expand inside the panel so they fit on narrow screens. The buttons use [list item](../list-item/README.md) styles. The folder change is local to this example.
+
+- Enter or Space opens a menu or activates an item. Up and Down move between commands, Home and End go to the ends. Right opens **Team folders** and Left returns to its trigger (reversed in RTL).
+- Choosing a folder updates the status, closes both menus and focuses **Move project**. The last choice survives dismissal and reopening.
+- Escape closes one level per press, returning focus to **Team folders**, **Move project**, then **Organize project**. Pressing either menu trigger again closes its branch and focuses that trigger.
+- From either menu, Tab or Shift+Tab closes both menus and moves to **Done** or **Close**. Focus cycles inside the dialog without changing the folder.
+- A click outside the menus, including on the backdrop, closes the menus and restores focus to **Move project**. The dialog stays open until **Close**, **Done** or Escape dismisses it and returns focus to **Organize project**.
+
+```html demo
+<button
+  id="organize-open"
+  class="hb-button hb-button_view_outlined hb-button_size_xl"
+  type="button"
+  aria-haspopup="dialog"
+>
+  Organize project
+</button>
+<dialog id="organize" class="hb-modal__panel" aria-labelledby="organize-title">
+  <div class="hb-dialog hb-dialog_scroll_body">
+    <div class="hb-dialog__header">
+      <div class="hb-dialog__title" id="organize-title">Organize project</div>
+      <button type="button" class="hb-dialog__close hb-button hb-button_size_xl" data-dismiss>Close</button>
+    </div>
+    <div class="hb-dialog__body">
+      <p role="status">Folder: Inbox</p>
+      <button
+        type="button"
+        id="move-project"
+        class="hb-button hb-button_view_outlined hb-button_size_xl"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="move-menu"
+        autofocus
+      >
+        Move project
+      </button>
+      <div class="hb-popover" role="menu" id="move-menu" aria-labelledby="move-project" hidden>
+        <button
+          type="button"
+          id="team-folders"
+          class="hb-list-item hb-list-item_size_xl"
+          role="menuitem"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="team-menu"
+          tabindex="-1"
+        >
+          <span class="hb-list-item__title">Team folders</span>
+          <span aria-hidden="true" class="hb-list-item__trailing">▾</span>
+        </button>
+        <div class="hb-popover" role="menu" id="team-menu" aria-labelledby="team-folders" hidden>
+          <button type="button" class="hb-list-item hb-list-item_size_xl" role="menuitem" tabindex="-1">Design</button>
+          <button type="button" class="hb-list-item hb-list-item_size_xl" role="menuitem" tabindex="-1">
+            Research
+          </button>
+        </div>
+        <button type="button" class="hb-list-item hb-list-item_size_xl" role="menuitem" tabindex="-1">Inbox</button>
+      </div>
+    </div>
+    <div class="hb-dialog__footer">
+      <button type="button" class="hb-button hb-button_view_action hb-button_size_xl" data-dismiss>Done</button>
+    </div>
+  </div>
+</dialog>
+```
+
 ## Modifiers
 
 | Modifier                | Values        | Default | Purpose                              |

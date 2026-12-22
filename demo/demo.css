@@ -81,12 +81,24 @@ pre {
   border-radius: var(--hb-radius-s);
 }
 
+@media (any-pointer: coarse) {
+  .demo-nav__link,
+  .demo-sidebar__title {
+    display: flex;
+    align-items: center;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}
+
 .demo-nav__link[aria-current='page'] {
   background-color: var(--hb-color-base-generic);
 }
 
-.demo-nav__link:hover {
-  background-color: var(--hb-color-base-generic-hover);
+@media (any-hover: hover) {
+  .demo-nav__link:hover {
+    background-color: var(--hb-color-base-generic-hover);
+  }
 }
 
 .demo-page {

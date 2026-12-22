@@ -68,8 +68,10 @@
   flex: none;
 }
 
-.hb-tabs__tab:hover {
-  --_tabs-resolved-text-color: var(--hb-tabs-text-color-active, var(--_tabs-text-color-active));
+@media (any-hover: hover) {
+  .hb-tabs__tab:hover {
+    --_tabs-resolved-text-color: var(--hb-tabs-text-color-active, var(--_tabs-text-color-active));
+  }
 }
 
 .hb-tabs__tab:focus-visible {

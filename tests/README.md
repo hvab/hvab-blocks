@@ -1,5 +1,44 @@
 # Browser regression checks
 
+## Vitest and Playwright
+
+From the project root, use Node 22 (22.12 or later in that line) or Node 24. The library keeps its existing Node engine range. These development checks are separate from the Node/CDP regressions below.
+
+```sh
+npm ci
+npx playwright install chromium
+npm run test:unit
+npm run test:e2e
+```
+
+Vitest runs once in Node and discovers only `tests/unit/`. It imports the same local CSV and people lookup functions as the catalogue. Playwright Test discovers only `tests/e2e/` and uses Chromium by default. To exercise the other engines, run `npx playwright install firefox webkit` then `npm run test:e2e -- --browser=all`. Linux machines may need `npx playwright install --with-deps chromium`.
+
+Regenerate changed README examples with `npm run demo:build` before testing. By default Playwright starts its own loopback server at `http://[::1]:8197/demo/` and stops it on exit. Leave that port free. To use a running server instead, set an HTTP(S) directory URL **with its trailing slash**. This also works with a Pages build mounted under `/hvab-blocks/`.
+
+```sh
+# In a separate terminal
+npm start -- --hostname ::1 --port 8196
+# In the test terminal
+HB_DEMO_URL='http://[::1]:8196/demo/' npm run test:e2e
+```
+
+Only the new list-item and drop-zone examples load ES modules and need HTTP for interaction. Existing scripts keep their `file://` behaviour. Reports go to the terminal. Playwright writes failure screenshots and diagnostics to `hvab-blocks-playwright` under the system temporary directory. Use `--output` with a different temporary path for parallel runs.
+
+### Hover audit
+
+The browser matrix in [hover.spec.js](e2e/hover.spec.js) compares idle paint with mouse hover and touch after blur. It prevents navigation, native picker opening and changes of checked state to isolate the decoration. Transitions are disabled via reduced motion. It compares pixels for the native range track. An additional Chromium run uses Blink input capability flags to check a secondary mouse with a touch-first media configuration.
+
+| Surfaces                                        | Chromium before the guard                  | With the guard                                                  |
+| ----------------------------------------------- | ------------------------------------------ | --------------------------------------------------------------- |
+| Button, link, tabs, clickable card              | Tap left the hover color or fill in place. | Idle after blur, mouse feedback retained.                       |
+| Breadcrumbs, pagination, interactive table rows | Link color or background persisted.        | Idle after blur, mouse feedback retained.                       |
+| Text input, textarea, select, color input       | Border retained its hover color.           | Idle after blur, mouse feedback retained.                       |
+| Checkbox, radio, switch, radio group            | Indicator or segment paint persisted.      | Idle after blur, mouse feedback retained.                       |
+| Range input                                     | No persistent change observed on tap.      | Same decorative track rule as the other inputs.                 |
+| List item                                       | New block.                                 | Idle after blur, mouse hover independent of keyboard highlight. |
+
+The guard uses [any-hover](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/any-hover) so a secondary mouse can still hover when touch is primary. Focus, selection, disabled overrides and forced-color corrections remain independent. CSS detects available input capabilities, not which pointer caused a particular event. On hybrid devices the browser may still synthesize hover after a tap. Emulated touch, system colors and accessible names do not certify physical devices or screen-reader speech.
+
 ## Disabled states
 
 Run the disabled-state regressions with Node (the package's supported version) and an installed Chrome/Chromium:

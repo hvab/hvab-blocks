@@ -1,0 +1,58 @@
+/* hvab-blocks/blocks/definition-list/definition-list.css (canonical source; see VENDOR.md for vendoring and resync) */
+
+/**
+ * @block definition-list
+ * @summary Terms and values that stack in narrow containers.
+ * @host dl
+ * @elements hb-definition-list__item, hb-definition-list__term, hb-definition-list__value, hb-definition-list__text
+ * @tokens --hb-definition-list-*
+ * @docs ./README.md
+ */
+
+.hb-definition-list {
+  --_definition-list-gap: var(--hb-gap-3);
+  --_definition-list-column-gap: var(--hb-gap-3);
+  --_definition-list-value-gap: var(--hb-gap-2);
+  --_definition-list-term-width: 8rem;
+  --_definition-list-term-color: var(--hb-color-text-complementary);
+  --_definition-list-value-color: var(--hb-color-text-primary);
+
+  display: grid;
+  gap: var(--hb-definition-list-gap, var(--_definition-list-gap));
+  margin: 0;
+  container: hb-definition-list / inline-size;
+  overflow-wrap: anywhere;
+}
+
+.hb-definition-list__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--hb-definition-list-column-gap, var(--_definition-list-column-gap));
+}
+
+@container hb-definition-list (min-width: 24rem) {
+  .hb-definition-list__item {
+    grid-template-columns: var(--hb-definition-list-term-width, var(--_definition-list-term-width)) minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .hb-definition-list__value {
+    grid-column: 2;
+  }
+}
+
+.hb-definition-list__term {
+  color: var(--hb-definition-list-term-color, var(--_definition-list-term-color));
+}
+
+.hb-definition-list__value {
+  display: flex;
+  gap: var(--hb-definition-list-value-gap, var(--_definition-list-value-gap));
+  align-items: baseline;
+  margin: 0;
+  color: var(--hb-definition-list-value-color, var(--_definition-list-value-color));
+}
+
+.hb-definition-list__text {
+  min-inline-size: 0;
+}

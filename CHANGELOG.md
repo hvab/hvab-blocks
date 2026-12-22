@@ -8,6 +8,17 @@ The public API consists of `hb-*` block classes, public `--hb-*` system and comp
 
 ## [Unreleased]
 
+### Added
+
+- List items with wrapping text, independent selection and highlight, size overrides and reserved checkmarks. File commands and overflow tabs use the same rows.
+- Responsive definition lists with live file properties and a drop zone with a native file picker and local CSV example.
+- Catalogue examples for people lookup, project search in a sheet, shared tooltip delays and nested menus in a dialog. Behaviour stays in the examples.
+- Task-based guidance and instructions for using individual SVGs. Vitest and Playwright development checks cover the new interactions.
+
+### Changed
+
+- Decorative hover styles require a hover-capable pointer. Keyboard focus and persistent selection still work on touch screens.
+
 ## [0.5.0] - 2026-12-02
 
 ### Added

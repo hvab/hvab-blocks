@@ -33,7 +33,14 @@ The consumer or positioning library owns anchor coordinates. The inline position
 
 Open **File actions**, type part of a command and press ↓ to highlight it. Keep typing to refine the matches, then press Enter to run the command on the sample file. **Move to folder** opens a second searchable menu. Use → to enter it, ← to return from an empty folder search, or Escape to close the current level. Tab and Shift+Tab leave the menus in one step.
 
-The demo composes a named nonmodal dialog, a searchbox and a menu using the existing popover, button and text-input skins. The consumer owns filtering, command results, active descendants and focus. The searchbox keeps DOM focus while arrows move the highlight through the commands and back to the field. Home and End navigate the list only when the field is empty and a command is highlighted. Mouse hover previews a submenu and focuses its searchbox when the pointer enters that panel.
+The demo composes a named nonmodal dialog, a searchbox and a menu using the popover, button, text-input and [list item](../list-item/README.md) skins. The consumer owns filtering, command results, active descendants and focus. The searchbox keeps DOM focus while arrows move the highlight through the commands and back to the field. Home and End navigate the list only when the field is empty and a command is highlighted. Mouse hover previews a submenu and focuses its searchbox when the pointer enters that panel.
+
+Search matches only the command or folder title. **Show details** reveals a [definition list](../definition-list/README.md) that stays current after a move. The status reports each completed action once.
+
+- Choosing a final command or a folder closes both levels and focuses File actions. Opening Move to folder focuses the folder search.
+- Escape closes the folder panel first and returns to the parent search with Move to folder highlighted. Escape at the top level or activating File actions again closes the menu and returns focus to the trigger.
+- Tab and Shift+Tab close both panels and continue from the trigger in the requested direction. Pressing outside dismisses both panels without moving focus back to the trigger.
+- Closing a level clears its search. The last result and file location survive dismissal.
 
 ```html demo
 <div class="file-menu">
@@ -63,15 +70,21 @@ The demo composes a named nonmodal dialog, a searchbox and a menu using the exis
         <button class="hb-button hb-button_view_flat" type="button" tabindex="-1" data-clear hidden>Clear</button>
       </div>
       <div id="file-commands" role="menu" aria-label="File commands">
-        <button id="file-details" class="hb-button hb-button_view_flat" type="button" role="menuitem" tabindex="-1">
-          Show details
+        <button id="file-details" class="hb-list-item" type="button" role="menuitem" tabindex="-1">
+          <svg class="hb-list-item__icon hb-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path fill="currentColor" d="M2 1h12v14H2zm2 2v10h8V3zm1 2h6v2H5zm0 4h4v2H5z" fill-rule="evenodd" />
+          </svg>
+          <span class="hb-list-item__content">
+            <span class="hb-list-item__title">Show details</span>
+            <span class="hb-list-item__description">Type, size and folder</span>
+          </span>
         </button>
-        <button id="file-duplicate" class="hb-button hb-button_view_flat" type="button" role="menuitem" tabindex="-1">
-          Duplicate file
+        <button id="file-duplicate" class="hb-list-item" type="button" role="menuitem" tabindex="-1">
+          <span class="hb-list-item__title">Duplicate file</span>
         </button>
         <button
           id="file-move"
-          class="hb-button hb-button_view_flat"
+          class="hb-list-item"
           type="button"
           role="menuitem"
           tabindex="-1"
@@ -79,7 +92,8 @@ The demo composes a named nonmodal dialog, a searchbox and a menu using the exis
           aria-expanded="false"
           aria-controls="folder-panel"
         >
-          Move to folder <span aria-hidden="true">›</span>
+          <span class="hb-list-item__title">Move to folder</span>
+          <kbd class="hb-list-item__trailing hb-hotkey" aria-hidden="true">→</kbd>
         </button>
       </div>
       <span role="status" data-empty></span>
@@ -98,20 +112,48 @@ The demo composes a named nonmodal dialog, a searchbox and a menu using the exis
         <button class="hb-button hb-button_view_flat" type="button" tabindex="-1" data-clear hidden>Clear</button>
       </div>
       <div id="file-folders" role="menu" aria-label="Destination folders">
-        <button id="folder-inbox" class="hb-button hb-button_view_flat" type="button" role="menuitem" tabindex="-1">
-          Inbox
+        <button id="folder-inbox" class="hb-list-item" type="button" role="menuitem" tabindex="-1">
+          <span class="hb-list-item__title">Inbox</span>
         </button>
-        <button id="folder-projects" class="hb-button hb-button_view_flat" type="button" role="menuitem" tabindex="-1">
-          Projects
+        <button id="folder-projects" class="hb-list-item" type="button" role="menuitem" tabindex="-1">
+          <span class="hb-list-item__content">
+            <span class="hb-list-item__title">Projects</span>
+            <span class="hb-list-item__description">Shared with the team</span>
+          </span>
         </button>
-        <button id="folder-archive" class="hb-button hb-button_view_flat" type="button" role="menuitem" tabindex="-1">
-          Archive
+        <button id="folder-archive" class="hb-list-item" type="button" role="menuitem" tabindex="-1">
+          <span class="hb-list-item__title">Archive</span>
         </button>
       </div>
       <span role="status" data-empty></span>
     </div>
   </div>
   <p role="status" data-file-result></p>
+  <dl class="hb-definition-list" aria-label="File details" hidden>
+    <div class="hb-definition-list__item">
+      <dt class="hb-definition-list__term">Name</dt>
+      <dd class="hb-definition-list__value">Quarterly report.pdf</dd>
+    </div>
+    <div class="hb-definition-list__item">
+      <dt class="hb-definition-list__term">Type</dt>
+      <dd class="hb-definition-list__value">PDF document</dd>
+    </div>
+    <div class="hb-definition-list__item">
+      <dt class="hb-definition-list__term">Size</dt>
+      <dd class="hb-definition-list__value">248 KB</dd>
+    </div>
+    <div class="hb-definition-list__item">
+      <dt class="hb-definition-list__term">Folder</dt>
+      <dd class="hb-definition-list__value" data-file-folder></dd>
+    </div>
+    <div class="hb-definition-list__item">
+      <dt class="hb-definition-list__term">Document ID</dt>
+      <dd class="hb-definition-list__value">
+        <span class="hb-definition-list__text">finance_quarterly_report_customer_workspace_2026_q4_final</span>
+        <span class="hb-label hb-label_size_xs hb-label_theme_info">Shared</span>
+      </dd>
+    </div>
+  </dl>
 </div>
 ```
 

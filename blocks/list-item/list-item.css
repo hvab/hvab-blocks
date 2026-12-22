@@ -1,0 +1,183 @@
+/* hvab-blocks/blocks/list-item/list-item.css (canonical source; see VENDOR.md for vendoring and resync) */
+
+/**
+ * @block list-item
+ * @summary Wrapping command or option with optional leading and trailing content.
+ * @host button, li, div, h3
+ * @elements hb-list-item__icon, hb-list-item__content, hb-list-item__title, hb-list-item__description,
+ *   hb-list-item__trailing, hb-list-item__check
+ * @modifiers hb-list-item_size_s|m|l|xl, hb-list-item_heading
+ * @states :hover, :focus-visible, [data-highlighted], [aria-selected="true"], [aria-checked="true"],
+ *   :disabled, [aria-disabled="true"], [data-disabled]
+ * @tokens --hb-list-item-*
+ * @docs ./README.md
+ */
+
+/* Normalize unitless zero before subtracting the border from a length. */
+@property --_list-item-border {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0;
+}
+
+/* Resolve 1lh on the row before slots with their own line height inherit the padding. */
+@property --_list-item-padding-block {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.hb-list-item,
+.hb-list-item.hb-list-item_size_m {
+  --_list-item-height: var(--hb-size-control-height-m);
+  --_list-item-padding: var(--hb-size-control-padding-m);
+  --_list-item-radius: var(--hb-radius-m);
+}
+
+.hb-list-item {
+  --_list-item-gap: var(--hb-gap-2);
+  --_list-item-border-width: var(--hb-size-border-width);
+  --_list-item-border-color: transparent;
+  --_list-item-font-size: var(--hb-typography-body-1-size);
+  --_list-item-line-height: max(1.25em, var(--hb-typography-body-1-line));
+  --_list-item-text-color: var(--hb-color-text-primary);
+  --_list-item-text-color-disabled: var(--hb-color-text-hint);
+  --_list-item-description-color: var(--hb-color-text-complementary);
+  --_list-item-background: transparent;
+  --_list-item-background-hover: var(--hb-color-base-simple-hover);
+  --_list-item-background-selected: var(--hb-color-base-selection);
+  --_list-item-background-disabled: var(--hb-color-base-generic-accent-disabled);
+  --_list-item-focus-ring-width: var(--hb-focus-ring-width);
+  --_list-item-focus-ring-color: var(--hb-color-line-focus);
+  --_list-item-focus-ring-offset: var(--hb-focus-ring-offset);
+  --_list-item-min-height: var(--hb-list-item-height, var(--_list-item-height));
+  --_list-item-border: var(--hb-list-item-border-width, var(--_list-item-border-width));
+  --_list-item-padding-block: max(0px, (var(--_list-item-min-height) - 1lh) / 2 - var(--_list-item-border));
+  --_list-item-ring: var(--hb-list-item-focus-ring-width, var(--_list-item-focus-ring-width));
+
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--hb-list-item-gap, var(--_list-item-gap));
+  align-items: center;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--_list-item-min-height);
+  padding-block: var(--_list-item-padding-block);
+  padding-inline: var(--hb-list-item-padding, var(--_list-item-padding));
+  margin: 0;
+  font-family: inherit;
+  font-size: var(--hb-list-item-font-size, var(--_list-item-font-size));
+  line-height: var(--hb-list-item-line-height, var(--_list-item-line-height));
+  color: var(--hb-list-item-text-color, var(--_list-item-text-color));
+  text-align: start;
+  overflow-wrap: anywhere;
+  appearance: none;
+  cursor: pointer;
+  background-color: var(--hb-list-item-background, var(--_list-item-background));
+  border: var(--_list-item-border) solid var(--hb-list-item-border-color, var(--_list-item-border-color));
+  border-radius: var(--hb-list-item-radius, var(--_list-item-radius));
+}
+
+.hb-list-item.hb-list-item_size_s {
+  --_list-item-height: var(--hb-size-control-height-s);
+  --_list-item-padding: var(--hb-size-control-padding-s);
+  --_list-item-radius: var(--hb-radius-s);
+}
+
+.hb-list-item.hb-list-item_size_l {
+  --_list-item-height: var(--hb-size-control-height-l);
+  --_list-item-padding: var(--hb-size-control-padding-l);
+  --_list-item-radius: var(--hb-radius-l);
+}
+
+.hb-list-item.hb-list-item_size_xl {
+  --_list-item-height: var(--hb-size-control-height-xl);
+  --_list-item-padding: var(--hb-size-control-padding-xl);
+  --_list-item-radius: var(--hb-radius-xl);
+  --_list-item-font-size: var(--hb-typography-body-2-size);
+  --_list-item-line-height: max(1.25em, var(--hb-typography-body-2-line));
+}
+
+.hb-list-item__icon,
+.hb-list-item__trailing,
+.hb-list-item__check {
+  flex: none;
+  margin-block: calc(-1 * var(--_list-item-padding-block));
+}
+
+.hb-list-item__content,
+.hb-list-item__title {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.hb-list-item__description {
+  display: block;
+  color: var(--hb-list-item-description-color, var(--_list-item-description-color));
+}
+
+.hb-list-item__check {
+  visibility: hidden;
+}
+
+.hb-list-item[aria-selected='true'] .hb-list-item__check,
+.hb-list-item[aria-checked='true'] .hb-list-item__check {
+  visibility: visible;
+}
+
+@media (any-hover: hover) {
+  .hb-list-item:hover {
+    background-color: var(--hb-list-item-background-hover, var(--_list-item-background-hover));
+  }
+}
+
+.hb-list-item.hb-list-item_heading {
+  --_list-item-heading-weight: var(--hb-typography-subheader-1-weight);
+
+  font-weight: var(--hb-list-item-heading-weight, var(--_list-item-heading-weight));
+  cursor: default;
+  background-color: var(--hb-list-item-background, var(--_list-item-background));
+}
+
+.hb-list-item[aria-selected='true'],
+.hb-list-item[aria-checked='true'] {
+  background-color: var(--hb-list-item-background-selected, var(--_list-item-background-selected));
+}
+
+.hb-list-item:disabled,
+.hb-list-item[aria-disabled='true'],
+.hb-list-item[data-disabled] {
+  --_list-item-description-color: currentcolor;
+
+  color: var(--hb-list-item-text-color-disabled, var(--_list-item-text-color-disabled));
+  cursor: not-allowed;
+  background-color: var(--hb-list-item-background-disabled, var(--_list-item-background-disabled));
+}
+
+/* Active descendant and DOM focus can move independently. */
+.hb-list-item[data-highlighted] {
+  outline: var(--_list-item-ring) solid currentcolor;
+  outline-offset: calc(-1 * var(--_list-item-ring));
+}
+
+.hb-list-item:focus-visible {
+  outline: var(--_list-item-ring) solid var(--hb-list-item-focus-ring-color, var(--_list-item-focus-ring-color));
+  outline-offset: var(--hb-list-item-focus-ring-offset, var(--_list-item-focus-ring-offset));
+}
+
+.hb-list-item[hidden] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .hb-list-item {
+    --_list-item-text-color-disabled: graytext;
+  }
+}
+
+@media (any-pointer: coarse) {
+  .hb-list-item:not(.hb-list-item_heading) {
+    min-inline-size: 44px;
+    min-block-size: max(44px, var(--_list-item-min-height));
+  }
+}

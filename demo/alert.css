@@ -44,7 +44,7 @@
   margin-block-start: var(--hb-gap-2);
 }
 
-@media (pointer: coarse) {
+@media (any-pointer: coarse) {
   .alert-width input,
   .alert-example button {
     min-inline-size: 44px;

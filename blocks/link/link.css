@@ -32,8 +32,10 @@
   transition: color var(--hb-duration-fast) var(--hb-ease-linear);
 }
 
-.hb-link:hover {
-  color: var(--hb-link-text-color-hover, var(--_link-text-color-hover));
+@media (any-hover: hover) {
+  .hb-link:hover {
+    color: var(--hb-link-text-color-hover, var(--_link-text-color-hover));
+  }
 }
 
 .hb-link:focus-visible {
@@ -64,8 +66,10 @@
   color: var(--hb-link-text-color-visited, var(--_link-text-color-visited));
 }
 
-.hb-link.hb-link_visitable:visited:hover {
-  color: var(--hb-link-text-color-visited-hover, var(--_link-text-color-visited-hover));
+@media (any-hover: hover) {
+  .hb-link.hb-link_visitable:visited:hover {
+    color: var(--hb-link-text-color-visited-hover, var(--_link-text-color-visited-hover));
+  }
 }
 
 /* State: disabled for app/headless wrappers. The consumer must remove navigation/handlers. */

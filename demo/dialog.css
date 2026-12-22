@@ -9,9 +9,32 @@
   gap: var(--hb-gap-3);
 }
 
-@media (pointer: coarse) {
+@media (any-pointer: coarse) {
   #export-settings {
     --hb-button-height: var(--hb-size-control-height-xl);
     --hb-text-input-height: var(--hb-size-control-height-xl);
   }
+}
+
+#organize {
+  --hb-popover-min-width: 0;
+  --hb-list-item-padding: var(--hb-gap-2);
+  --hb-modal-panel-max-block: min(32rem, 100dvh - 2 * var(--hb-gap-6));
+
+  /* Expand downwards without moving the menu trigger under the pointer. */
+  margin-block-start: calc((100dvh - var(--hb-modal-panel-max-block)) / 2);
+}
+
+@media (max-height: 24rem) {
+  #organize .hb-dialog {
+    flex-shrink: 0;
+  }
+}
+
+#organize [role='menu'] {
+  margin-block: var(--hb-gap-2);
+}
+
+#organize [role='status'] {
+  margin-block: 0 var(--hb-gap-2);
 }

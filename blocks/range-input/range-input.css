@@ -118,8 +118,10 @@
   text-align: end;
 }
 
-.hb-range-input__control:hover {
-  --_range-input-track-color: var(--hb-range-input-track-color-hover, var(--_range-input-track-color-hover));
+@media (any-hover: hover) {
+  .hb-range-input__control:hover {
+    --_range-input-track-color: var(--hb-range-input-track-color-hover, var(--_range-input-track-color-hover));
+  }
 }
 
 .hb-range-input__control:focus-visible {

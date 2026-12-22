@@ -52,8 +52,10 @@
   border-radius: var(--hb-color-input-swatch-radius, var(--_color-input-swatch-radius));
 }
 
-.hb-color-input:hover {
-  --_color-input-control-border-color: var(--hb-color-line-generic-hover);
+@media (any-hover: hover) {
+  .hb-color-input:hover {
+    --_color-input-control-border-color: var(--hb-color-line-generic-hover);
+  }
 }
 
 .hb-color-input:focus-visible {

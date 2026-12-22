@@ -45,6 +45,8 @@ Tab list skin: `hb-tabs` is the tablist itself, `__tab` are its items (`<button 
 
 Use the width control to resize the workspace. More lists the sections that do not fit. Choosing one brings its tab into the row and focuses it. Left/Right and Home/End select visible tabs. In More, use Up/Down, Home/End and Enter. Escape returns to More. Disabled sections remain unavailable.
 
+The menu uses [list items](../list-item/README.md) with the `menuitem` role. Choosing an enabled row changes the selection and closes More. Escape or pressing More again closes the menu at the trigger. Tab and Shift+Tab leave the menu in the corresponding direction from More. An outside press dismisses it without restoring focus. Dismissal preserves the selected tab. If resizing hides a focused menu row, focus returns to More or, when all sections fit, the selected tab.
+
 Decorative icons use `__icon` with `hb-icon`. Counters use `__counter` with `hb-label`; a zero is meaningful and remains part of the accessible name. A long selected name may truncate in the row; the panel displays its full heading.
 
 ```html demo

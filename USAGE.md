@@ -99,13 +99,32 @@ Set `data-color-scheme="light"` or `data-color-scheme="dark"` on the document ro
 
 Read the block README before using a block. It contains copy-paste examples and the exact supported API.
 
+### Choose by task
+
+Check the actual copy first. For a dependency, run `npm ls hvab-blocks` and inspect the installed block directory and README. For vendored CSS, compare the recorded commit and copied paths in your [resync notes](VENDOR.md). The live catalogue can include Unreleased examples. Autocomplete, file commands and the project picker are compositions of existing blocks. Their scripts run in the catalogue only.
+
+| Task                                     | Start with                                                                                                             | Consumer behaviour                                                      |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Choose one item from a short list        | [Select](blocks/select/README.md#usage)                                                                                | Let the native select handle interaction.                               |
+| Show all mutually exclusive alternatives | [Radio group](blocks/radio-group/README.md#usage)                                                                      | Give the native radios a shared name.                                   |
+| Look up a person by name or email        | [Autocomplete](blocks/list-item/README.md#autocomplete)                                                                | JS filters and pages options. Choosing one fills the field.             |
+| Pick a project in a small space          | [Project picker](blocks/sheet/README.md#project-picker)                                                                | JS filters, commits the value and returns focus.                        |
+| Run an action on a file                  | [File commands](blocks/popover/README.md#search-file-commands) or [nested menus](blocks/dialog/README.md#nested-menus) | JS handles focus, dismissal and command execution.                      |
+| Confirm a completed action briefly       | [Toast](blocks/toast/README.md#notification-positions)                                                                 | JS schedules and announces the message.                                 |
+| Keep a problem or next step visible      | [Alert](blocks/alert/README.md#responsive-actions)                                                                     | Persistent markup suffices. Wire up optional actions.                   |
+| Show properties of an object             | [Definition list](blocks/definition-list/README.md#usage)                                                              | Use native terms and values. CSS stacks them as the container narrows.  |
+| Import a file                            | [Drop zone](blocks/drop-zone/README.md#csv-import)                                                                     | Keep a native picker. Use JS for drops, shared validation and progress. |
+| Add an icon to a control                 | [On-demand icons](blocks/icon/README.md#on-demand-icons)                                                               | Review the individual SVG and name the button. No runtime fetch.        |
+
 ### Content and feedback
 
 - [Alert](blocks/alert/README.md)
+- [Definition List](blocks/definition-list/README.md)
 - [Divider](blocks/divider/README.md)
 - [Hotkey](blocks/hotkey/README.md)
 - [Icon](blocks/icon/README.md)
 - [Label](blocks/label/README.md)
+- [List Item](blocks/list-item/README.md)
 - [Progress](blocks/progress/README.md)
 - [Skeleton](blocks/skeleton/README.md)
 - [Spin](blocks/spin/README.md)
@@ -116,6 +135,7 @@ Read the block README before using a block. It contains copy-paste examples and 
 - [Button](blocks/button/README.md)
 - [Checkbox](blocks/checkbox/README.md)
 - [Color Input](blocks/color-input/README.md)
+- [Drop Zone](blocks/drop-zone/README.md)
 - [Field](blocks/field/README.md)
 - [Link](blocks/link/README.md)
 - [Radio](blocks/radio/README.md)

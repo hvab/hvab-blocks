@@ -59,8 +59,10 @@
     border-color var(--hb-duration-fast) var(--hb-ease-linear);
 }
 
-.hb-select:hover {
-  --_select-border-color: var(--hb-color-line-generic-hover);
+@media (any-hover: hover) {
+  .hb-select:hover {
+    --_select-border-color: var(--hb-color-line-generic-hover);
+  }
 }
 
 .hb-select:focus-visible {

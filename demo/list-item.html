@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en" data-color-scheme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>hvab-blocks - List item</title>
+    <link rel="icon" href="data:," />
+    <script src="./demo.js"></script>
+    <link rel="stylesheet" href="../index.css" />
+    <link rel="stylesheet" href="./demo.css" />
+    <link rel="stylesheet" href="./list-item.css" />
+    <script type="module" src="./list-item.js"></script>
+  </head>
+  <body>
+    <a class="demo-skip-link" href="#main-content">Skip to content</a>
+    <div class="demo-shell">
+      <aside class="demo-sidebar" aria-label="Blocks">
+        <a
+          class="demo-sidebar__title hb-link hb-link_view_primary hb-text hb-text_typography_subheader-3"
+          href="./index.html"
+          >hvab-blocks</a
+        >
+        <button
+          type="button"
+          id="scheme-toggle"
+          class="hb-button hb-button_view_outlined hb-button_size_xl"
+          aria-pressed="false"
+        >
+          Dark theme
+        </button>
+        <label class="demo-mobile-nav">
+          Browse
+          <select id="block-select" class="hb-select">
+            <option value="./index.html">All blocks</option>
+            <optgroup label="Foundation">
+              <option value="./tokens.html">tokens</option>
+            </optgroup>
+            <optgroup label="Typography">
+              <option value="./hotkey.html">hotkey</option>
+              <option value="./icon.html">icon</option>
+              <option value="./text.html">text</option>
+            </optgroup>
+            <optgroup label="Forms">
+              <option value="./button.html">button</option>
+              <option value="./checkbox.html">checkbox</option>
+              <option value="./color-input.html">color-input</option>
+              <option value="./drop-zone.html">drop-zone</option>
+              <option value="./field.html">field</option>
+              <option value="./radio.html">radio</option>
+              <option value="./radio-group.html">radio-group</option>
+              <option value="./range-input.html">range-input</option>
+              <option value="./select.html">select</option>
+              <option value="./switch.html">switch</option>
+              <option value="./text-input.html">text-input</option>
+              <option value="./textarea.html">textarea</option>
+            </optgroup>
+            <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
+              <option value="./card.html">card</option>
+              <option value="./definition-list.html">definition-list</option>
+              <option value="./divider.html">divider</option>
+              <option value="./label.html">label</option>
+              <option value="./list-item.html" selected>list-item</option>
+              <option value="./table.html">table</option>
+            </optgroup>
+            <optgroup label="Feedback">
+              <option value="./alert.html">alert</option>
+              <option value="./progress.html">progress</option>
+              <option value="./skeleton.html">skeleton</option>
+              <option value="./spin.html">spin</option>
+              <option value="./toast.html">toast</option>
+            </optgroup>
+            <optgroup label="Navigation">
+              <option value="./breadcrumbs.html">breadcrumbs</option>
+              <option value="./link.html">link</option>
+              <option value="./pagination.html">pagination</option>
+              <option value="./tabs.html">tabs</option>
+            </optgroup>
+            <optgroup label="Overlays">
+              <option value="./dialog.html">dialog</option>
+              <option value="./modal.html">modal</option>
+              <option value="./popover.html">popover</option>
+              <option value="./sheet.html">sheet</option>
+              <option value="./tooltip.html">tooltip</option>
+            </optgroup>
+          </select>
+        </label>
+        <nav class="demo-nav" aria-label="Blocks">
+          <section aria-labelledby="nav-foundation">
+            <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-foundation">Foundation</h2>
+            <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./tokens.html"
+                  >tokens</a
+                >
+              </li>
+            </ul>
+          </section>
+          <section aria-labelledby="nav-typography">
+            <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-typography">Typography</h2>
+            <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./hotkey.html"
+                  >hotkey</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./icon.html"
+                  >icon</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./text.html"
+                  >text</a
+                >
+              </li>
+            </ul>
+          </section>
+          <section aria-labelledby="nav-forms">
+            <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-forms">Forms</h2>
+            <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./button.html"
+                  >button</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./checkbox.html"
+                  >checkbox</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./color-input.html"
+                  >color-input</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./drop-zone.html"
+                  >drop-zone</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./field.html"
+                  >field</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./radio.html"
+                  >radio</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./radio-group.html"
+                  >radio-group</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./range-input.html"
+                  >range-input</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./select.html"
+                  >select</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./switch.html"
+                  >switch</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./text-input.html"
+                  >text-input</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./textarea.html"
+                  >textarea</a
+                >
+              </li>
+            </ul>
+          </section>
+          <section aria-labelledby="nav-content">
+            <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-content">Content</h2>
+            <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./card.html"
+                  >card</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./definition-list.html"
+                  >definition-list</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./divider.html"
+                  >divider</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./label.html"
+                  >label</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./list-item.html"
+                  aria-current="page"
+                  >list-item</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./table.html"
+                  >table</a
+                >
+              </li>
+            </ul>
+          </section>
+          <section aria-labelledby="nav-feedback">
+            <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-feedback">Feedback</h2>
+            <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./alert.html"
+                  >alert</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./progress.html"
+                  >progress</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./skeleton.html"
+                  >skeleton</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./spin.html"
+                  >spin</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./toast.html"
+                  >toast</a
+                >
+              </li>
+            </ul>
+          </section>
+          <section aria-labelledby="nav-navigation">
+            <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-navigation">Navigation</h2>
+            <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./breadcrumbs.html"
+                  >breadcrumbs</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./link.html"
+                  >link</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./pagination.html"
+                  >pagination</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./tabs.html"
+                  >tabs</a
+                >
+              </li>
+            </ul>
+          </section>
+          <section aria-labelledby="nav-overlays">
+            <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-overlays">Overlays</h2>
+            <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./dialog.html"
+                  >dialog</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./modal.html"
+                  >modal</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./popover.html"
+                  >popover</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./sheet.html"
+                  >sheet</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./tooltip.html"
+                  >tooltip</a
+                >
+              </li>
+            </ul>
+          </section>
+        </nav>
+      </aside>
+      <main class="demo-page" id="main-content" tabindex="-1">
+        <header class="demo-header">
+          <h1 class="demo-title hb-text hb-text_typography_display-1">List item</h1>
+          <p class="demo-lead hb-text hb-text_typography_body-3">
+            A wrapping row for a command or a choice. Give the host its native semantics or the role required by its
+            parent. The row supplies layout and visual states. The consumer supplies selection, keyboard navigation,
+            focus and activation.
+          </p>
+        </header>
+        <article class="demo-docs">
+          <h2 id="docs-usage">Usage</h2>
+          <p>
+            A plain button needs only the root class. Add a decorative <code>__icon</code>, a flexible
+            <code>__title</code> and a compact <code>__trailing</code> slot for a count or shortcut. Wrap the title and
+            an optional <code>__description</code> together in <code>__content</code>. A simple title can be a direct
+            child.
+          </p>
+          <div class="demo-card">
+            <div
+              class="demo-card__preview demo-card__preview_block_list-item demo-card__preview_variant_usage demo-card__preview_example_list-item_usage"
+            >
+              <div>
+                <button class="hb-list-item" type="button">New folder</button>
+                <button class="hb-list-item" type="button">
+                  <svg class="hb-list-item__icon hb-icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <path fill="currentColor" d="M1 3h6l2 2h6v9H1z" />
+                  </svg>
+                  <span class="hb-list-item__content">
+                    <span class="hb-list-item__title">Projects</span>
+                    <span class="hb-list-item__description">Shared with the team</span>
+                  </span>
+                  <span class="hb-list-item__trailing hb-label hb-label_size_xs">12</span>
+                </button>
+                <button class="hb-list-item" type="button" disabled>Delete folder</button>
+              </div>
+            </div>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre class="hb-accordion__content demo-card__code" tabindex="0"><code>&lt;div&gt;
+  &lt;button class=&quot;hb-list-item&quot; type=&quot;button&quot;&gt;New folder&lt;/button&gt;
+  &lt;button class=&quot;hb-list-item&quot; type=&quot;button&quot;&gt;
+    &lt;svg class=&quot;hb-list-item__icon hb-icon&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;path fill=&quot;currentColor&quot; d=&quot;M1 3h6l2 2h6v9H1z&quot; /&gt;
+    &lt;/svg&gt;
+    &lt;span class=&quot;hb-list-item__content&quot;&gt;
+      &lt;span class=&quot;hb-list-item__title&quot;&gt;Projects&lt;/span&gt;
+      &lt;span class=&quot;hb-list-item__description&quot;&gt;Shared with the team&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;hb-list-item__trailing hb-label hb-label_size_xs&quot;&gt;12&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;button class=&quot;hb-list-item&quot; type=&quot;button&quot; disabled&gt;Delete folder&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+          <p>
+            See <a href="./popover.html#docs-search-file-commands">file commands</a> for an active descendant and
+            <a href="./tabs.html#docs-overflow-menu">overflow tabs</a> for focus moving between rows.
+          </p>
+          <h2 id="docs-selection-and-highlight">Selection and highlight</h2>
+          <p>
+            These static options illustrate independent selection and keyboard highlight. Include the same
+            <code>__check</code> on every option. It reserves space even while hidden. Keep decorative marks out of the
+            accessible name. In a live listbox expose its current option through focus or
+            <code>aria-activedescendant</code> and keep that reference valid.
+          </p>
+          <div class="demo-card">
+            <div
+              class="demo-card__preview demo-card__preview_block_list-item demo-card__preview_variant_selection-and-highlight demo-card__preview_example_list-item_selection-and-highlight"
+            >
+              <div role="listbox" aria-label="Folders">
+                <div class="hb-list-item" role="option" aria-selected="true">
+                  <span class="hb-list-item__check" aria-hidden="true">✓</span>
+                  <span class="hb-list-item__title">Inbox</span>
+                </div>
+                <div class="hb-list-item" role="option" aria-selected="false" data-highlighted>
+                  <span class="hb-list-item__check" aria-hidden="true">✓</span>
+                  <span class="hb-list-item__title">Projects</span>
+                </div>
+                <div class="hb-list-item" role="option" aria-selected="false" aria-disabled="true">
+                  <span class="hb-list-item__check" aria-hidden="true">✓</span>
+                  <span class="hb-list-item__title">Archive</span>
+                </div>
+              </div>
+            </div>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;div role=&quot;listbox&quot; aria-label=&quot;Folders&quot;&gt;
+  &lt;div class=&quot;hb-list-item&quot; role=&quot;option&quot; aria-selected=&quot;true&quot;&gt;
+    &lt;span class=&quot;hb-list-item__check&quot; aria-hidden=&quot;true&quot;&gt;✓&lt;/span&gt;
+    &lt;span class=&quot;hb-list-item__title&quot;&gt;Inbox&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;hb-list-item&quot; role=&quot;option&quot; aria-selected=&quot;false&quot; data-highlighted&gt;
+    &lt;span class=&quot;hb-list-item__check&quot; aria-hidden=&quot;true&quot;&gt;✓&lt;/span&gt;
+    &lt;span class=&quot;hb-list-item__title&quot;&gt;Projects&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;hb-list-item&quot; role=&quot;option&quot; aria-selected=&quot;false&quot; aria-disabled=&quot;true&quot;&gt;
+    &lt;span class=&quot;hb-list-item__check&quot; aria-hidden=&quot;true&quot;&gt;✓&lt;/span&gt;
+    &lt;span class=&quot;hb-list-item__title&quot;&gt;Archive&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+          <h2 id="docs-sizes-and-overrides">Sizes and overrides</h2>
+          <p>
+            <code>hb-list-item_size_s</code>, <code>_size_m</code> (default), <code>_size_l</code> and
+            <code>_size_xl</code> use the corresponding control height, inline padding and radius. XL uses body 2. Apply
+            <code>hb-list-item_heading</code> to a noninteractive group heading for a heavier label without a hover
+            effect. Both groups below use the same markup. The second parent overrides the geometry of every row
+            including the heading.
+          </p>
+          <div class="demo-card">
+            <div
+              class="demo-card__preview demo-card__preview_block_list-item demo-card__preview_variant_sizes-and-overrides demo-card__preview_example_list-item_sizes-and-overrides"
+            >
+              <div class="row-comparison">
+                <section aria-labelledby="row-defaults">
+                  <h3 class="hb-list-item hb-list-item_heading" id="row-defaults">Defaults</h3>
+                  <button type="button" class="hb-list-item">Default row</button>
+                  <button type="button" class="hb-list-item hb-list-item_size_s">Small</button>
+                  <button type="button" class="hb-list-item hb-list-item_size_m">Medium</button>
+                  <button type="button" class="hb-list-item hb-list-item_size_l">Large</button>
+                  <button type="button" class="hb-list-item hb-list-item_size_xl">Extra large</button>
+                </section>
+                <section
+                  aria-labelledby="row-overrides"
+                  style="--hb-list-item-height: 48px; --hb-list-item-padding: 18px; --hb-list-item-radius: 12px"
+                >
+                  <h3 class="hb-list-item hb-list-item_heading" id="row-overrides">Parent overrides</h3>
+                  <button type="button" class="hb-list-item">Default row</button>
+                  <button type="button" class="hb-list-item hb-list-item_size_s">Small</button>
+                  <button type="button" class="hb-list-item hb-list-item_size_m">Medium</button>
+                  <button type="button" class="hb-list-item hb-list-item_size_l">Large</button>
+                  <button type="button" class="hb-list-item hb-list-item_size_xl">Extra large</button>
+                </section>
+              </div>
+            </div>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;div class=&quot;row-comparison&quot;&gt;
+  &lt;section aria-labelledby=&quot;row-defaults&quot;&gt;
+    &lt;h3 class=&quot;hb-list-item hb-list-item_heading&quot; id=&quot;row-defaults&quot;&gt;Defaults&lt;/h3&gt;
+    &lt;button type=&quot;button&quot; class=&quot;hb-list-item&quot;&gt;Default row&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_s&quot;&gt;Small&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_m&quot;&gt;Medium&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_l&quot;&gt;Large&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_xl&quot;&gt;Extra large&lt;/button&gt;
+  &lt;/section&gt;
+  &lt;section
+    aria-labelledby=&quot;row-overrides&quot;
+    style=&quot;--hb-list-item-height: 48px; --hb-list-item-padding: 18px; --hb-list-item-radius: 12px&quot;
+  &gt;
+    &lt;h3 class=&quot;hb-list-item hb-list-item_heading&quot; id=&quot;row-overrides&quot;&gt;Parent overrides&lt;/h3&gt;
+    &lt;button type=&quot;button&quot; class=&quot;hb-list-item&quot;&gt;Default row&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_s&quot;&gt;Small&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_m&quot;&gt;Medium&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_l&quot;&gt;Large&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;hb-list-item hb-list-item_size_xl&quot;&gt;Extra large&lt;/button&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+          <h2 id="docs-autocomplete">Autocomplete</h2>
+          <p>
+            Find a person by name or email. Try <code>@example</code> and scroll or use the arrow keys to reach the last
+            suggestion and load the next page. The HTTP catalogue simulates a local lookup. Use a
+            <a href="./select.html">native select</a> for a short fixed list and a
+            <a href="./popover.html#docs-search-file-commands">menu</a> to run commands.
+          </p>
+          <div class="demo-card">
+            <div
+              class="demo-card__preview demo-card__preview_block_list-item demo-card__preview_variant_autocomplete demo-card__preview_example_list-item_autocomplete"
+            >
+              <div class="people-picker">
+                <label for="person">Find a person</label>
+                <input
+                  type="text"
+                  id="person"
+                  class="hb-text-input hb-text-input_size_xl"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-controls="people"
+                  aria-expanded="false"
+                  autocomplete="off"
+                />
+                <div class="hb-popover" hidden>
+                  <div id="people" role="listbox" aria-label="People" tabindex="-1"></div>
+                </div>
+                <div>
+                  <span class="hb-spin hb-spin_size_xs" aria-hidden="true" hidden
+                    ><span class="hb-spin__inner"></span
+                  ></span>
+                  <span id="people-status" role="status"></span>
+                </div>
+                <template id="person-option">
+                  <div class="hb-list-item" role="option" aria-selected="false">
+                    <span class="hb-list-item__content">
+                      <span class="hb-list-item__title"></span>
+                      <span class="hb-list-item__description"></span>
+                    </span>
+                  </div>
+                </template>
+              </div>
+            </div>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;div class=&quot;people-picker&quot;&gt;
+  &lt;label for=&quot;person&quot;&gt;Find a person&lt;/label&gt;
+  &lt;input
+    type=&quot;text&quot;
+    id=&quot;person&quot;
+    class=&quot;hb-text-input hb-text-input_size_xl&quot;
+    role=&quot;combobox&quot;
+    aria-autocomplete=&quot;list&quot;
+    aria-controls=&quot;people&quot;
+    aria-expanded=&quot;false&quot;
+    autocomplete=&quot;off&quot;
+  /&gt;
+  &lt;div class=&quot;hb-popover&quot; hidden&gt;
+    &lt;div id=&quot;people&quot; role=&quot;listbox&quot; aria-label=&quot;People&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;span class=&quot;hb-spin hb-spin_size_xs&quot; aria-hidden=&quot;true&quot; hidden&gt;&lt;span class=&quot;hb-spin__inner&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span id=&quot;people-status&quot; role=&quot;status&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;template id=&quot;person-option&quot;&gt;
+    &lt;div class=&quot;hb-list-item&quot; role=&quot;option&quot; aria-selected=&quot;false&quot;&gt;
+      &lt;span class=&quot;hb-list-item__content&quot;&gt;
+        &lt;span class=&quot;hb-list-item__title&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;hb-list-item__description&quot;&gt;&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/template&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+          <p>
+            The consumer filters and pages results, ignores stale replies and updates one status. The field is busy only
+            during the initial lookup. Already loaded options remain usable during pagination.
+          </p>
+          <ul>
+            <li>
+              Each new search starts at the top. Up and Down move the active option via
+              <code>aria-activedescendant</code> while DOM focus and typed text stay in the field. Down stops on the
+              last loaded option until more results arrive. The listbox selection follows this highlight. Enter, a click
+              or a tap accepts the name and closes the list with focus in the field.
+            </li>
+            <li>
+              Escape dismisses suggestions and keeps the typed value and focus. Press an arrow key to reopen for that
+              value. Clearing the field also closes the list.
+            </li>
+            <li>
+              Tab, Shift+Tab and outside clicks dismiss the list on blur, keep the text and allow normal focus movement.
+              No separate close control is needed.
+            </li>
+          </ul>
+          <h2 id="docs-states">States</h2>
+          <ul>
+            <li>Hover uses its own background when a hover-capable pointer is available.</li>
+            <li>
+              <code>aria-selected=&quot;true&quot;</code> or <code>aria-checked=&quot;true&quot;</code> shows the check
+              and uses the selected background even on hover. Use the attribute appropriate to the role.
+            </li>
+            <li>
+              <code>:disabled</code>, <code>aria-disabled=&quot;true&quot;</code> or <code>data-disabled</code> takes
+              priority over the other backgrounds and dims text. In forced colors the default disabled text uses
+              GrayText. The check stays visible for a selected row. Prevent activation in application code for
+              non-native disabled states.
+            </li>
+            <li>
+              <code>data-highlighted</code> adds an inset outline in the current text color. DOM
+              <code>:focus-visible</code> takes priority and draws the focus ring. Both work independently of selection
+              and disabled colors.
+            </li>
+          </ul>
+          <h2 id="docs-public-tokens">Public tokens</h2>
+          <div class="demo-table" tabindex="0" role="region" aria-label="Public tokens table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th>Controls</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>--hb-list-item-height</code></td>
+                  <td>Minimum height used to calculate block padding.</td>
+                </tr>
+                <tr>
+                  <td><code>--hb-list-item-padding</code></td>
+                  <td>Padding at each inline edge.</td>
+                </tr>
+                <tr>
+                  <td><code>--hb-list-item-radius</code></td>
+                  <td>Corner radius.</td>
+                </tr>
+                <tr>
+                  <td><code>--hb-list-item-gap</code></td>
+                  <td>Space between slots.</td>
+                </tr>
+                <tr>
+                  <td><code>--hb-list-item-border-width</code>, <code>--hb-list-item-border-color</code></td>
+                  <td>Uniform border, transparent by default.</td>
+                </tr>
+                <tr>
+                  <td><code>--hb-list-item-font-size</code>, <code>--hb-list-item-line-height</code></td>
+                  <td>Row typography.</td>
+                </tr>
+                <tr>
+                  <td><code>--hb-list-item-heading-weight</code></td>
+                  <td>Group heading weight.</td>
+                </tr>
+                <tr>
+                  <td><code>--hb-list-item-text-color</code>, <code>--hb-list-item-text-color-disabled</code></td>
+                  <td>Ordinary and disabled text.</td>
+                </tr>
+                <tr>
+                  <td><code>--hb-list-item-description-color</code></td>
+                  <td>Description text, defaults to the row color when disabled.</td>
+                </tr>
+                <tr>
+                  <td><code>--hb-list-item-background</code>, <code>--hb-list-item-background-hover</code></td>
+                  <td>Idle and hover fills.</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>--hb-list-item-background-selected</code>, <code>--hb-list-item-background-disabled</code>
+                  </td>
+                  <td>Selection and disabled fills.</td>
+                </tr>
+                <tr>
+                  <td><code>--hb-list-item-focus-ring-width</code></td>
+                  <td>Width of both outlines.</td>
+                </tr>
+                <tr>
+                  <td><code>--hb-list-item-focus-ring-color</code>, <code>--hb-list-item-focus-ring-offset</code></td>
+                  <td>Keyboard focus outline.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="docs-limits">Limits</h2>
+          <p>
+            The vertical padding divides the space left by one line (<code>1lh</code>) and both borders, with a minimum
+            of zero. Use a length for the border width. Both <code>0</code> and <code>0px</code> remove it. Icons,
+            checks, counters and shortcuts can use the padding above and below the text. Extra lines, large text,
+            thicker borders or accessories taller than the space inside the borders increase the row height.
+          </p>
+          <p>
+            With a coarse pointer interactive rows have a minimum target of 44 × 44 CSS pixels. Keep fixed slots short
+            enough to leave room for text. Place separate controls outside a button or option.
+          </p>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

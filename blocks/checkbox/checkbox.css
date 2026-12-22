@@ -99,8 +99,10 @@
   grid-template-columns: auto;
 }
 
-.hb-checkbox:hover {
-  --_checkbox-box-border-color: var(--hb-color-line-generic-accent-hover);
+@media (any-hover: hover) {
+  .hb-checkbox:hover {
+    --_checkbox-box-border-color: var(--hb-color-line-generic-accent-hover);
+  }
 }
 
 .hb-checkbox__control:focus-visible + .hb-checkbox__box {
@@ -133,10 +135,12 @@
   --_checkbox-icon-color: var(--hb-color-text-brand-contrast);
 }
 
-.hb-checkbox:has(.hb-checkbox__control:checked):hover,
-.hb-checkbox:has(.hb-checkbox__control[aria-checked='true']):hover,
-.hb-checkbox:has(.hb-checkbox__control[data-state='checked']):hover {
-  --_checkbox-box-background: var(--hb-color-base-brand-hover);
+@media (any-hover: hover) {
+  .hb-checkbox:has(.hb-checkbox__control:checked):hover,
+  .hb-checkbox:has(.hb-checkbox__control[aria-checked='true']):hover,
+  .hb-checkbox:has(.hb-checkbox__control[data-state='checked']):hover {
+    --_checkbox-box-background: var(--hb-color-base-brand-hover);
+  }
 }
 
 /* State: mixed / indeterminate. */
@@ -157,9 +161,11 @@
   display: block;
 }
 
-.hb-checkbox:has(.hb-checkbox__control[aria-checked='mixed']):hover,
-.hb-checkbox:has(.hb-checkbox__control[data-state='indeterminate']):hover {
-  --_checkbox-box-background: var(--hb-color-base-brand-hover);
+@media (any-hover: hover) {
+  .hb-checkbox:has(.hb-checkbox__control[aria-checked='mixed']):hover,
+  .hb-checkbox:has(.hb-checkbox__control[data-state='indeterminate']):hover {
+    --_checkbox-box-background: var(--hb-color-base-brand-hover);
+  }
 }
 
 /* State: disabled */

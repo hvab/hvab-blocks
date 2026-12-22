@@ -86,8 +86,10 @@
   grid-template-columns: auto;
 }
 
-.hb-radio:hover {
-  --_radio-box-border-color: var(--hb-color-line-generic-accent-hover);
+@media (any-hover: hover) {
+  .hb-radio:hover {
+    --_radio-box-border-color: var(--hb-color-line-generic-accent-hover);
+  }
 }
 
 .hb-radio__control:focus-visible + .hb-radio__box {
@@ -123,10 +125,12 @@
   --_radio-disc-color: var(--hb-color-text-brand-contrast);
 }
 
-.hb-radio:has(.hb-radio__control:checked):hover,
-.hb-radio:has(.hb-radio__control[aria-checked='true']):hover,
-.hb-radio:has(.hb-radio__control[data-state='checked']):hover {
-  --_radio-box-background: var(--hb-color-base-brand-hover);
+@media (any-hover: hover) {
+  .hb-radio:has(.hb-radio__control:checked):hover,
+  .hb-radio:has(.hb-radio__control[aria-checked='true']):hover,
+  .hb-radio:has(.hb-radio__control[data-state='checked']):hover {
+    --_radio-box-background: var(--hb-color-base-brand-hover);
+  }
 }
 
 /* State: disabled */

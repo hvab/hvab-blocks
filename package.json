@@ -29,17 +29,21 @@
     "pages:build": "npm run demo:build && node scripts/build-pages.mjs",
     "docs:check": "node scripts/check-docs.mjs",
     "pack:check": "node scripts/check-package.mjs",
+    "test:unit": "vitest run --dir tests/unit --environment node",
+    "test:e2e": "playwright test",
     "lint:styles": "stylelint \"{tokens,blocks,demo}/**/*.css\" index.css",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@web/dev-server": "^0.4.6",
     "marked": "^18.1.1",
     "prettier": "^3.10.1",
     "stylelint": "^17.16.0",
     "stylelint-config-recess-order": "^7.10.2",
     "stylelint-config-standard": "^40.0.0",
-    "stylelint-order": "^8.1.3"
+    "stylelint-order": "^8.1.3",
+    "vitest": "^4.1.12"
   }
 }

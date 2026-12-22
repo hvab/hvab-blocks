@@ -42,8 +42,10 @@
   color: var(--hb-text-input-placeholder-color, var(--_text-input-placeholder-color));
 }
 
-.hb-text-input:hover {
-  --_text-input-border-color: var(--hb-color-line-generic-hover);
+@media (any-hover: hover) {
+  .hb-text-input:hover {
+    --_text-input-border-color: var(--hb-color-line-generic-hover);
+  }
 }
 
 .hb-text-input:focus-visible {

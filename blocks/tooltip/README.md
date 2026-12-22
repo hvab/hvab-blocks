@@ -114,6 +114,82 @@ An import screen can show a limited preview beside a separate **Import details**
 </div>
 ```
 
+## Shared delay
+
+The catalogue groups three [icon](../icon/README.md) buttons. Their names are available without a tooltip. Pointer hover waits 500 ms for the first hint. The next opens immediately if a hint is showing or closed less than 300 ms ago. Keyboard focus always shows the hint immediately. Only one hint is visible at a time.
+
+- Moving the pointer off the button and its hint dismisses a hover hint or cancels a pending one. Tab and Shift+Tab follow the normal focus order, dismissing the previous hint.
+- Escape cancels or hides the hint without moving focus. An outside press dismisses it and follows normal pointer focus. Hints have no actions or separate close control.
+- Pressing a button toggles its formatting state. Dismissing a hint preserves those choices.
+
+```html demo
+<div class="format-tools" role="group" aria-label="Text formatting">
+  <span>
+    <button
+      type="button"
+      class="hb-button hb-button_view_outlined hb-button_size_xl"
+      aria-label="Bold"
+      aria-pressed="false"
+      aria-describedby="bold-tip"
+    >
+      <svg
+        class="hb-icon hb-icon_size_l"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        aria-hidden="true"
+      >
+        <path d="M5 10V3h6a3.5 3.5 0 0 1 0 7H5v7h7a3.5 3.5 0 0 0 0-7h-1" />
+      </svg>
+    </button>
+    <span class="hb-tooltip" id="bold-tip" role="tooltip" hidden>Toggle bold</span>
+  </span>
+  <span>
+    <button
+      type="button"
+      class="hb-button hb-button_view_outlined hb-button_size_xl"
+      aria-label="Italic"
+      aria-pressed="false"
+      aria-describedby="italic-tip"
+    >
+      <svg
+        class="hb-icon hb-icon_size_l"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path d="M8 3h8m-4 0L8 17m-4 0h8" />
+      </svg>
+    </button>
+    <span class="hb-tooltip" id="italic-tip" role="tooltip" hidden>Toggle italics</span>
+  </span>
+  <span>
+    <button
+      type="button"
+      class="hb-button hb-button_view_outlined hb-button_size_xl"
+      aria-label="Underline"
+      aria-pressed="false"
+      aria-describedby="underline-tip"
+    >
+      <svg
+        class="hb-icon hb-icon_size_l"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path d="M5 2v6a5 5 0 0 0 10 0V2M3 17h14" />
+      </svg>
+    </button>
+    <span class="hb-tooltip" id="underline-tip" role="tooltip" hidden>Toggle underline</span>
+  </span>
+</div>
+```
+
 ## States
 
 | State  | Markup                              | Notes                                                                           |

@@ -178,6 +178,65 @@ The catalogue places the sheet inside a native modal dialog. The browser handles
 </dialog>
 ```
 
+## Project picker
+
+The catalogue combines a native modal dialog, a [text input](../text-input/README.md) and [list item](../list-item/README.md) buttons. At ordinary heights the title, Close and search stay above a scrolling list. At 30rem of viewport height or less, the entire content scrolls with only the search field sticky. Keep the panel’s safe-area padding and leave room for focus outlines below the sticky field. The other sheets still scroll their whole content.
+
+- **Choose project** opens the sheet with an empty filter and focus in search. Tab and Shift+Tab move between visible controls in the modal without committing a choice.
+- A project button updates the current project and closes the sheet. **Close**, **Cancel**, Escape and a click on the veil close it without changing the project.
+- All dismissals return focus to **Choose project**. Reopening resets the search and scroll position.
+
+```html demo
+<button
+  id="project-picker-open"
+  class="hb-button hb-button_view_outlined hb-button_size_xl"
+  type="button"
+  aria-haspopup="dialog"
+>
+  Choose project
+</button>
+<p id="current-project" role="status">Current project: Atlas</p>
+<dialog id="project-picker" aria-labelledby="project-picker-title">
+  <div class="hb-sheet" data-snap="large">
+    <div class="hb-sheet__panel">
+      <div class="hb-sheet__content">
+        <div class="project-header">
+          <h3 class="hb-text hb-text_typography_subheader-2" id="project-picker-title">Choose project</h3>
+          <button class="hb-button hb-button_size_xl" type="button" data-close>Close</button>
+        </div>
+        <div class="project-search">
+          <input
+            type="text"
+            class="hb-text-input hb-text-input_size_xl"
+            aria-label="Search projects"
+            placeholder="Search projects"
+            autofocus
+          />
+        </div>
+        <div class="project-results">
+          <div role="group" aria-label="Projects">
+            <button type="button" class="hb-list-item hb-list-item_size_xl">Atlas</button>
+            <button type="button" class="hb-list-item hb-list-item_size_xl">Beacon</button>
+            <button type="button" class="hb-list-item hb-list-item_size_xl">Cedar</button>
+            <button type="button" class="hb-list-item hb-list-item_size_xl">Dawn</button>
+            <button type="button" class="hb-list-item hb-list-item_size_xl">Field notes</button>
+            <button type="button" class="hb-list-item hb-list-item_size_xl">Horizon</button>
+            <button type="button" class="hb-list-item hb-list-item_size_xl">Island</button>
+            <button type="button" class="hb-list-item hb-list-item_size_xl">North star</button>
+            <button type="button" class="hb-list-item hb-list-item_size_xl">Orchard</button>
+            <button type="button" class="hb-list-item hb-list-item_size_xl">River</button>
+            <button type="button" class="hb-list-item hb-list-item_size_xl">Spring</button>
+            <button type="button" class="hb-list-item hb-list-item_size_xl">WorkspaceMigrationAndArchive2026</button>
+          </div>
+          <div role="status"></div>
+          <button type="button" class="hb-button hb-button_view_outlined hb-button_size_xl" data-close>Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+```
+
 ## States
 
 | State  | Markup                              | Notes                                                                                          |

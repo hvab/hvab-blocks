@@ -102,8 +102,10 @@
   cursor: pointer;
 }
 
-.hb-table__row.hb-table__row_interactive:where(:not([aria-selected='true'])):hover {
-  --_table-row-background: var(--hb-table-row-hover-background, var(--_table-row-hover-background));
+@media (any-hover: hover) {
+  .hb-table__row.hb-table__row_interactive:where(:not([aria-selected='true'])):hover {
+    --_table-row-background: var(--hb-table-row-hover-background, var(--_table-row-hover-background));
+  }
 }
 
 /* States on rows; attributes are set by the consumer. */

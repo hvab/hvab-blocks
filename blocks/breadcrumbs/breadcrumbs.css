@@ -57,8 +57,10 @@
   transition: color var(--hb-duration-fast) var(--hb-ease-linear);
 }
 
-.hb-breadcrumbs__link:hover {
-  --_breadcrumbs-link-color: var(--hb-color-text-link-hover);
+@media (any-hover: hover) {
+  .hb-breadcrumbs__link:hover {
+    --_breadcrumbs-link-color: var(--hb-color-text-link-hover);
+  }
 }
 
 .hb-breadcrumbs__link:focus-visible {

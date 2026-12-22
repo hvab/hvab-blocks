@@ -36,7 +36,7 @@ Read [USAGE.md](USAGE.md) before integrating blocks. It covers the two integrati
 ## What is included
 
 - Design tokens for colour schemes, typography, radius, spacing, motion, control size, and focus rings.
-- 33 CSS blocks for content, feedback, forms, surfaces, navigation, and overlays, including segmented radio groups.
+- 36 CSS blocks for content, feedback, forms, surfaces, navigation, and overlays, including list items, definition lists and file drop zones.
 - Per-block README files with markup, modifiers, states, public tokens, and limits.
 - A generated static HTML catalogue under `demo/`.
 
@@ -82,6 +82,9 @@ npm run demo:build
 npm run demo:check
 npm run docs:check
 npm run pack:check
+npm run test:unit
+npx playwright install chromium
+npm run test:e2e
 npm run lint:styles
 npm run format:check
 ```

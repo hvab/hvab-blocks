@@ -27,31 +27,16 @@
   display: grid;
 }
 
-.file-menu [role='menuitem'] {
-  justify-content: space-between;
-  text-align: start;
-}
-
 .file-menu [hidden] {
   display: none;
-}
-
-.file-menu [data-highlighted] {
-  outline: var(--hb-focus-ring-width) solid currentcolor;
-  outline-offset: -2px;
-  background-color: var(--hb-color-base-selection);
-}
-
-.file-menu input[aria-activedescendant]:focus-visible {
-  outline: none;
 }
 
 .file-menu [data-file-result]:empty {
   margin: 0;
 }
 
-@media (pointer: coarse) {
-  .file-menu button,
+@media (any-pointer: coarse) {
+  .file-menu .hb-button,
   .file-menu input {
     min-inline-size: 44px;
     min-block-size: 44px;

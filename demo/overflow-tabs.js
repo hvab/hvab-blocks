@@ -10,10 +10,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const items = tabs.map((tab) => {
     const item = document.createElement('button');
     item.type = 'button';
-    item.className = 'hb-button hb-button_view_flat';
+    item.className = 'hb-list-item';
     item.setAttribute('role', 'menuitem');
     item.tabIndex = -1;
-    item.textContent = tab.textContent.trim().replace(/\s+/g, ' ');
+    const title = document.createElement('span');
+    title.className = 'hb-list-item__title';
+    title.textContent = tab.querySelector('.workspace-tab-label').textContent;
+    item.append(title);
+    const count = tab.querySelector('.hb-tabs__counter');
+    if (count) {
+      const counter = document.createElement('span');
+      counter.className = 'hb-list-item__trailing hb-label hb-label_size_xs';
+      counter.textContent = count.textContent;
+      item.append(' ', counter);
+    }
     if (tab.disabled) item.setAttribute('aria-disabled', 'true');
     item.addEventListener('click', () => {
       if (!tab.disabled) select(tab);
@@ -108,6 +118,12 @@ document.addEventListener('DOMContentLoaded', () => {
       rtl ? 'ArrowLeft' : 'ArrowRight',
       select
     );
+  });
+  // Keep focus inside the example until click toggles the menu, including in WebKit.
+  more.addEventListener('mousedown', (event) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    more.focus();
   });
   more.addEventListener('click', () => (menu.hidden ? openMenu() : closeMenu()));
   more.addEventListener('keydown', (event) => {

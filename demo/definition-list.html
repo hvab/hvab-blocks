@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en" data-color-scheme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>hvab-blocks - Definition list</title>
+    <link rel="icon" href="data:," />
+    <script src="./demo.js"></script>
+    <link rel="stylesheet" href="../index.css" />
+    <link rel="stylesheet" href="./demo.css" />
+  </head>
+  <body>
+    <a class="demo-skip-link" href="#main-content">Skip to content</a>
+    <div class="demo-shell">
+      <aside class="demo-sidebar" aria-label="Blocks">
+        <a
+          class="demo-sidebar__title hb-link hb-link_view_primary hb-text hb-text_typography_subheader-3"
+          href="./index.html"
+          >hvab-blocks</a
+        >
+        <button
+          type="button"
+          id="scheme-toggle"
+          class="hb-button hb-button_view_outlined hb-button_size_xl"
+          aria-pressed="false"
+        >
+          Dark theme
+        </button>
+        <label class="demo-mobile-nav">
+          Browse
+          <select id="block-select" class="hb-select">
+            <option value="./index.html">All blocks</option>
+            <optgroup label="Foundation">
+              <option value="./tokens.html">tokens</option>
+            </optgroup>
+            <optgroup label="Typography">
+              <option value="./hotkey.html">hotkey</option>
+              <option value="./icon.html">icon</option>
+              <option value="./text.html">text</option>
+            </optgroup>
+            <optgroup label="Forms">
+              <option value="./button.html">button</option>
+              <option value="./checkbox.html">checkbox</option>
+              <option value="./color-input.html">color-input</option>
+              <option value="./drop-zone.html">drop-zone</option>
+              <option value="./field.html">field</option>
+              <option value="./radio.html">radio</option>
+              <option value="./radio-group.html">radio-group</option>
+              <option value="./range-input.html">range-input</option>
+              <option value="./select.html">select</option>
+              <option value="./switch.html">switch</option>
+              <option value="./text-input.html">text-input</option>
+              <option value="./textarea.html">textarea</option>
+            </optgroup>
+            <optgroup label="Content">
+              <option value="./accordion.html">accordion</option>
+              <option value="./card.html">card</option>
+              <option value="./definition-list.html" selected>definition-list</option>
+              <option value="./divider.html">divider</option>
+              <option value="./label.html">label</option>
+              <option value="./list-item.html">list-item</option>
+              <option value="./table.html">table</option>
+            </optgroup>
+            <optgroup label="Feedback">
+              <option value="./alert.html">alert</option>
+              <option value="./progress.html">progress</option>
+              <option value="./skeleton.html">skeleton</option>
+              <option value="./spin.html">spin</option>
+              <option value="./toast.html">toast</option>
+            </optgroup>
+            <optgroup label="Navigation">
+              <option value="./breadcrumbs.html">breadcrumbs</option>
+              <option value="./link.html">link</option>
+              <option value="./pagination.html">pagination</option>
+              <option value="./tabs.html">tabs</option>
+            </optgroup>
+            <optgroup label="Overlays">
+              <option value="./dialog.html">dialog</option>
+              <option value="./modal.html">modal</option>
+              <option value="./popover.html">popover</option>
+              <option value="./sheet.html">sheet</option>
+              <option value="./tooltip.html">tooltip</option>
+            </optgroup>
+          </select>
+        </label>
+        <nav class="demo-nav" aria-label="Blocks">
+          <section aria-labelledby="nav-foundation">
+            <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-foundation">Foundation</h2>
+            <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./tokens.html"
+                  >tokens</a
+                >
+              </li>
+            </ul>
+          </section>
+          <section aria-labelledby="nav-typography">
+            <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-typography">Typography</h2>
+            <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./hotkey.html"
+                  >hotkey</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./icon.html"
+                  >icon</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./text.html"
+                  >text</a
+                >
+              </li>
+            </ul>
+          </section>
+          <section aria-labelledby="nav-forms">
+            <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-forms">Forms</h2>
+            <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./button.html"
+                  >button</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./checkbox.html"
+                  >checkbox</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./color-input.html"
+                  >color-input</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./drop-zone.html"
+                  >drop-zone</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./field.html"
+                  >field</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./radio.html"
+                  >radio</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./radio-group.html"
+                  >radio-group</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./range-input.html"
+                  >range-input</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./select.html"
+                  >select</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./switch.html"
+                  >switch</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./text-input.html"
+                  >text-input</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./textarea.html"
+                  >textarea</a
+                >
+              </li>
+            </ul>
+          </section>
+          <section aria-labelledby="nav-content">
+            <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-content">Content</h2>
+            <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./accordion.html"
+                  >accordion</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./card.html"
+                  >card</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./definition-list.html"
+                  aria-current="page"
+                  >definition-list</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./divider.html"
+                  >divider</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./label.html"
+                  >label</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./list-item.html"
+                  >list-item</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./table.html"
+                  >table</a
+                >
+              </li>
+            </ul>
+          </section>
+          <section aria-labelledby="nav-feedback">
+            <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-feedback">Feedback</h2>
+            <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./alert.html"
+                  >alert</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./progress.html"
+                  >progress</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./skeleton.html"
+                  >skeleton</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./spin.html"
+                  >spin</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./toast.html"
+                  >toast</a
+                >
+              </li>
+            </ul>
+          </section>
+          <section aria-labelledby="nav-navigation">
+            <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-navigation">Navigation</h2>
+            <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./breadcrumbs.html"
+                  >breadcrumbs</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./link.html"
+                  >link</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./pagination.html"
+                  >pagination</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./tabs.html"
+                  >tabs</a
+                >
+              </li>
+            </ul>
+          </section>
+          <section aria-labelledby="nav-overlays">
+            <h2 class="demo-nav__heading hb-text hb-text_typography_caption-2" id="nav-overlays">Overlays</h2>
+            <ul class="demo-nav__list">
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./dialog.html"
+                  >dialog</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./modal.html"
+                  >modal</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./popover.html"
+                  >popover</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./sheet.html"
+                  >sheet</a
+                >
+              </li>
+              <li>
+                <a
+                  class="demo-nav__link hb-link hb-link_view_normal hb-text hb-text_typography_body-2"
+                  href="./tooltip.html"
+                  >tooltip</a
+                >
+              </li>
+            </ul>
+          </section>
+        </nav>
+      </aside>
+      <main class="demo-page" id="main-content" tabindex="-1">
+        <header class="demo-header">
+          <h1 class="demo-title hb-text hb-text_typography_display-1">Definition list</h1>
+          <p class="demo-lead hb-text hb-text_typography_body-3">
+            Use a native description list to pair each property of an object with its value. At a list width of 24rem or
+            more, terms and values form two columns. In narrower containers each term sits above its value.
+          </p>
+        </header>
+        <article class="demo-docs">
+          <h2 id="docs-usage">Usage</h2>
+          <p>
+            Group one <code>dt</code> and one or more <code>dd</code> elements in a <code>div</code> with
+            <code>__item</code>. Use <code>__term</code> and <code>__value</code> on the corresponding elements.
+            Additional values line up below the first. Wrap a long value in <code>__text</code> when it shares the row
+            with a short label or action.
+          </p>
+          <div class="demo-card">
+            <div
+              class="demo-card__preview demo-card__preview_block_definition-list demo-card__preview_variant_usage demo-card__preview_example_definition-list_usage"
+            >
+              <dl class="hb-definition-list">
+                <div class="hb-definition-list__item">
+                  <dt class="hb-definition-list__term">Name</dt>
+                  <dd class="hb-definition-list__value">Quarterly report.pdf</dd>
+                </div>
+                <div class="hb-definition-list__item">
+                  <dt class="hb-definition-list__term">Folder</dt>
+                  <dd class="hb-definition-list__value">Projects</dd>
+                </div>
+                <div class="hb-definition-list__item">
+                  <dt class="hb-definition-list__term">Document ID</dt>
+                  <dd class="hb-definition-list__value">
+                    <span class="hb-definition-list__text"
+                      >finance_quarterly_report_customer_workspace_2026_q4_final</span
+                    >
+                    <span class="hb-label hb-label_size_xs hb-label_theme_info">Shared</span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;dl class=&quot;hb-definition-list&quot;&gt;
+  &lt;div class=&quot;hb-definition-list__item&quot;&gt;
+    &lt;dt class=&quot;hb-definition-list__term&quot;&gt;Name&lt;/dt&gt;
+    &lt;dd class=&quot;hb-definition-list__value&quot;&gt;Quarterly report.pdf&lt;/dd&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;hb-definition-list__item&quot;&gt;
+    &lt;dt class=&quot;hb-definition-list__term&quot;&gt;Folder&lt;/dt&gt;
+    &lt;dd class=&quot;hb-definition-list__value&quot;&gt;Projects&lt;/dd&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;hb-definition-list__item&quot;&gt;
+    &lt;dt class=&quot;hb-definition-list__term&quot;&gt;Document ID&lt;/dt&gt;
+    &lt;dd class=&quot;hb-definition-list__value&quot;&gt;
+      &lt;span class=&quot;hb-definition-list__text&quot;&gt;finance_quarterly_report_customer_workspace_2026_q4_final&lt;/span&gt;
+      &lt;span class=&quot;hb-label hb-label_size_xs hb-label_theme_info&quot;&gt;Shared&lt;/span&gt;
+    &lt;/dd&gt;
+  &lt;/div&gt;
+&lt;/dl&gt;</code></pre>
+            </details>
+          </div>
+          <p>
+            See <a href="./popover.html#docs-search-file-commands">Show details in the file menu</a> for properties
+            updated by a command.
+          </p>
+          <h2 id="docs-narrow-container">Narrow container</h2>
+          <div class="demo-card">
+            <div
+              class="demo-card__preview demo-card__preview_block_definition-list demo-card__preview_variant_narrow-container demo-card__preview_example_definition-list_narrow-container"
+            >
+              <dl class="hb-definition-list" style="max-inline-size: 16rem">
+                <div class="hb-definition-list__item">
+                  <dt class="hb-definition-list__term">Document ID</dt>
+                  <dd class="hb-definition-list__value">
+                    <span class="hb-definition-list__text"
+                      >finance_quarterly_report_customer_workspace_2026_q4_final</span
+                    >
+                    <span class="hb-label hb-label_size_xs hb-label_theme_info">Shared</span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <details class="hb-accordion demo-card__source">
+              <summary class="hb-accordion__summary">HTML source</summary>
+              <pre
+                class="hb-accordion__content demo-card__code"
+                tabindex="0"
+              ><code>&lt;dl class=&quot;hb-definition-list&quot; style=&quot;max-inline-size: 16rem&quot;&gt;
+  &lt;div class=&quot;hb-definition-list__item&quot;&gt;
+    &lt;dt class=&quot;hb-definition-list__term&quot;&gt;Document ID&lt;/dt&gt;
+    &lt;dd class=&quot;hb-definition-list__value&quot;&gt;
+      &lt;span class=&quot;hb-definition-list__text&quot;&gt;finance_quarterly_report_customer_workspace_2026_q4_final&lt;/span&gt;
+      &lt;span class=&quot;hb-label hb-label_size_xs hb-label_theme_info&quot;&gt;Shared&lt;/span&gt;
+    &lt;/dd&gt;
+  &lt;/div&gt;
+&lt;/dl&gt;</code></pre>
+            </details>
+          </div>
+          <h2 id="docs-public-tokens">Public tokens</h2>
+          <div class="demo-table" tabindex="0" role="region" aria-label="Public tokens table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th>Controls</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>--hb-definition-list-gap</code></td>
+                  <td>Space between properties.</td>
+                </tr>
+                <tr>
+                  <td><code>--hb-definition-list-column-gap</code></td>
+                  <td>Space between columns.</td>
+                </tr>
+                <tr>
+                  <td><code>--hb-definition-list-value-gap</code></td>
+                  <td>Space between a value and its accessory.</td>
+                </tr>
+                <tr>
+                  <td><code>--hb-definition-list-term-width</code></td>
+                  <td>Term column width in the wide layout.</td>
+                </tr>
+                <tr>
+                  <td><code>--hb-definition-list-term-color</code>, <code>--hb-definition-list-value-color</code></td>
+                  <td>Text colors.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="docs-limits">Limits</h2>
+          <p>
+            The list has no modifiers or interactive states. It inherits typography and needs an available inline size
+            for its container query. Without container queries the stacked layout remains. Keep the term column and any
+            accessory small enough to leave room for the value. The consumer manages updates, button actions and
+            announcements. Keep live feedback separate from the list.
+          </p>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

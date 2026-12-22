@@ -88,8 +88,10 @@
   grid-template-columns: auto;
 }
 
-.hb-switch:hover {
-  --_switch-track-background: var(--hb-color-base-generic-medium-hover);
+@media (any-hover: hover) {
+  .hb-switch:hover {
+    --_switch-track-background: var(--hb-color-base-generic-medium-hover);
+  }
 }
 
 .hb-switch__control:focus-visible + .hb-switch__box {

@@ -23,6 +23,7 @@ const groups = [
       'button',
       'checkbox',
       'color-input',
+      'drop-zone',
       'field',
       'radio',
       'radio-group',
@@ -33,7 +34,7 @@ const groups = [
       'textarea',
     ],
   },
-  { title: 'Content', pages: ['accordion', 'card', 'divider', 'label', 'table'] },
+  { title: 'Content', pages: ['accordion', 'card', 'definition-list', 'divider', 'label', 'list-item', 'table'] },
   { title: 'Feedback', pages: ['alert', 'progress', 'skeleton', 'spin', 'toast'] },
   { title: 'Navigation', pages: ['breadcrumbs', 'link', 'pagination', 'tabs'] },
   { title: 'Overlays', pages: ['dialog', 'modal', 'popover', 'sheet', 'tooltip'] },
@@ -169,6 +170,7 @@ ${indent(example.code, 12)}
 
 function renderShell({ title, documentTitle = title, lead, body, currentBlock }) {
   const asset = { popover: 'file-menu', tabs: 'overflow-tabs' }[currentBlock] ?? currentBlock;
+  const scriptMode = asset === 'drop-zone' || asset === 'list-item' ? 'type="module"' : 'defer';
   const stylesheet = asset && existsSync(path.join(root, 'demo', asset + '.css'));
   const script = asset && existsSync(path.join(root, 'demo', asset + '.js'));
   return `<!doctype html>
@@ -182,7 +184,7 @@ function renderShell({ title, documentTitle = title, lead, body, currentBlock })
     <link rel="stylesheet" href="../index.css" />
     <link rel="stylesheet" href="./demo.css" />
     ${stylesheet ? `<link rel="stylesheet" href="./${asset}.css" />` : ''}
-    ${script ? `<script defer src="./${asset}.js"></script>` : ''}
+    ${script ? `<script ${scriptMode} src="./${asset}.js"></script>` : ''}
   </head>
   <body>
     <a class="demo-skip-link" href="#main-content">Skip to content</a>
